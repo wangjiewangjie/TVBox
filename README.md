@@ -7,11 +7,15 @@
 ### 推荐地址（已避开 jsDelivr @main 缓存）
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@latest/live.txt
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.1/live.txt
 ```
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@latest/live.txt
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.1/live.txt
+```
+
+```
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@latest/live.txt
 ```
 
 ### 备用
@@ -29,7 +33,7 @@ https://ghproxy.net/https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/
 ### 配置文件（含 lives 字段）
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@latest/api.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.1/api.json
 ```
 
 ## 格式说明
