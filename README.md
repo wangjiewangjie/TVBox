@@ -32,23 +32,33 @@
 
 ### 访问地址
 
-国内（Gitee，访问更稳）：
+jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://gitee.com/jiewangjiewang/tvbox/raw/main/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.4/tvbox-merged.json
 ```
 
-GitHub：
+```
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.4/tvbox-merged.json
+```
+
+GitHub 加速镜像（国内可用）：
+
+```
+https://ghfast.top/https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/tvbox-merged.json
+```
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/tvbox-merged.json
+```
+
+GitHub 原始地址（海外 / 有代理时）：
 
 ```
 https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/tvbox-merged.json
 ```
 
-CDN（jsDelivr，带版本号避免缓存）：
-
-```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@main/tvbox-merged.json
-```
+> Gitee 仓库已同步同一份代码，但 `tvbox-merged.json` 的 raw 访问会被 Gitee 内容审核拦截（HTTP 451），所以国内请用上面的 jsDelivr / ghfast 地址。
 
 导入方式：TVBox / 影视仓 → 设置 → **配置地址**，填上面任一地址或选择本地文件。
 配置里所有相对路径已改写成绝对地址，放在任何位置都能加载。
