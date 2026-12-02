@@ -7,6 +7,7 @@
 江苏卫视,http://gfr.x3322.net:9901/tsfile/live/1086_1.m3u8#https://hlsbkmgsplive.miguvideo.com/migu/kailu/jswshd265/55/20200407/01.m3u8?HlsSubType=&encrypt=#http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009
 卫视频道,#genre#
 湖南卫视,http://120.76.248.139/live/bfgd/4200000086.m3u8#http://204.12.221.218:8181/3m1080p/hnws.m3u8#http://74.91.26.218:82/live/hnwshd.m3u8
+浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8#http://120.76.248.139/live/bfgd/4200000094.m3u8#http://204.12.221.218:8181/3m1080p/zjws.m3u8
 央视频道,#genre#
 CCTV1,http://204.12.221.218:8181/3m1080p/cctv1.m3u8#http://173.208.212.130:8181/1080p/cctv1.m3u8#http://74.91.26.218:82/live/cctv1hd.m3u8
 CCTV2,http://173.208.212.130:8181/1080p/cctv2.m3u8#http://204.12.221.218:8181/3m1080p/cctv2.m3u8#http://74.91.26.218:82/live/cctv2hd.m3u8
