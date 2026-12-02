@@ -1,4 +1,7 @@
 ﻿站点名,来源,类型,失效原因,失效地址
+💎┃花卷┃4 K,aowu,3,netdisk: 爬虫类名 PanHjAmns,https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960
+🔍┃觅寻┃盘搜,aowu,3,netdisk: 名称含网盘关键词,https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960
+🔍┃飞鱼┃盘搜,aowu,3,netdisk: 名称含网盘关键词,https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960
 5⃣五五影视,baohe,3,ext: http 404,https://www.555dyy1.com
 CCTV,baohe,3,jar: html page,http://52bsj.vip:81/api/v3/file/get/104886/cctv.json?sign=EHC5fvr6tlsLuThY5HAghaF8T-9xQZ2aj7QFrkQw0VE%3D%3A0
 ⚽4K视界,baohe,3,ext: http 404,https://cdn.jsdelivr.net/gh/guot55/YGBH@main/lib/drpy2.min.js
@@ -33,7 +36,7 @@ CCTV,baohe,3,jar: html page,http://52bsj.vip:81/api/v3/file/get/104886/cctv.json
 🌙落攻阁（APP）,baohe,3,ext: html page,https://www.lggys.cn/api.php/app/
 🌙迷你库（APP）,baohe,3,ext: html page,http://www.miniku.cc/xgapp.php/v1/
 🌙速看100（APP）,baohe,3,ext: http 404,https://sk100.tv/api.php/app/
-🌙阿里（APP）,baohe,3,ext: TimeoutError: timed out,http://aliys.cn:91/api.php/v1.vod
+🌙阿里（APP）,baohe,3,netdisk: 名称含网盘关键词,http://aliys.cn:91/api.php/v1.vod
 🍉非凡,baohe,0,api: TimeoutError: timed out,http://cj.ffzyapi.com/api.php/provide/vod/at/xml/
 🍌VIP影视,baohe,3,api: html page,https://agit.ai/guot54/ygbhx/raw/branch/master/lib/drpy2.min.js
 🍙饭团影视,baohe,3,jar: http 400,https://files.zohopublic.com.cn/public/workdrive-public/download/uyv0t678c488189af47bb91dc108484d17431;md5;09baf4a03d362d96f0fc14085c343191
@@ -41,7 +44,7 @@ CCTV,baohe,3,jar: html page,http://52bsj.vip:81/api/v3/file/get/104886/cctv.json
 🍡量子,baohe,0,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://cj.lziapi.com/api.php/provide/vod/at/xml/
 🍧素白白,baohe,3,api: html page,https://agit.ai/guot54/ygbhx/raw/branch/master/lib/drpy2.min.js
 🍭Voflix,baohe,3,api: html page,https://agit.ai/guot54/ygbhx/raw/branch/master/lib/drpy2.min.js
-🍭推送（爱优腾/磁力/阿里）,baohe,3,jar: TimeoutError: timed out,http://52bsj.vip:81/api/v3/file/get/40056/%E5%8E%9F%E7%94%BB.jar?sign=Dnj7Fy_zQPEegI4pHmr7QcT8Q6ujk8tiyBjD_kn8TTk%3D%3A0
+🍭推送（爱优腾/磁力/阿里）,baohe,3,netdisk: 名称含网盘关键词,http://52bsj.vip:81/api/v3/file/get/40056/%E5%8E%9F%E7%94%BB.jar?sign=Dnj7Fy_zQPEegI4pHmr7QcT8Q6ujk8tiyBjD_kn8TTk%3D%3A0
 🎈兔小贝,baohe,3,api: html page,https://agit.ai/guot54/TVBOXZY/raw/branch/main/JS/lib/drpy.min.js
 🎗臭蛋蛋影视,baohe,3,jar: html page,https://agit.ai/guot54/ygbh/raw/branch/master/h/cdd.json
 🎞139电影,baohe,3,api: html page,https://agit.ai/guot54/TVBOXZY/raw/branch/main/JS/lib/drpy.min.js
@@ -62,7 +65,7 @@ CCTV,baohe,3,jar: html page,http://52bsj.vip:81/api/v3/file/get/104886/cctv.json
 👺量子4K,baohe,3,jar: html page,https://jihulab.com/ymz1231/json/-/raw/main/%E5%A4%A7%E8%A1%A8%E5%93%A5%E5%BD%B1%E9%99%A2.json
 💄骚火电影,baohe,3,api: html page,https://agit.ai/guot54/ygbhx/raw/branch/master/lib/drpy2.min.js
 💅🏻原盘4k,baohe,3,jar: html page,https://jihulab.com/ymz1231/json/-/raw/main/%E4%B8%AD%E5%9B%BD%E8%93%9D%E5%85%89%E7%BD%91.json
-💋云盘4k,baohe,3,jar: html page,https://jihulab.com/ymz1231/json/-/raw/main/4KHDR.json
+💋云盘4k,baohe,3,netdisk: 名称含网盘关键词,https://jihulab.com/ymz1231/json/-/raw/main/4KHDR.json
 💎石榴丨影视,baohe,3,jar: http 403,https://gitlab.com/ygbh1/666/-/raw/main/JAR/panda1123.jar;md5; b1106a30c00023fc614c127cea04a331
 💡️爱迪影视,baohe,3,ext: html page,https://aidiapp.xyz/xgapp.php/v2/
 📗超前点播,baohe,3,ext: html page,https://www.zxzj.pro/
@@ -90,22 +93,35 @@ CCTV,baohe,3,jar: html page,http://52bsj.vip:81/api/v3/file/get/104886/cctv.json
 🧲新6V,baohe,3,ext: html page,http://www.xb6v.com
 🧲极影网,baohe,3,ext: http 404,https://cdn.jsdelivr.net/gh/guot55/YGBH@main/h/极影网.json
 🧲荐片磁力,baohe,3,api: html page,https://agit.ai/guot54/ygbhx/raw/branch/master/lib/drpy2.min.js
+❤️｜我的┃天懿,dongli,3,netdisk: 名称含网盘关键词,https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar
+❤️｜我的┃夸氪,dongli,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/chitue/dongliTV@main/config/myquark.json
+❤️｜我的┃百度,dongli,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/chitue/dongliTV@main/config/mybaidu.json
+❤️｜我的┃迅雷,dongli,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/chitue/dongliTV@main/config/myxunlei.json
+❤️｜我的┃阿里,dongli,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/chitue/dongliTV@main/config/myali.json
 🍀｜天堂｜采集,dongli,1,api: TimeoutError: timed out,http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/
 🎇｜奇奇｜解析,dongli,3,api: http 410,https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js
 🎇｜果果｜解析,dongli,3,api: http 410,https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js
 🎇｜腾腾｜解析,dongli,3,api: http 410,https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js
 🎇｜酷酷｜解析,dongli,3,api: http 410,https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js
-💗｜立播｜网盘,dongli,3,ext: http 403,https://www.libvio.io
+💗｜人人｜网盘,dongli,3,netdisk: 名称含网盘关键词,https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar
+💗｜夸社｜网盘,dongli,3,netdisk: 名称含网盘关键词,https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar
+💗｜木偶｜网盘,dongli,3,netdisk: 名称含网盘关键词,https://gh-proxy.com/https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar
+💗｜立播｜网盘,dongli,3,netdisk: 名称含网盘关键词,https://www.libvio.io
 💥｜金牌｜影视,dongli,3,ext: gaierror: [Errno 11001] getaddrinfo failed,"https://m.610pkea.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
 次元城,dongman,3,jar: http 401,http://app.95189371.cn/ciyuancheng.php/v6/
 ✨freeOK短剧✨,duanju,3,ext: http 404,http://box.ufuzi.com/tv/qq/短剧频道/json/freeOK短剧.json
 IK,dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/
+优汐(网盘搜索),dxawi,3,netdisk: 名称含网盘关键词,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
 儿童┃启蒙,dxawi,3,api: gaierror: [Errno 11001] getaddrinfo failed,https://ghp.ci/raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js
 厂长,dxawi,3,ext: html page,https://www.czzyvideo.com/
 在线,dxawi,3,ext: http 500,http://www.zxzjhd.com/
+夸搜(网盘搜索),dxawi,3,netdisk: 名称含网盘关键词,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
 奥特,dxawi,3,ext: html page,https://auete.pro/
+小米(网盘搜索),dxawi,3,netdisk: 名称含网盘关键词,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
+抠抠(网盘搜索),dxawi,3,netdisk: 名称含网盘关键词,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
 新6V磁力,dxawi,3,ext: html page,https://www.xb6v.com/
-泥视频(墙外),dxawi,3,jar: class not found,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
+易搜(网盘搜索),dxawi,3,netdisk: 名称含网盘关键词,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
+泥视频(墙外),dxawi,3,netdisk: 爬虫类名 NiNi,https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06
 海外看(墙外),dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://haiwaikan.com/api.php/provide/vod
 腐剧,dxawi,3,ext: TimeoutError: timed out,http://www.fuju2024.cc:8013/ruifenglb_api.php/v1.vod
 🐯虎牙直播,fenxiang,3,ext: http 404,https://gitlab.com/fantaiying/ext/-/raw/main/drpy2.min.js
@@ -118,7 +134,7 @@ IK,dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,htt
 💝分享合集,fenxiang,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/cj/cjjh.php
 💝分享哔哩,fenxiang,3,ext: gaierror: [Errno 11001] getaddrinfo failed,https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js
 💝分享天堂,fenxiang,4,api: TimeoutError: The read operation timed out,https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666
-💝分享夸克,fenxiang,3,api: gaierror: [Errno 11001] getaddrinfo failed,http://rihou.cc:88/js/夸克影院.js
+💝分享夸克,fenxiang,3,netdisk: 名称含网盘关键词,http://rihou.cc:88/js/夸克影院.js
 💝分享官方,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/py/en_gf.js
 💝分享官源,fenxiang,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://cj.jusj.top/api.php/provide/vod/?ac=list
 💝分享巴士,fenxiang,4,api: http 404,https://py.doube.eu.org/v2/spider?site=6b5899d243816bacb8712de7ab6ceb89
@@ -126,27 +142,34 @@ IK,dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,htt
 💝分享永乐,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/py/永乐视频.py
 💝分享爱剧,fenxiang,3,ext: TimeoutError: timed out,https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/ppx.py
 💝分享独播,fenxiang,3,js: http 404,https://cdn.jsdelivr.net/gh/maoystv/6@main/py/独播库.py
-💝分享网盘,fenxiang,4,api: ConnectionRefusedError: [WinError 10061] 由于目标计,http://101.42.104.195:7123/api/tvbox/source/2050160339265261568?token=OLFNw46CpJpG9fP2Y2zBW0tvbcLJ9Si2
+💝分享网盘,fenxiang,4,netdisk: 名称含网盘关键词,http://101.42.104.195:7123/api/tvbox/source/2050160339265261568?token=OLFNw46CpJpG9fP2Y2zBW0tvbcLJ9Si2
 💝分享荐片,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/laozhang/荐片.js
 💝分享起跑,fenxiang,3,ext: http 404,https://qpcj.69mini.com/api.php/app/
 💝分享飞牛,fenxiang,3,ext: TimeoutError: timed out,https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js
 💝分享麦田,fenxiang,3,ext: http 404,https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/AppV2.py
 🧲电影港湾,fenxiang,3,ext: TimeoutError: timed out,https://d.kstore.dev/download/4127/js/电影港.json
 书籍 | 分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/alishare.ebook.txt$$$db$$$1
-夸克 | 推送,gaotian,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/TV/quark.txt
-弹幕 | 115分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/115share.txt$$$db$$$1
+夸克  | 趣盘搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+夸克 | 人人影视搜[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
+夸克 | 奇妙搜[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
+夸克 | 推送,gaotian,3,netdisk: 名称含网盘关键词,http://127.0.0.1:9978/file/TV/quark.txt
+夸克 | 校长影视[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
+夸克 | 爱盘搜[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
+夸克 | 盘搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+夸克 | 趣盘搜[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
+弹幕 | 115分享[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/115share.txt$$$db$$$1
 弹幕 | 4KHDR[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$http:/127.0.0.1:9978/file/TV/4khdr.txt
 弹幕 | HDmoli[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.hdmoli.pro/$$$null$$$1$$$./json/moli.json
 弹幕 | PikPak分享[jar],gaotian,3,ext: http 403,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/pikpakclass.json$$$./json/pikpakclass.json.db.gz
 弹幕 | Samba分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/sambashare.txt
 弹幕 | UC分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/ucshare.txt$$$db$$$1
 弹幕 | 不太灵[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$null$$$null$$$1
-弹幕 | 云盘[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$null$$$proxy$$$1
+弹幕 | 云盘[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$null$$$proxy$$$1
 弹幕 | 低端[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/ddys.pro/$$$proxy$$$1$$$
 弹幕 | 南瓜[jar],gaotian,3,jar: class not found,https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9
 弹幕 | 哔滴[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.bdys03.com/$$$null$$$1
 弹幕 | 天天[jar],gaotian,3,ext: gaierror: [Errno 11001] getaddrinfo failed,http://op.ysdqjs.cn$$$null$$$1
-弹幕 | 夸克分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/quarkshare.txt
+弹幕 | 夸克分享[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/quarkshare.txt
 弹幕 | 小盘盘[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/xpanpan.site$$$null$$$1
 弹幕 | 影巢[jar],gaotian,3,ext: http 403,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/hdhive.online$$$noproxy$$$1$$$http:/127.0.0.1:9978/file/TV/hdhive.txt
 弹幕 | 影视分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/alishare.txt$$$db$$$1
@@ -155,45 +178,79 @@ IK,dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,htt
 弹幕 | 玩偶4k[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.wo4k.com/$$$proxy$$$1$$$./wogg.json
 弹幕 | 玩偶[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.wogg.net/$$$null$$$1$$$./wogg.json
 弹幕 | 皮皮虾[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/ppxzy.net/$$$null
-弹幕 | 盘Ta[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.91panta.cn/$$$null$$$1
+弹幕 | 盘Ta[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.91panta.cn/$$$null$$$1
 弹幕 | 美剧迷[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.meijumi.xyz/$$$null$$$1
 弹幕 | 荐片[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/json/jianpian.json$$$1
 弹幕 | 蜡笔[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/duopan.fun/$$$noproxy$$$1$$$./json/wogg.json$$$LABI
 弹幕 | 表哥[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/wobge.run.goorm.io$$$null$$$1$$$./wogg.json
 弹幕 | 资源分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/pushshare.txt$$$db$$$1
-弹幕 | 迅雷分享[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/thundershare.txt
+弹幕 | 迅雷分享[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$./json/thundershare.txt
 弹幕 | 追剧[jar],gaotian,3,ext: gaierror: [Errno 11001] getaddrinfo failed,http://app.kzjtv.com$$$null$$$1
 弹幕 | 高清网[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/gaoqing.la/$$$proxy$$$1
+影视 | 百度测试[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
 影视 | 西门[V2],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/drpy2.min.js
-搜索 | TG[jar],gaotian,3,ext: http 400,"https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/t.me/$$$hao115,guaguale115,dianyingshare,XiangxiuNB,yunpanpan,kuakeyun,zaihuayun,Quark_Movies,alyp_4K_Movies,vip115hot,yunpanshare,ucwangpan,Quark_Share_Channel,Aliyundrive_Share_Channel,shareAliyun,ikiviyyp,wanwansubchat,wangpanziyuan2021,alyp_1,quanziyuanshe$$$socks5:/127.0.0.1:10172$$$1"
+搜索 | TG[jar],gaotian,3,netdisk: 爬虫类名 TGYunPanLocal,"https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/t.me/$$$hao115,guaguale115,dianyingshare,XiangxiuNB,yunpanpan,kuakeyun,zaihuayun,Quark_Movies,alyp_4K_Movies,vip115hot,yunpanshare,ucwangpan,Quark_Share_Channel,Aliyundrive_Share_Channel,shareAliyun,ikiviyyp,wanwansubchat,wangpanziyuan2021,alyp_1,quanziyuanshe$$$socks5:/127.0.0.1:10172$$$1"
 磁力 | 影搜[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$1
-网盘 | 88网盘[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/662688.xyz
-网盘 | LIBVIO[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.libvio.fun$$$null
-网盘 | TG搜索[jar],gaotian,3,ext: http 404,"https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$http:/144.126.217.226:8000/$$$hao115,Aliyundrive_Share_Channel,kuakeyun$$$noproxy$$$1"
-网盘 | 千帆[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/pan.qianfan.app$$$null$$$QianFanID=
-网盘 | 土豆[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/tudou.lvdoui.top/$$$proxy$$$1$$$./lib/wog.json$$$TUDOU
-网盘 | 大盘搜[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/dapanso.com$$$null
-网盘 | 小米[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/mihdr.top/$$$noproxy$$$1$$$./lib/wogg.json$$$XIAOMI
-网盘 | 木偶哥哥[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$http:/mogg.top/$$$noproxy$$$1$$$./lib/wogg.json$$$MOGG
-网盘 | 混合盘[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$null$$$1
-网盘 | 皮卡搜[jar],gaotian,3,ext: http 404,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.pikaso.top/$$$null
-阿里 | 七夜[jar],gaotian,3,jar: class not found,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
-阿里 | 纸条[jar],gaotian,3,jar: class not found,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+网盘 | 88网盘[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/662688.xyz
+网盘 | Alist[js],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/alist.min.js
+网盘 | LIBVIO[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.libvio.fun$$$null
+网盘 | TG搜索[jar],gaotian,3,netdisk: 名称含网盘关键词,"https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$http:/144.126.217.226:8000/$$$hao115,Aliyundrive_Share_Channel,kuakeyun$$$noproxy$$$1"
+网盘 | 云盘[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+网盘 | 千帆[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/pan.qianfan.app$$$null$$$QianFanID=
+网盘 | 土豆[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/tudou.lvdoui.top/$$$proxy$$$1$$$./lib/wog.json$$$TUDOU
+网盘 | 大盘搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/dapanso.com$$$null
+网盘 | 小云[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+网盘 | 小米[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/mihdr.top/$$$noproxy$$$1$$$./lib/wogg.json$$$XIAOMI
+网盘 | 木偶哥哥[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$http:/mogg.top/$$$noproxy$$$1$$$./lib/wogg.json$$$MOGG
+网盘 | 混合盘[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$null$$$1
+网盘 | 皮卡搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json$$$https:/www.pikaso.top/$$$null
+网盘 | 盘友圈,gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+网盘 | 秒搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | up云搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 七夜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 小紙條[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 找資源[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 易搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 盘搜[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 盤搜索[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+阿里 | 纸条[jar],gaotian,3,netdisk: 名称含网盘关键词,https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/lib/token.json
+123*4K,hajimi,3,netdisk: 爬虫类名 PanWebShare123,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+123*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 Emby,hajimi,3,api: http 401,https://17264.kstore.space/Emby.js
+UC*网盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+UC盘,hajimi,3,netdisk: 名称含网盘关键词,https://fastlink.cokey.xyz/f/wwbBcj/%E7%BD%91%E7%9B%98%E6%90%9C%E7%B4%A2.py
 ♨️皮虾｜皮皮,hajimi,3,ext: TimeoutError: timed out,https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py
+光鸭*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 克隆合集,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/klhj.php
 剧王｜短剧,hajimi,3,api: TimeoutError: timed out,https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/JWDJ.py
+卡卡*4K,hajimi,3,netdisk: 爬虫类名 KKPan,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 哔哩｜直播,hajimi,3,api: TimeoutError: timed out,https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/webcast/py/BLZB.py
 嗷呜剧(坏了),hajimi,4,api: gaierror: [Errno 11001] getaddrinfo failed,https://newtv.ggff.net/jubaba?token=fhJadO1R
+天翼*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+天翼|推送,hajimi,4,netdisk: 名称含网盘关键词,https://so.yinpai.xyz/api.php?type=tianyi
+夸克*网盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+夸克|推送,hajimi,4,netdisk: 名称含网盘关键词,https://so.yinpai.xyz/api.php?type=quark
+夸父*4K,hajimi,3,netdisk: 爬虫类名 PanWebShareKF,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 影视播放,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/zh/2243.php
 星芽｜短剧,hajimi,3,api: TimeoutError: timed out,https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/XYDJ.py
+木偶*4K,hajimi,3,netdisk: 爬虫类名 PanWebShare,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 极影,hajimi,3,ext: http 404,https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js
-百度|推送,hajimi,4,api: TimeoutError: timed out,https://so.yinpai.xyz/api.php?type=baidu
+爱盼*4K,hajimi,3,netdisk: 爬虫类名 AiPan,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+百度*网盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+百度|推送,hajimi,4,netdisk: 名称含网盘关键词,https://so.yinpai.xyz/api.php?type=baidu
+盘搜|集合,hajimi,4,netdisk: 名称含网盘关键词,http://so.yinpai.xyz/wanpan.php?type=quark|uc|baidu|tianyi|xunlei|123
+网盘 | 推送,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 羊佬壳游戏,hajimi,3,api: gaierror: [Errno 11001] getaddrinfo failed,https://pan.uvqzu.cn/f/BpVsd/%E4%BA%91%E6%B8%B8.js
 老张影视,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/zh/2242.php
 聚搜影视,hajimi,3,ext: TimeoutError: timed out,https://pan.szfx.top/down.php/56ac2028f2dd8336dccad017927cbef1.py
+花卷*4K,hajimi,3,netdisk: 爬虫类名 PanWebShareHJ,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+觅盘*搜索,hajimi,3,netdisk: 爬虫类名 MiPan,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+趣盘*搜索,hajimi,3,netdisk: 爬虫类名 QuPanSo,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+迅雷*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+迅雷|推送,hajimi,4,netdisk: 名称含网盘关键词,https://so.yinpai.xyz/api.php?type=xunlei
 采集┃聚合,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/cj/cjjh.php?ac=list
 采集集合+,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/cj/cjjh.php
+阿里*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 🌼卧龙┃影视🌼,hajimi,1,api: html page,https://wolongzyw.com/api.php/provide/vod
 🌼如意┃影视🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://cj.rycjapi.com/api.php/provide/vod
 🌼影视┃工厂🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://cj.lziapi.com/api.php/provide/vod/
@@ -204,21 +261,22 @@ Emby,hajimi,3,api: http 401,https://17264.kstore.space/Emby.js
 🍎 官方资源(PHP),hajimi,4,api: http 404,https://php.doube.eu.org/spider/php/官方资源.php
 🍎 电影天堂(PHP),hajimi,4,api: http 404,https://php.doube.eu.org/spider/php/电影天堂.php
 🍎 非凡资源(PHP),hajimi,4,api: http 404,https://php.doube.eu.org/spider/php/非凡资源.php
-🔍兄弟｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍天翼｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍混合｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍百酷｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍兄弟｜搜索,hajimi,3,netdisk: 爬虫类名 XiongDiPan,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍天翼｜搜索,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍混合｜搜索,hajimi,3,netdisk: 爬虫类名 HunHePan,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍百酷｜搜索,hajimi,3,netdisk: 爬虫类名 Baiku,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 🔍短剧影音阁🔍,hajimi,4,api: http 404,https://so.yinpai.xyz/duanju.php?type=dquark
-🔍移动｜盘搜,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍移动｜盘搜,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 🔍米搜｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍糖果｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍酷乐｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
-🔍鬼鬼｜搜索,hajimi,3,jar: class not found,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍糖果｜搜索,hajimi,3,netdisk: 爬虫类名 TGSou,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍酷乐｜搜索,hajimi,3,netdisk: 爬虫类名 KuLe,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍阿里｜盘搜,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+🔍鬼鬼｜搜索,hajimi,3,netdisk: 爬虫类名 GuiGui,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 🧞旺旺|短剧,hajimi,1,api: TimeoutError: timed out,https://api.wwzy.tv/api.php/provide/vod/
 🧞暴风┃短剧,hajimi,1,api: TimeoutError: timed out,https://bfzyapi.com/api.php/provide/vod
 HG影视,hg,3,ext: gaierror: [Errno 11002] getaddrinfo failed,https://cs.hgyx.vip/api2/api.php/app/
 HG影视（备用),hg,0,api: gaierror: [Errno 11002] getaddrinfo failed,http://cs.hgyx.vip/api/provide/vod/at/xml/
-🐝夸克资源,hg,1,api: gaierror: [Errno 11001] getaddrinfo failed,http://kuakezy1.com/api.php/provide/vod/from/M3U8kuake/
+🐝夸克资源,hg,1,netdisk: 名称含网盘关键词,http://kuakezy1.com/api.php/provide/vod/from/M3U8kuake/
 🐝暴风资源,hg,1,api: TimeoutError: timed out,https://bfzyapi.com/api.php/provide/vod/?ac=list
 🐝索尼资源,hg,1,api: TimeoutError: timed out,https://suoniapi.com/api.php/provide/vod/from/snm3u8/
 🐝量子资源,hg,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://cj.lziapi.com/api.php/provide/vod/?ac=list
@@ -228,7 +286,7 @@ HG影视（备用),hg,0,api: gaierror: [Errno 11002] getaddrinfo failed,http://c
 98影院(XBPQ),jundie,3,jar: http 404,http://home.jundie.top:81/jar/top98_1.jar
 AUETE(XBiu),jundie,3,jar: http 404,http://home.jundie.top:666/json/XBiu/auete.json
 AliPS,jundie,3,jar: http 404,http://home.jundie.top:81/jar/top98_1.jar
-Alist(SP),jundie,3,jar: http 404,http://home.jundie.top:81/jar/top98_1.jar
+Alist(SP),jundie,3,netdisk: 名称含网盘关键词,http://home.jundie.top:81/jar/top98_1.jar
 LIB(XBiu),jundie,3,jar: http 404,https://www.libvio.me/type/{cateId}-{catePg}.html
 Up云搜,jundie,3,jar: http 404,http://home.jundie.top:81/jar/top98_1.jar
 cokemv(XBiu),jundie,3,jar: http 404,https://cokemv.me/vodshow/{cateId}--------{catePg}---.html
@@ -248,8 +306,17 @@ cokemv(XBiu),jundie,3,jar: http 404,https://cokemv.me/vodshow/{cateId}--------{c
 蓝光影院(XBiu),jundie,3,jar: http 404,https://lgyy.tv/vodshow/{cateId}--------{catePg}---.html
 ️短视频(XB),jundie,3,jar: http 404,http://home.jundie.top:81/jar/top98_1.jar
 555电影,lul,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,https://w55xy.com/
+Qupans|Pan,lul,3,netdisk: 爬虫类名 Qupans,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
 TVB云播影视,lul,3,ext: gaierror: [Errno 11001] getaddrinfo failed,http://www.hktvyb.vip/
+☁TgSearch123┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+☁TgSearch139┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+☁TgSearch189┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+☁TgSearchBaidu┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+☁TgSearchMagnet┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+☁TgSearchQuark┃网盘,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
+云盘吧,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
 厂长影视,lul,3,ext: html page,https://www.czzy.site/
+夸克吧,lul,3,netdisk: 名称含网盘关键词,https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07
 FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide/vod/
 乐多资源(切),pingguo,0,api: TimeoutError: timed out,http://cj.leduocaiji.com/inc/api.php
 八戒资源(切),pingguo,1,api: gaierror: [Errno 11001] getaddrinfo failed,http://cj.bajiecaiji.com/inc/apijson_vod.php
@@ -268,6 +335,14 @@ FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide
 量子资源(切),pingguo,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://cj.lziapi.com/api.php/provide/vod/
 韩剧资源(切),pingguo,1,api: http 503,http://www.hanjuzy.com/inc/apijson_vod.php
 鱼乐资源(切),pingguo,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://api.ylzy1.com/api.php/provide/vod/
+🎠九七┃综合🎠,wang2xiao_new,3,netdisk: 爬虫类名 SoAiPanSooGuard,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+🎠爱盘┃综合🎠,wang2xiao_new,3,netdisk: 爬虫类名 SoAiAiPanSoGuard,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+🎠盘搜┃综合🎠,wang2xiao_new,3,netdisk: 名称含网盘关键词,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+🐮我的┃网盘🐮,wang2xiao_new,3,netdisk: 名称含网盘关键词,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+🐮配置┃中心🐮,wang2xiao_new,3,netdisk: 爬虫类名 PanConfigGuard,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+👁️Alist┃DIY👁️,wang2xiao_new,3,netdisk: 名称含网盘关键词,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+💓115┃分享💓‍,wang2xiao_new,3,netdisk: 名称含网盘关键词,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
+💓盘迷┃4K💓,wang2xiao_new,3,netdisk: 名称含网盘关键词,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
 ☁️UP云搜,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
 ✨新视觉,xhz,3,ext: gaierror: [Errno 11001] getaddrinfo failed,https://www.hdmyy.com/
 🆎易搜,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
@@ -276,10 +351,10 @@ FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide
 🏭厂长,xhz,3,ext: html page,https://www.czzy55.com/
 🐴毛驴,xhz,3,ext: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://www.maolvys.com/
 👽玩偶哥哥,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd$$$https://www.wogg.xyz/$$$弹
-📀盘搜,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
+📀盘搜,xhz,3,netdisk: 名称含网盘关键词,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
 🔷LibVio,xhz,3,ext: http 403,https://www.libvio.pw/
 😾七夜,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
-🙀盘搜索,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
+🙀盘搜索,xhz,3,netdisk: 名称含网盘关键词,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd
 🦊找资源,xhz,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,http://127.0.0.1:9978/file/tvfan/token.txt+4k|auto|fhd$$$lmok37266@bazatek.com$$$Yoursmile
 🧲新6V,xhz,3,ext: html page,http://www.xb6v.com/
 🧲荐片,xhz,3,ext: html page,http://api2.rinhome.com
@@ -297,7 +372,7 @@ FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide
 🎗┃奈飞┃秒播,xhz4k,3,jar: gaierror: [Errno 11001] getaddrinfo failed,http://qrh.yimkj.cn/ym/lib/nfzw.json
 🎥┃索尼┃资源,xhz4k,1,api: TimeoutError: timed out,https://suoniapi.com/api.php/provide/vod/
 🐓┃爱坤┃资源,xhz4k,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://ikunzyapi.com/api.php/provide/vod
-🐲阿里┃云盘登录,xhz4k,3,jar: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://127.0.0.1:9978/file/TVBox/tok.txt
+🐲阿里┃云盘登录,xhz4k,3,netdisk: 名称含网盘关键词,http://127.0.0.1:9978/file/TVBox/tok.txt
 🐻┃熊掌┃高清,xhz4k,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://xzcjz.com/api.php/provide/vod
 👀┃萌米┃App,xhz4k,3,jar: http 403,https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt;md5;c3e8c08b4cd6f7fd0f868ea48dd42cb2
 👵┃老年┃戏曲,xhz4k,3,jar: http 403,http://tt.iitvba.com/js/戏曲.json
@@ -324,6 +399,17 @@ FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide
 👾Ikanbot,xiangyaqing,3,ext: html page,https://www2.ikanbot.com
 🧲新6V,xiangyaqing,3,ext: html page,https://www.xb6v.com
 🧲美剧天堂,xiangyaqing,3,ext: ConnectionRefusedError: [WinError 10061] 由于目标计,https://www.meijutt.net
+🧲迅雷吧,xiangyaqing,3,netdisk: 名称含网盘关键词,https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6
+AList,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/json/alist.json
 Nostr推荐,zhenxin,3,jar: class not found,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+TgYunPan | 本地,zhenxin,3,netdisk: 爬虫类名 TgYunPanLocal,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+pansou | fish,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 4k指南,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 星剧社,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 片库,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 盘Ta,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 紙條搜,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘 | 观影,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
+网盘集合 | 4K,zhenxin,3,netdisk: 名称含网盘关键词,https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412
 豆瓣 | 采集,zhenxin,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://caiji.dbzy.tv/api.php/provide/vod/from/dbm3u8/at/josn/
 非凡,zhenxin,1,api: TimeoutError: timed out,http://cj.ffzyapi.com/api.php/provide/vod/

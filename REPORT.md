@@ -1,20 +1,21 @@
 # TVBox 聚合配置（单仓合并 · 可用性清洗）
 
-> 生成时间：2026-12-02 16:33　|　合并源：26 个　|　抓取成功：24 个　|　可解析整合：19 个
+> 生成时间：2026-12-02 16:47　|　合并源：26 个　|　抓取成功：24 个　|　可解析整合：19 个
 
 ## 一、成果
 
 | 项目 | 数量 |
 | --- | --- |
-| 可用点播站点 | **890** |
+| 可用点播站点 | **804** |
 | 直播源 | 已按需求移除（配置中不含 `lives`） |
 | 可用解析接口 | **40** |
 | 播放器 flags | 84 |
 | 嗅探/广告规则 | 14 组 |
 | 合并前候选站点 | 1218 |
-| 剔除失效站点 | 328 |
+| 剔除失效线路 | 288 |
+| 剔除网盘站点 | 126 |
 
-站点类型分布：XML 站 1　CMS 采集站 15　爬虫/JS 站 866　API 站 8
+站点类型分布：XML 站 1　CMS 采集站 15　爬虫/JS 站 784　API 站 4
 
 ## 二、本次命名规则
 
@@ -31,6 +32,7 @@
 - **csp_ 内置爬虫站**：这类站点的逻辑在 `spider` jar 里，无法单独请求验证，因此改为验证**所属 jar 能否下载**（必须 200 且为 ZIP 包），jar 失效则该源全部站点剔除。
 - **jar 内类校验**：进一步把 jar 下载下来解包，检查其 dex / class 里是否真的存在站点要调用的 `csp_XXX` 类，类名对不上的（装了也闪退）同样剔除。
 - **直播源**：必须返回 `#EXTM3U` / `#genre#` 等播放列表内容。
+- **网盘类站点直接剔除**：站名含「网盘 / 云盘 / 盘搜 / 夸克 / 阿里 / 115 / 天翼 / 百度 / 迅雷 / 光鸭」，或爬虫类名属于 `Pan*`、`Quark*`、`Xunlei*`、`TgSearch*网盘` 等网盘体系的，一律不收录——这类线路必须登录网盘并转存自己的账号才能播放。
 - **解析接口**：请求其 base 地址，必须可连通（2xx）。
 
 ## 四、各源处理结果
@@ -41,26 +43,26 @@
 | 肥猫 | `http://肥猫.net` | ⚠️ 非配置 | 0 | 0 | 返回 Hex 加密数据，无法解析 |
 | 摸鱼儿 | `http://我不是.摸鱼儿.top` | ❌ 抓取失败 | 0 | 0 | 域名无法解析（DNS 失败） |
 | 王二小放牛娃 | `http://tvbox.王二小放牛娃.top` | ⚠️ 非配置 | 0 | 0 | 返回「唐三接口导航」网页，无配置地址 |
-| 王二小放牛娃新 | `https://9280.kstore.vip/newwex.json` | ✅ 已整合 | 83 | 83 | 95 站 / 2 直播 / 4 解析 |
-| 哈基米 | `https://17264.kstore.space/哈基米.png` | ✅ 已整合 | 145 | 108 | 164 站 / 11 直播 / 6 解析 |
+| 王二小放牛娃新 | `https://9280.kstore.vip/newwex.json` | ✅ 已整合 | 83 | 75 | 95 站 / 2 直播 / 4 解析 |
+| 哈基米 | `https://17264.kstore.space/哈基米.png` | ✅ 已整合 | 145 | 85 | 164 站 / 11 直播 / 6 解析 |
 | 动漫城 | `https://www.yingm.cc/dm/dm.json` | ✅ 已整合 | 26 | 25 | 27 站 / 0 直播 / 20 解析 |
 | 俊佬 | `http://home.jundie.top:81/top98.json` | ✅ 已整合 | 24 | 0 | 24 站 / 1 直播 / 15 解析 |
 | 道长 | `https://cdn.gitmirror.com/bb/xduo/libs/master/inde…` | ❌ 抓取失败 | 0 | 0 | 域名无法解析（DNS 失败） |
 | 南风 | `https://raw.githubusercontent.com/yoursmile66/TVBo…` | ⚠️ 非配置 | 0 | 0 | 返回 Hex 加密数据，无法解析 |
 | 菜妮丝 | `https://tv.菜妮丝.top` | ⚠️ 非配置 | 0 | 0 | 返回 FongMi 客户端下载页，无配置地址 |
 | HG | `https://api.hgyx.vip/hgyx.json` | ✅ 已整合 | 8 | 1 | 9 站 / 0 直播 / 11 解析 |
-| dxawi | `https://dxawi.github.io/0/0.json` | ✅ 已整合 | 35 | 26 | 48 站 / 4 直播 / 0 解析 |
+| dxawi | `https://dxawi.github.io/0/0.json` | ✅ 已整合 | 35 | 21 | 48 站 / 4 直播 / 0 解析 |
 | 小盒子单仓 | `http://xhztv.top/xhz` | ✅ 已整合 | 41 | 26 | 54 站 / 1 直播 / 6 解析 |
 | 小盒子4K | `http://xhztv.top/4k.json` | ✅ 已整合 | 40 | 3 | 53 站 / 1 直播 / 17 解析 |
-| 香雅情 | `https://raw.githubusercontent.com/xyq254245/xyqonl…` | ✅ 已整合 | 46 | 42 | 48 站 / 3 直播 / 10 解析 |
+| 香雅情 | `https://raw.githubusercontent.com/xyq254245/xyqonl…` | ✅ 已整合 | 46 | 41 | 48 站 / 3 直播 / 10 解析 |
 | 宝盒VIP | `https://raw.githubusercontent.com/guot55/YGBH/main…` | ✅ 已整合 | 120 | 29 | 144 站 / 1 直播 / 30 解析 |
-| 真心 | `https://www.252035.xyz/z/FongMi.json` | ✅ 已整合 | 25 | 22 | 43 站 / 0 直播 / 0 解析 |
-| 高天流云 | `https://raw.githubusercontent.com/gaotianliuyun/ga…` | ✅ 已整合 | 274 | 227 | 298 站 / 2 直播 / 11 解析 |
+| 真心 | `https://www.252035.xyz/z/FongMi.json` | ✅ 已整合 | 25 | 12 | 43 站 / 0 直播 / 0 解析 |
+| 高天流云 | `https://raw.githubusercontent.com/gaotianliuyun/ga…` | ✅ 已整合 | 274 | 208 | 298 站 / 2 直播 / 11 解析 |
 | 分享 | `https://raw.githubusercontent.com/maoystv/6/main/0…` | ✅ 已整合 | 140 | 116 | 164 站 / 9 直播 / 17 解析 |
 | 短剧 | `http://box.ufuzi.com/tv/qq/短剧频道/api.json` | ✅ 已整合 | 33 | 32 | 35 站 / 1 直播 / 4 解析 |
-| 东篱 | `https://raw.githubusercontent.com/chitue/dongliTV/…` | ✅ 已整合 | 48 | 41 | 93 站 / 12 直播 / 9 解析 |
-| 嗷呜 | `https://9763.kstore.vip/aowu.json` | ✅ 已整合 | 78 | 78 | 84 站 / 6 直播 / 2 解析 |
-| L佬 | `https://android.lushunming.qzz.io/json/index.json` | ✅ 已整合 | 32 | 29 | 45 站 / 4 直播 / 35 解析 |
+| 东篱 | `https://raw.githubusercontent.com/chitue/dongliTV/…` | ✅ 已整合 | 48 | 33 | 93 站 / 12 直播 / 9 解析 |
+| 嗷呜 | `https://9763.kstore.vip/aowu.json` | ✅ 已整合 | 78 | 75 | 84 站 / 6 直播 / 2 解析 |
+| L佬 | `https://android.lushunming.qzz.io/json/index.json` | ✅ 已整合 | 32 | 20 | 45 站 / 4 直播 / 35 解析 |
 | 苹果CMS | `https://pastebin.com/raw/gtbKvnE1` | ✅ 已整合 | 19 | 1 | 21 站 / 0 直播 / 51 解析 |
 | 星光影库 | `https://xkykmovie.com/api/tvbox/config` | ✅ 已整合 | 1 | 1 | 3 站 / 0 直播 / 2 解析 |
 
@@ -68,10 +70,11 @@
 
 | 原因 | 数量 |
 | --- | ---: |
-| 规则文件失效（404/超时） | 130 |
-| 接口失效（HTTP 错误/超时/非 JSON） | 109 |
-| jar 失效（spider 包 404/超时） | 72 |
-| jar 内找不到对应 csp 类（站点会闪退） | 15 |
+| 网盘站点（需网盘账号 / 转存才能播） | 126 |
+| 规则文件失效（404/超时） | 109 |
+| 接口失效（HTTP 错误/超时/非 JSON） | 105 |
+| jar 失效（spider 包 404/超时） | 68 |
+| jar 内找不到对应 csp 类（站点会闪退） | 4 |
 | unknown api | 1 |
 | JS 引擎文件失效 | 1 |
 

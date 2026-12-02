@@ -4,6 +4,7 @@ import os, sys, json, re, time
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from names import clean_name, make_key
+from panfilter import is_netdisk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "work")
@@ -38,6 +39,10 @@ if os.path.exists(missing_cls_path):
 
 for s in c["sites"]:
     api = str(s["api"]).strip()
+    netdisk, why = is_netdisk(s)
+    if netdisk:
+        dropped.append((s, "netdisk: " + why))
+        continue
     if (api, s["jar_abs"]) in missing_cls:
         dropped.append((s, "jar: class not found"))
         continue

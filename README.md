@@ -4,7 +4,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `tvbox-merged.json` | **单仓聚合配置**：合并 26 个接口源、剔除失效线路后的成品（890 站点） |
+| `tvbox-merged.json` | **单仓聚合配置**：合并 26 个接口源、剔除失效与网盘线路后的成品（804 站点） |
 | `REPORT.md` | 聚合与可用性检测报告（各源状态、剔除原因、使用方式） |
 | `dropped.csv` | 被剔除线路的逐条清单（站点名 / 来源 / 失效原因 / 失效地址） |
 | `live.txt` | TVBox 直播源（TXT 格式） |
@@ -18,16 +18,18 @@
 
 | 项目 | 数量 |
 | --- | ---: |
-| 可用点播站点 | 890 |
+| 可用点播站点 | 804 |
 | 可用解析接口 | 40 |
 | 合并前候选站点 | 1218 |
-| 剔除失效站点 | 328 |
+| 剔除失效线路 | 288 |
+| 剔除网盘站点 | 126 |
 
 站点命名规则：
 
 - 站点名**已去掉全部 emoji / 符号图标以及名称中间的空格**，并清理 `┃`、`【】`、`()` 等装饰（如 `💓花卷┃4K💓` → `花卷4K`）；
 - 名称取的是**网站自己的名字**，名字里夹带的网址 / 域名片段会被去掉（如 `豆瓣 主线：http://嗷呜.cc/tv` → `豆瓣主线`）；
 - 站点 `key` **直接由站点名生成**（如 `花卷4K`），重名自动加 `_2`、`_3`；
+- **网盘类线路已剔除**：名称含「网盘 / 云盘 / 盘搜 / 夸克 / 阿里 / 115 / 天翼 / 百度 / 迅雷 / 光鸭」，或爬虫类名属于 `Pan*`、`Quark*`、`Xunlei*`、`TgSearch*网盘` 的，全部不收录（这类必须登录网盘转存才能播）；
 - **配置中不含直播源**（`lives` 已移除）。
 
 ### 访问地址
@@ -35,11 +37,11 @@
 jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.5/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.6/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.5/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.6/tvbox-merged.json
 ```
 
 GitHub 加速镜像（国内可用）：
