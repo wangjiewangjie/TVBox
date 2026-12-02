@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-_probe_report.txt
-_speed_report.txt
-_*.txt
-!live.txt
