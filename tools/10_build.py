@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from names import clean_name, make_key
 from panfilter import is_netdisk
+from catfilter import classify
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "work")
@@ -42,6 +43,12 @@ for s in c["sites"]:
     netdisk, why = is_netdisk(s)
     if netdisk:
         dropped.append((s, "netdisk: " + why))
+        continue
+    probe_site = dict(s)
+    probe_site["name"] = clean_name(s["name"])
+    keep, cat = classify(probe_site)
+    if not keep:
+        dropped.append((s, "category: " + cat))
         continue
     if (api, s["jar_abs"]) in missing_cls:
         dropped.append((s, "jar: class not found"))

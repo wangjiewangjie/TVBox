@@ -3,6 +3,7 @@
 import os, sys, json, csv, time
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catfilter import classify
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "work")
@@ -48,11 +49,15 @@ for s in srcs:
 
 reasons = Counter()
 netdisk_n = 0
+cat_removed = Counter()
 for d in sel["dropped"]:
     r = d["reason"]
     if r.startswith("netdisk"):
         netdisk_n += 1
         reasons["网盘站点（需网盘账号 / 转存才能播）"] += 1
+    elif r.startswith("category"):
+        cat = r.split(":", 1)[1].strip() or "其他"
+        cat_removed[cat] += 1
     elif r.startswith("jar: class"):
         reasons["jar 内找不到对应 csp 类（站点会闪退）"] += 1
     elif r.startswith("jar"):
@@ -89,10 +94,16 @@ A("| 可用解析接口 | **%d** |" % len(cfg["parses"]))
 A("| 播放器 flags | %d |" % len(cfg["flags"]))
 A("| 嗅探/广告规则 | %d 组 |" % len(cfg["rules"]))
 A("| 合并前候选站点 | %d |" % (len(sel["kept"]) + len(sel["dropped"])))
-A("| 剔除失效线路 | %d |" % (len(sel["dropped"]) - netdisk_n))
+A("| 剔除失效线路 | %d |" % (len(sel["dropped"]) - netdisk_n - sum(cat_removed.values())))
 A("| 剔除网盘站点 | %d |" % netdisk_n)
+A("| 剔除非影视类站点 | %d |" % sum(cat_removed.values()))
 A("")
 A("站点类型分布：" + "　".join("%s %d" % (type_name.get(t, str(t)), n) for t, n in sorted(types.items())))
+A("")
+kept_cats = Counter(classify(s)[1] for s in cfg["sites"])
+A("保留内容分类：" + "　".join("%s %d" % (k, v) for k, v in kept_cats.most_common()))
+A("")
+A("剔除非影视类明细：" + "　".join("%s %d" % (k, v) for k, v in cat_removed.most_common()))
 A("")
 A("## 二、本次命名规则")
 A("")
