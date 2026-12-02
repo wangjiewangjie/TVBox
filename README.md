@@ -4,10 +4,12 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `tvbox-merged.json` | **单仓聚合配置**：合并 26 个接口源、剔除失效线路后的成品 |
+| `tvbox-merged.json` | **单仓聚合配置**：合并 26 个接口源、剔除失效线路后的成品（890 站点） |
 | `REPORT.md` | 聚合与可用性检测报告（各源状态、剔除原因、使用方式） |
 | `dropped.csv` | 被剔除线路的逐条清单（站点名 / 来源 / 失效原因 / 失效地址） |
 | `live.txt` | TVBox 直播源（TXT 格式） |
+| `api.json` | 直播配置（含 `lives` 字段，给「配置地址」型壳子用） |
+| `verify.html` | 本地验证页 |
 | `tools/` | 可复现的抓取、解析、探测、生成脚本 |
 
 ## 一、单仓聚合配置（推荐）
@@ -28,7 +30,27 @@
 - 站点 `key` **直接由站点名生成**（如 `花卷4K`），重名自动加 `_2`、`_3`；
 - **配置中不含直播源**（`lives` 已移除）。
 
-怎么导入：TVBox / 影视仓 → 设置 → **配置地址**，填本文件的在线 raw 地址或选择本地文件。
+### 访问地址
+
+国内（Gitee，访问更稳）：
+
+```
+https://gitee.com/jiewangjiewang/tvbox/raw/main/tvbox-merged.json
+```
+
+GitHub：
+
+```
+https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/tvbox-merged.json
+```
+
+CDN（jsDelivr，带版本号避免缓存）：
+
+```
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@main/tvbox-merged.json
+```
+
+导入方式：TVBox / 影视仓 → 设置 → **配置地址**，填上面任一地址或选择本地文件。
 配置里所有相对路径已改写成绝对地址，放在任何位置都能加载。
 
 > 检测细节、每个源的存活情况、以及被剔除线路的原因，见 [REPORT.md](REPORT.md)。
@@ -49,9 +71,7 @@ python tools/14_report.py     # 生成 REPORT.md 与 dropped.csv
 
 请填到 **设置 → 直播源 / 直播配置**，不要填到「点播/接口」地址。
 
-### 在线订阅地址
-
-Gitee（国内访问更稳）：
+### 国内推荐（Gitee，访问更稳）
 
 ```
 https://gitee.com/jiewangjiewang/tvbox/raw/master/live.txt
@@ -61,17 +81,33 @@ https://gitee.com/jiewangjiewang/tvbox/raw/master/live.txt
 https://gitee.com/jiewangjiewang/tvbox/raw/main/live.txt
 ```
 
-GitHub：
+配置文件（含 `lives` 字段）：
+
+```
+https://gitee.com/jiewangjiewang/tvbox/raw/master/api.json
+```
+
+### 国际 / CDN 备用
+
+```
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.3/live.txt
+```
+
+```
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.3/live.txt
+```
 
 ```
 https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/live.txt
 ```
 
+> 不要再用 `cdn.jsdelivr.net/...@main/...`，该路径容易缓存旧文件。
+
 ### 在线查看
 
 Gitee 仓库：<https://gitee.com/jiewangjiewang/tvbox>
 
-### 格式说明
+## 格式说明
 
 `live.txt` 为标准 TXT 直播源：
 
@@ -79,6 +115,8 @@ Gitee 仓库：<https://gitee.com/jiewangjiewang/tvbox>
 分组名,#genre#
 频道名,地址1#地址2#地址3
 ```
+
+本地验证页：打开 `verify.html`（建议在仓库目录运行 `python -m http.server 8765`）。
 
 ## 免责声明
 
