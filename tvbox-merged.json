@@ -13,30 +13,7 @@
    "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt",
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
   },
-  {
-   "key": "漫剧小龙",
-   "name": "漫剧小龙",
-   "type": 3,
-   "类型": "短剧",
-   "api": "csp_ManJuAiHuoLongGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174",
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "漫剧小猫",
-   "name": "漫剧小猫",
-   "type": 3,
-   "类型": "短剧",
-   "api": "csp_ManJuAiQiMaoGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174",
-   "quickSearch": 1,
-   "filterable": 1
-  },
+ 
   {
    "key": "共和动漫",
    "name": "共和动漫",
@@ -177,15 +154,6 @@
    "filterable": 1
   },
   {
-   "key": "红果",
-   "name": "红果",
-   "type": 3,
-   "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/红果.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "全看影院",
    "name": "全看影院",
    "type": 3,
@@ -262,15 +230,6 @@
    "name": "山木",
    "type": 3,
    "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "腾爱优b站",
-   "name": "腾爱优b站",
-   "type": 3,
-   "api": "https://pan.vron.cn/down.php/35c7a3aab09403c05ff7e008367baa85.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -428,76 +387,6 @@
    "filterable": 1
   },
   {
-   "key": "天神别腾讯",
-   "name": "天神别腾讯",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://gh-proxy.com/raw.githubusercontent.com/IY-CPU/IY/main/lib/藤藤.png",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "天神别芒果",
-   "name": "天神别芒果",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://gh-proxy.com/raw.githubusercontent.com/IY-CPU/IY/main/lib/茫茫.png",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "腾讯",
-   "name": "腾讯",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://fastlink.cokey.xyz/f/1MOEc5/%E8%85%BE%E8%85%BE.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "芒果",
-   "name": "芒果",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://fastlink.cokey.xyz/f/pm88tj/%E8%8A%92%E6%9E%9C.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "哔哩",
-   "name": "哔哩",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://fastlink.cokey.xyz/f/BbmbUe/%E5%93%94%E5%93%A9.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "奇异",
-   "name": "奇异",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://fastlink.cokey.xyz/f/MAmbcW/%E5%A5%87%E5%BC%82.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "优酷",
-   "name": "优酷",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-   "ext": "https://fastlink.cokey.xyz/f/9Y0jHb/%E4%BC%98%E9%85%B7.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "华数",
    "name": "华数",
    "type": 3,
@@ -571,56 +460,6 @@
    "name": "金牌影视",
    "type": 3,
    "api": "https://fastlink.cokey.xyz/f/AGJeHm/%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "哔哩X",
-   "name": "哔哩X",
-   "type": 3,
-   "api": "http://nn.4688888.xyz/js/drpy2.min.js",
-   "ext": "http://nn.4688888.xyz/js/哔哩视频.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "优酷X",
-   "name": "优酷X",
-   "type": 3,
-   "api": "http://nn.4688888.xyz/js/drpy2.min.js",
-   "ext": "http://nn.4688888.xyz/js/优酷弹幕.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "爱奇艺X",
-   "name": "爱奇艺X",
-   "type": 3,
-   "api": "http://nn.4688888.xyz/js/drpy2.min.js",
-   "ext": "http://nn.4688888.xyz/js/爱奇艺.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "企鹅X",
-   "name": "企鹅X",
-   "type": 3,
-   "api": "http://nn.4688888.xyz/js/drpy2.min.js",
-   "ext": "http://nn.4688888.xyz/js/腾讯视频.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "芒果X",
-   "name": "芒果X",
-   "type": 3,
-   "api": "http://nn.4688888.xyz/js/drpy2.min.js",
-   "ext": "http://nn.4688888.xyz/js/芒果视频.js",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
