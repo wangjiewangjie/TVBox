@@ -40,11 +40,11 @@
 jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.8/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.9/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.8/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.9/tvbox-merged.json
 ```
 
 GitHub 加速镜像（国内可用）：
