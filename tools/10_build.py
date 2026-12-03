@@ -157,12 +157,15 @@ for sid in [main_src] + list(src_kept):
         if isinstance(f, str) and f not in flags:
             flags.append(f)
 
+rules_path = os.path.join(ROOT, "tools", "rules.json")
+rules = json.load(open(rules_path, encoding="utf-8")) if os.path.exists(rules_path) else (main_cfg.get("rules") or [])
+
 config = {
     "spider": top_jar,
     "sites": out_sites,
     "parses": out_parses,
     "flags": flags,
-    "rules": main_cfg.get("rules") or [],
+    "rules": rules,
     "doh": main_cfg.get("doh") or [],
 }
 

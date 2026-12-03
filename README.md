@@ -33,18 +33,19 @@
 - 站点 `key` **直接由站点名生成**（如 `花卷4K`），重名自动加 `_2`、`_3`；
 - **只保留四类内容**：电影 / 电视剧 / 综艺 / 动漫。短剧、听书、音乐、直播、体育、少儿教育、漫画游戏、工具配置、资源搜索等全部剔除；
 - **网盘 / Token / 私有账号线路已剔除**：花卷、玩偶、立播、盘库、原盘、Emby、秒播、韩小圈、B 站空 Cookie、本地目录、Youtube 等；以及 `AiNew* / Wogg / Libvio / WexAi* / SheQu* / Emby*` 等需扫码或填 Token 才能播的爬虫类（TVBox 上要么弹 Token，要么直接不可用）；
-- **配置中不含直播源**（`lives` 已移除）。
+- **配置中不含直播源**（`lives` 已移除）；
+- **rules 已精简为 7 组**：`proxy` 只保留 GitHub / jsDelivr / 镜像等加载类主机，去掉了 11 个国内视频 CDN（走代理反而更慢、部分还拒绝海外 IP）和 3 条已无对应站点的死规则（磁力广告、火山嗅探、抖音嗅探）；六组去广告规则保持原样。
 
 ### 访问地址
 
 jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.9/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.10/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.9/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.10/tvbox-merged.json
 ```
 
 GitHub 加速镜像（国内可用）：

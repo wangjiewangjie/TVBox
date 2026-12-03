@@ -1,0 +1,49 @@
+[
+  {
+    "name": "proxy",
+    "hosts": [
+      "raw.githubusercontent.com",
+      "cdn.jsdelivr.net",
+      "fastly.jsdelivr.net",
+      "gcore.jsdelivr.net",
+      "testingcf.jsdelivr.net",
+      "gh-proxy.com",
+      "gh-proxy.org",
+      "ghfast.top"
+    ]
+  },
+  {
+    "name": "量子",
+    "hosts": ["vip.lz", "hd.lz", "v.cdnlz", "cdnlz", "lz-cdn"],
+    "regex": ["18.5333", "18.6666", "19.2", "19.0666", "15.1666", "15.2666", "15.025"]
+  },
+  {
+    "name": "非凡",
+    "hosts": ["vip.ffzy", "hd.ffzy", "ffzy"],
+    "regex": ["25.0666", "25.08", "25.1", "25.2", "25.4", "25.5"]
+  },
+  {
+    "name": "暴风",
+    "hosts": ["bfzy", "bfzypc"],
+    "regex": [
+      "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:3,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+      "15.1666",
+      "15.2666"
+    ]
+  },
+  {
+    "name": "索尼",
+    "hosts": ["suonizy", "snzy"],
+    "regex": ["15.1666", "15.2666", "15.025"]
+  },
+  {
+    "name": "优质",
+    "hosts": ["yzzy", "yzzy1", "yzzy2"],
+    "regex": ["16.6", "16.6333", "16.6666"]
+  },
+  {
+    "name": "海外看",
+    "hosts": ["haiwaikan"],
+    "regex": ["8.16", "8.1748", "10.0099", "10.3333", "10.85", "12.33", "16.0599"]
+  }
+]
