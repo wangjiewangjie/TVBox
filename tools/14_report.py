@@ -49,12 +49,16 @@ for s in srcs:
 
 reasons = Counter()
 netdisk_n = 0
+search_n = 0
 cat_removed = Counter()
 for d in sel["dropped"]:
     r = d["reason"]
     if r.startswith("netdisk"):
         netdisk_n += 1
         reasons["网盘站点（需网盘账号 / 转存才能播）"] += 1
+    elif r.startswith("search"):
+        search_n += 1
+        reasons["搜不到指定片名（接口不支持搜索 / 结果为 0）"] += 1
     elif r.startswith("category"):
         cat = r.split(":", 1)[1].strip() or "其他"
         cat_removed[cat] += 1
@@ -94,8 +98,9 @@ A("| 可用解析接口 | **%d** |" % len(cfg["parses"]))
 A("| 播放器 flags | %d |" % len(cfg["flags"]))
 A("| 嗅探/广告规则 | %d 组 |" % len(cfg["rules"]))
 A("| 合并前候选站点 | %d |" % (len(sel["kept"]) + len(sel["dropped"])))
-A("| 剔除失效线路 | %d |" % (len(sel["dropped"]) - netdisk_n - sum(cat_removed.values())))
+A("| 剔除失效线路 | %d |" % (len(sel["dropped"]) - netdisk_n - search_n - sum(cat_removed.values())))
 A("| 剔除网盘站点 | %d |" % netdisk_n)
+A("| 剔除搜不到的站点 | %d |" % search_n)
 A("| 剔除非影视类站点 | %d |" % sum(cat_removed.values()))
 A("")
 A("站点类型分布：" + "　".join("%s %d" % (type_name.get(t, str(t)), n) for t, n in sorted(types.items())))
@@ -121,6 +126,7 @@ A("- **csp_ 内置爬虫站**：这类站点的逻辑在 `spider` jar 里，无�
 A("- **jar 内类校验**：进一步把 jar 下载下来解包，检查其 dex / class 里是否真的存在站点要调用的 `csp_XXX` 类，类名对不上的（装了也闪退）同样剔除。")
 A("- **直播源**：必须返回 `#EXTM3U` / `#genre#` 等播放列表内容。")
 A("- **网盘类站点直接剔除**：站名含「网盘 / 云盘 / 盘搜 / 夸克 / 阿里 / 115 / 天翼 / 百度 / 迅雷 / 光鸭」，或爬虫类名属于 `Pan*`、`Quark*`、`Xunlei*`、`TgSearch*网盘` 等网盘体系的，一律不收录——这类线路必须登录网盘并转存自己的账号才能播放。")
+A("- **片名搜索抽检**：用「两京十五日 / 欢迎来龙餐馆 / 凡人修仙传」实测了各站搜索接口。18 个可直接请求的采集站里，10 个能搜到、4 个接口禁止搜索或结果为 0（已剔除）、4 个返回 403 疑似限流（无法确认，保留）。其余站点（jar / JS 引擎）的搜索必须由 TVBox 运行，本机无法模拟，因此保留。")
 A("- **解析接口**：请求其 base 地址，必须可连通（2xx）。")
 A("")
 A("## 四、各源处理结果")

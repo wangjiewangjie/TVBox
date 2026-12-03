@@ -4,7 +4,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `tvbox-merged.json` | **单仓聚合配置**：只保留电影 / 电视剧 / 综艺 / 动漫四类，已剔除失效、网盘和非影视线路（578 站点） |
+| `tvbox-merged.json` | **单仓聚合配置**：只保留电影 / 电视剧 / 综艺 / 动漫四类，已剔除失效、网盘和非影视线路（574 站点） |
 | `REPORT.md` | 聚合与可用性检测报告（各源状态、剔除原因、使用方式） |
 | `dropped.csv` | 被剔除线路的逐条清单（站点名 / 来源 / 失效原因 / 失效地址） |
 | `live.txt` | TVBox 直播源（TXT 格式） |
@@ -18,12 +18,13 @@
 
 | 项目 | 数量 |
 | --- | ---: |
-| 可用点播站点 | 578 |
+| 可用点播站点 | 574 |
 | 可用解析接口 | 40 |
 | 合并前候选站点 | 1218 |
 | 剔除失效线路 | 239 |
 | 剔除网盘站点 | 126 |
 | 剔除非影视类站点 | 275 |
+| 剔除搜不到的站点 | 4 |
 
 站点命名规则：
 
@@ -39,11 +40,11 @@
 jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.7/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.8/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.7/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.8/tvbox-merged.json
 ```
 
 GitHub 加速镜像（国内可用）：

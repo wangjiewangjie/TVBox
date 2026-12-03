@@ -38,8 +38,20 @@ if os.path.exists(missing_cls_path):
         if isinstance(m, dict):
             missing_cls.add((m.get("api"), m.get("jar")))
 
+search_empty = json.load(open(os.path.join(ROOT, "tools", "search_empty.json"), encoding="utf-8"))
+empty_apis = [x["api"].rstrip("/").lower() for x in search_empty["sites"]]
+
+
+def is_search_empty(api):
+    a = str(api).rstrip("/").lower()
+    return any(a == e or a.startswith(e) for e in empty_apis)
+
+
 for s in c["sites"]:
     api = str(s["api"]).strip()
+    if is_search_empty(api):
+        dropped.append((s, "search: 搜不到指定片名"))
+        continue
     netdisk, why = is_netdisk(s)
     if netdisk:
         dropped.append((s, "netdisk: " + why))

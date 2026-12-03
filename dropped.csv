@@ -231,6 +231,7 @@ IK,dxawi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,htt
 💝分享官方,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/py/en_gf.js
 💝分享官源,fenxiang,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://cj.jusj.top/api.php/provide/vod/?ac=list
 💝分享巴士,fenxiang,4,api: http 404,https://py.doube.eu.org/v2/spider?site=6b5899d243816bacb8712de7ab6ceb89
+💝分享影迷,fenxiang,4,search: 搜不到指定片名,http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod/?ac=list
 💝分享毒舌,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/laozhang/毒舌影视.js
 💝分享永乐,fenxiang,3,api: http 404,https://gh-proxy.org/https://raw.githubusercontent.com/alantang1977/X/main/py/永乐视频.py
 💝分享爱剧,fenxiang,3,ext: TimeoutError: timed out,https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/ppx.py
@@ -399,6 +400,7 @@ UC盘,hajimi,3,netdisk: 名称含网盘关键词,https://fastlink.cokey.xyz/f/ww
 迅雷*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
 迅雷|推送,hajimi,4,netdisk: 名称含网盘关键词,https://so.yinpai.xyz/api.php?type=xunlei
 配置中心,hajimi,3,category: 工具/配置,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
+采集,hajimi,1,search: 搜不到指定片名,https://api.wsyzy.net/api.php/provide/vod
 采集┃聚合,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/cj/cjjh.php?ac=list
 采集集合+,hajimi,4,api: TimeoutError: timed out,http://zhangqun1818.serv00.net/cj/cjjh.php
 阿里*云盘,hajimi,3,netdisk: 名称含网盘关键词,https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar
@@ -406,6 +408,7 @@ UC盘,hajimi,3,netdisk: 名称含网盘关键词,https://fastlink.cokey.xyz/f/ww
 🌼如意┃影视🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://cj.rycjapi.com/api.php/provide/vod
 🌼影视┃工厂🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://cj.lziapi.com/api.php/provide/vod/
 🌼电影┃天堂🌼,hajimi,1,api: TimeoutError: timed out,https://caiji.dyttzyapi.com/api.php/provide/vod
+🌼茅台┃影视🌼,hajimi,1,search: 搜不到指定片名,https://caiji.maotaizy.cc/api.php/provide/vod
 🌼豆瓣┃影视🌼,hajimi,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://caiji.dbzy5.com/api.php/provide/vod
 🌼量子┃影视🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8
 🌼非凡┃资源🌼,hajimi,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://ffzy1.tv/api.php/provide/vod/
@@ -490,6 +493,7 @@ FOX资源(切),pingguo,1,api: html page,https://api.foxzyapi.com/api.php/provide
 速更资源(切),pingguo,1,api: no json,https://sugengzy.cn/api.php/provide/vod/
 酷点资源(切),pingguo,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,https://kudianzy.com/api.php/provide/vod/
 量子资源(切),pingguo,1,api: ConnectionResetError: [WinError 10054] 远程主机强迫关,http://cj.lziapi.com/api.php/provide/vod/
+闪电资源(切),pingguo,1,search: 搜不到指定片名,http://sdzyapi.com/api.php/provide/vod/
 韩剧资源(切),pingguo,1,api: http 503,http://www.hanjuzy.com/inc/apijson_vod.php
 鱼乐资源(切),pingguo,1,api: gaierror: [Errno 11001] getaddrinfo failed,https://api.ylzy1.com/api.php/provide/vod/
 推送,wang2xiao_new,3,category: 工具/配置,http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174
