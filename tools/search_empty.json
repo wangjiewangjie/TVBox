@@ -1,0 +1,10 @@
+{
+  "_note": "CMS/采集接口已确认搜不到「两京十五日 / 欢迎来龙餐馆 / 凡人修仙传」的站点，按用户要求剔除。",
+  "checked_titles": ["两京十五日", "欢迎来龙餐馆", "凡人修仙传"],
+  "sites": [
+    {"api": "https://api.wsyzy.net/api.php/provide/vod", "name": "采集", "reason": "接口返回「暂不支持搜索」"},
+    {"api": "https://caiji.maotaizy.cc/api.php/provide/vod", "name": "茅台影视", "reason": "接口返回「Current API forbids keyword search」"},
+    {"api": "http://sdzyapi.com/api.php/provide/vod", "name": "闪电资源切", "reason": "接口返回「暂不支持搜索」"},
+    {"api": "http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod", "name": "分享影迷", "reason": "接口搜索正常，但三个片名均为 0 结果"}
+  ]
+}
