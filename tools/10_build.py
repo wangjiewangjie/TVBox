@@ -128,20 +128,24 @@ for s in kept:
     out_sites.append(item)
 
 # ---------- parses ----------
-out_parses = []
-seen_parse = set()
-for p in c["parses"]:
-    from urllib.parse import urlsplit, urlunsplit
-    sp = urlsplit(p["url"])
-    base = urlunsplit((sp.scheme, sp.netloc, sp.path or "/", "", ""))
-    r = probe.get(base)
-    if r and r.get("ok"):
-        raw = dict(p["raw"])
-        sig = (raw.get("url") or "").strip().lower()
-        if sig in seen_parse:
-            continue
-        seen_parse.add(sig)
-        out_parses.append(raw)
+parses_path = os.path.join(ROOT, "tools", "parses.json")
+if os.path.exists(parses_path):
+    out_parses = json.load(open(parses_path, encoding="utf-8"))
+else:
+    out_parses = []
+    seen_parse = set()
+    for p in c["parses"]:
+        from urllib.parse import urlsplit, urlunsplit
+        sp = urlsplit(p["url"])
+        base = urlunsplit((sp.scheme, sp.netloc, sp.path or "/", "", ""))
+        r = probe.get(base)
+        if r and r.get("ok"):
+            raw = dict(p["raw"])
+            sig = (raw.get("url") or "").strip().lower()
+            if sig in seen_parse:
+                continue
+            seen_parse.add(sig)
+            out_parses.append(raw)
 
 # ---------- global spider & extras ----------
 jar_counts = Counter(s["jar_abs"] for s in kept if str(s["api"]).startswith("csp_"))
@@ -151,11 +155,15 @@ src_kept = Counter(s["src"] for s in kept)
 main_src = src_kept.most_common(1)[0][0] if src_kept else ""
 main_cfg = extracted["configs"].get(main_src, {})
 
-flags = []
-for sid in [main_src] + list(src_kept):
-    for f in (extracted["configs"].get(sid, {}).get("flags") or []):
-        if isinstance(f, str) and f not in flags:
-            flags.append(f)
+flags_path = os.path.join(ROOT, "tools", "flags.json")
+if os.path.exists(flags_path):
+    flags = json.load(open(flags_path, encoding="utf-8"))
+else:
+    flags = []
+    for sid in [main_src] + list(src_kept):
+        for f in (extracted["configs"].get(sid, {}).get("flags") or []):
+            if isinstance(f, str) and f not in flags:
+                flags.append(f)
 
 rules_path = os.path.join(ROOT, "tools", "rules.json")
 rules = json.load(open(rules_path, encoding="utf-8")) if os.path.exists(rules_path) else (main_cfg.get("rules") or [])

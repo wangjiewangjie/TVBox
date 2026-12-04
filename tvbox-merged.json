@@ -5296,71 +5296,50 @@
  ],
  "parses": [
   {
-   "name": "AB",
-   "type": 0,
-   "url": "http://jx.abplayer.top/?url="
+   "name": "Web聚合",
+   "type": 3,
+   "url": "Web"
+  },
+  {
+   "name": "Json并发",
+   "type": 2,
+   "url": "Parallel"
+  },
+  {
+   "name": "Json轮询",
+   "type": 2,
+   "url": "Sequence"
   },
   {
    "name": "虾米",
    "type": 0,
-   "url": "https://jx.xmflv.com/?url="
-  },
-  {
-   "name": "广告",
-   "type": 0,
-   "url": "https://yparse.ik9.cc/index.php?url="
-  },
-  {
-   "name": "有广告",
-   "type": 0,
-   "url": "https://jx.yparse.com/index.php?url="
-  },
-  {
-   "name": "1-看看",
-   "type": 0,
-   "url": "https://jx.m3u8.pw/?url="
-  },
-  {
-   "name": "5-OK解析",
-   "type": 0,
-   "url": "http://okjx.cc/?url=",
-   "parse": "1",
+   "url": "https://jx.xmflv.com/?url=",
    "ext": {
     "flag": [
      "qq",
      "腾讯",
      "qiyi",
+     "iqiyi",
      "爱奇艺",
      "奇艺",
      "youku",
      "优酷",
      "mgtv",
      "芒果",
+     "imgo",
      "letv",
      "乐视",
      "pptv",
      "PPTV",
      "sohu",
+     "搜狐",
      "bilibili",
      "哔哩哔哩",
-     "哔哩"
+     "哔哩",
+     "xigua",
+     "西瓜"
     ]
    }
-  },
-  {
-   "name": "8-aidou",
-   "type": 0,
-   "url": "https://jx.aidouer.net/?url="
-  },
-  {
-   "name": "m3u8(720)",
-   "type": 0,
-   "url": "https://jx.m3u8.tv/jiexi/?url="
-  },
-  {
-   "name": "freejson",
-   "type": 0,
-   "url": "https://h5.freejson.xyz/player/?url="
   },
   {
    "name": "夜幕",
@@ -5390,37 +5369,9 @@
    }
   },
   {
-   "name": "8090",
-   "url": "https://www.8090g.cn/?url="
-  },
-  {
-   "name": "懒懒2",
-   "type": 1,
-   "url": "http://lanlan.ckflv.cn/?url=",
-   "ext": {
-    "flag": [
-     "qiyi",
-     "qq",
-     "letv",
-     "sohu",
-     "youku",
-     "mgtv",
-     "bilibili",
-     "wasu",
-     "xigua",
-     "1905"
-    ]
-   }
-  },
-  {
-   "name": "解析03",
+   "name": "OK解析",
    "type": 0,
-   "url": "https://www.pangujiexi.com/pangu/?url="
-  },
-  {
-   "name": "777",
-   "type": 0,
-   "url": "https://jx.777jiexi.com/player/?url=",
+   "url": "http://okjx.cc/?url=",
    "ext": {
     "flag": [
      "qq",
@@ -5440,11 +5391,33 @@
      "bilibili",
      "哔哩哔哩",
      "哔哩"
-    ],
-    "header": {
-     "User-Agent": "okhttp/4.1.0"
-    }
+    ]
    }
+  },
+  {
+   "name": "M3U8",
+   "type": 0,
+   "url": "https://jx.m3u8.tv/jiexi/?url=",
+   "ext": {
+    "flag": [
+     "qq",
+     "腾讯",
+     "qiyi",
+     "iqiyi",
+     "爱奇艺",
+     "奇艺",
+     "youku",
+     "优酷",
+     "mgtv",
+     "芒果",
+     "imgo"
+    ]
+   }
+  },
+  {
+   "name": "8090",
+   "type": 0,
+   "url": "https://www.8090g.cn/?url="
   },
   {
    "name": "剖云",
@@ -5473,85 +5446,19 @@
    }
   },
   {
-   "name": "赛文",
-   "type": 1,
-   "url": "http://xiutan.shiyifacai.com/json/qingfeng.php?url=",
-   "ext": {
-    "flag": [
-     "seven"
-    ],
-    "header": {
-     "User-Agent": "Lavf/58.12.100"
-    }
-   }
-  },
-  {
-   "name": "8090嗅探",
+   "name": "冰豆",
    "type": 0,
-   "url": "https://www.8090g.cn/jiexi/?url="
+   "url": "https://bd.jx.cn/?url="
   },
   {
-   "name": "-咸鱼-",
+   "name": "盘古",
    "type": 0,
-   "url": "https://jx.xymp4.cc/?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.3124.68"
-    }
-   }
+   "url": "https://www.pangujiexi.com/pangu/?url="
   },
   {
-   "name": "-冰豆-",
+   "name": "CK播放器",
    "type": 0,
-   "url": "https://bd.jx.cn/?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "-77解析-",
-   "type": 0,
-   "url": "https://jx.77flv.cc/?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "-盘古-",
-   "type": 0,
-   "url": "https://www.playm3u8.cn/jiexi.php?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "-夜幕-",
-   "type": 0,
-   "url": "https://yemu.xyz/?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "星辰云解析",
-   "type": 1,
-   "url": "https://json.key521.cn/api/?key=df27d9ca9ec97e22c47f8565a50aa6f5&url="
-  },
-  {
-   "name": "解析8",
-   "type": 1,
-   "url": "https://www.nxflv.com/?url=",
-   "header": {
-    "User-Agent": "Mozilla/5.0"
-   }
+   "url": "https://www.ckplayer.vip/jiexi/?url="
   },
   {
    "name": "咸鱼",
@@ -5559,118 +5466,32 @@
    "url": "https://jx.xyflv.cc/?url=",
    "ext": {
     "header": {
-     "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36",
-     "referer": "https://www.xyflv.cc/"
+     "User-Agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36",
+     "Referer": "https://www.xyflv.cc/"
     }
    }
   },
   {
-   "name": "💝分享者解析",
-   "type": 1,
-   "url": "http://sspa8.top:8100/api/?key=酷喵专享&url="
-  },
-  {
-   "name": "💝分享者解析0",
-   "type": 1,
-   "url": "http://8.134.205.252:39466/ceshi/qianyi.php?key=rkd&url="
-  },
-  {
-   "name": "💝分享者解析2",
-   "type": 1,
-   "url": "http://zxy-th1.jsszks.dpdns.org:8090/?url="
-  },
-  {
-   "name": "💝分享者解析3",
-   "type": 1,
-   "url": "https://183933.xyz/xiaye.php?url="
-  },
-  {
-   "name": "💝分享者解析6",
-   "type": 1,
-   "url": "https://niubi.69mini.com/api/?key=0a93b8f6303b79f7be0465c30d305c44&url="
-  },
-  {
-   "name": "💝分享者解析8",
-   "type": 1,
-   "url": "http://zq0143yimmi.xian.zxtongshuo.cn/qq.php?url="
-  },
-  {
-   "name": "💕分享者嗅探",
+   "name": "77FLV",
    "type": 0,
-   "url": " https://jx.789jiexi.net:4433/?url="
+   "url": "https://jx.77flv.cc/?url="
   },
   {
-   "name": "2号接口",
-   "type": 0,
-   "url": "https://www.ckplayer.vip/jiexi/?url=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 9; DUK-AL20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.101 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "6号接口",
-   "type": 0,
-   "url": "https://z1.m1907.top/?jx=",
-   "ext": {
-    "header": {
-     "user-agent": "Mozilla/5.0 (Linux; Android 9; DUK-AL20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.101 Mobile Safari/537.36"
-    }
-   }
-  },
-  {
-   "name": "嗷呜",
-   "type": 0,
-   "url": "https://free.maccms.xyz?url="
-  },
-  {
-   "name": "随便2",
+   "name": "懒懒",
    "type": 1,
-   "url": "https://www.nfjx.xyz/home/api?type=ys&uid=5767995&key=ijkmovxDEHIJPQRW69&url="
-  },
-  {
-   "name": "线路NX",
-   "type": 1,
-   "url": "https://vip.nxflv.com/home/api?uid=701203&key=bltuyCEFKLTX013679&url="
-  },
-  {
-   "name": "欢雨",
-   "type": 1,
-   "url": "http://www.youhuifuligou.com/json/?id=7&url=",
+   "url": "http://lanlan.ckflv.cn/?url=",
    "ext": {
     "flag": [
-     "qq",
-     "腾讯",
      "qiyi",
-     "爱奇艺",
-     "奇艺",
-     "youku",
-     "优酷",
+     "qq",
      "letv",
-     "乐视",
+     "sohu",
+     "youku",
+     "mgtv",
+     "bilibili",
+     "wasu",
      "xigua",
-     "西瓜"
-    ]
-   }
-  },
-  {
-   "name": "leduo",
-   "type": 1,
-   "url": "https://api.ldjx.cc/wp-api/getvodurl.php?token=1001&vid=",
-   "ext": {
-    "flag": [
-     "leduo"
-    ]
-   }
-  },
-  {
-   "name": "ltnb04",
-   "type": 0,
-   "url": "https://vip.bljiex.com/?v=",
-   "ext": {
-    "flag": [
-     "ltnb"
+     "1905"
     ]
    }
   }
@@ -5681,6 +5502,7 @@
   "优 酷",
   "优酷视频",
   "qq",
+  "QQ",
   "腾讯",
   "腾 讯",
   "腾讯视频",
@@ -5689,12 +5511,15 @@
   "奇艺",
   "爱奇艺",
   "爱 奇 艺",
+  "奇艺视频",
   "m1905",
   "xigua",
+  "西瓜视频",
   "letv",
   "leshi",
   "乐视",
   "乐 视",
+  "乐视视频",
   "sohu",
   "搜狐",
   "搜 狐",
@@ -5705,61 +5530,32 @@
   "imgo",
   "芒果TV",
   "芒 果 T V",
+  "芒果视频",
   "bilibili",
+  "哔哩",
+  "哔哩哔哩",
   "哔 哩",
   "哔 哩 哔 哩",
-  "SPA",
-  "YuMi-vip",
   "pptv",
   "PPTV",
+  "wasu",
+  "migu",
+  "douyin",
   "ltnb",
   "rx",
-  "SLYS4k",
-  "tucheng",
-  "BYGA",
-  "luanzi",
-  "dxzy",
-  "QEYSS",
-  "aliyun",
-  "AliS",
-  "122",
-  "chuangying",
   "CL4K",
   "xfyun",
-  "wuduzy",
-  "wasu",
   "renrenmi",
-  "ppayun",
   "haiwaikan",
-  "cool",
   "dbm3u8",
-  "xmm",
-  "funshion",
-  "ruyi1080",
-  "ruyib1080",
-  "HG独家云",
-  "hgapp",
-  "hgvip",
-  "哔哩哔哩",
-  "哔哩",
-  "QQ",
-  "BYGB",
-  "西瓜视频",
-  "奇艺视频",
-  "芒果视频",
-  "乐视视频",
+  "ppayun",
+  "wuduzy",
+  "aliyun",
   "FY",
   "fy",
   "FeiYun",
   "feiyun",
-  "飞云",
-  "kuying -you",
-  "douyin",
-  "migu",
-  "B站(解析)",
-  "B站(AVC)",
-  "B站(HEVC)",
-  "B站(AV1)"
+  "飞云"
  ],
  "rules": [
   {
