@@ -188,7 +188,7 @@
   "分享奇异",
   "贱贱"
  ],
- "removed_count": 97,
+ "removed_count": 95,
  "sites": [
   {
    "key": "360资源采集",
@@ -252,7 +252,7 @@
   },
   {
    "key": "AGE动漫_2",
-   "name": "AGE动漫",
+   "name": "AGE动漫XYQ",
    "type": 3,
    "api": "csp_XYQHiker",
    "searchable": 1,
@@ -295,6 +295,17 @@
    "filterable": 1
   },
   {
+   "key": "爱看机器人_2",
+   "name": "爱看机器人L",
+   "type": 3,
+   "api": "csp_Ikanbot",
+   "searchable": 1,
+   "filterable": 0,
+   "ext": "{\"box\": \"TVBox\", \"danmu\": false}",
+   "jar": "https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07",
+   "quickSearch": 1
+  },
+  {
    "key": "爱看机器人",
    "name": "爱看机器人",
    "type": 3,
@@ -307,17 +318,6 @@
    "jar": "https://www.252035.xyz/z/custom_spider.jar;md5;43989964965deab2a4b6b48251043412",
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "爱看机器人_2",
-   "name": "爱看机器人",
-   "type": 3,
-   "api": "csp_Ikanbot",
-   "searchable": 1,
-   "filterable": 0,
-   "ext": "{\"box\": \"TVBox\", \"danmu\": false}",
-   "jar": "https://android.lushunming.qzz.io/jar/custom_spider.jar;md5;fb8d7d2d6098f45e22315b82a8ab1d07",
-   "quickSearch": 1
   },
   {
    "key": "嗷呜动漫XYQH",
@@ -352,6 +352,16 @@
    "filterable": 1
   },
   {
+   "key": "哔嘀影视_2",
+   "name": "哔嘀影视BD",
+   "type": 3,
+   "api": "csp_Bdys01",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/jar/vip.jar"
+  },
+  {
    "key": "哔嘀影视",
    "name": "哔嘀影视",
    "type": 3,
@@ -361,16 +371,6 @@
    "filterable": 1,
    "ext": "https://cdn.jsdelivr.net/gh/guot55/YGBH@main/h/哔嘀影视.json",
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/jar/XYQ1.jar"
-  },
-  {
-   "key": "哔嘀影视_2",
-   "name": "哔嘀影视",
-   "type": 3,
-   "api": "csp_Bdys01",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/jar/vip.jar"
   },
   {
    "key": "布布",
@@ -1057,6 +1057,17 @@
    "filterable": 1
   },
   {
+   "name": "魔都动漫DM",
+   "key": "魔都动漫_2",
+   "type": 3,
+   "api": "csp_DMmoduAmns",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960",
+   "filterable": 1
+  },
+  {
    "key": "魔都动漫",
    "name": "魔都动漫",
    "type": 3,
@@ -1065,17 +1076,6 @@
    "changeable": 0,
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174",
    "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "name": "魔都动漫",
-   "key": "魔都动漫_2",
-   "type": 3,
-   "api": "csp_DMmoduAmns",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 1,
-   "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960",
    "filterable": 1
   },
   {
@@ -1120,42 +1120,6 @@
    "filterable": 1
   },
   {
-   "key": "三六零",
-   "name": "三六零",
-   "type": 1,
-   "api": "https://360zy.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "playurl": "https://www.360jiexi.com/player/?url=",
-   "categories": [
-    "喜剧片",
-    "科幻片",
-    "恐怖片",
-    "爱情片",
-    "剧情片",
-    "战争片",
-    "记录片",
-    "国产剧",
-    "欧美剧",
-    "香港剧",
-    "韩国剧",
-    "台湾剧",
-    "日本剧",
-    "海外剧",
-    "泰国剧",
-    "国产动漫",
-    "日韩动漫",
-    "欧美动漫",
-    "港台动漫",
-    "海外动漫",
-    "大陆综艺",
-    "港台综艺",
-    "日韩综艺",
-    "欧美综艺"
-   ],
-   "filterable": 1
-  },
-  {
    "key": "骚火电影VIPXYQH",
    "name": "骚火电影VIPXYQH",
    "type": 3,
@@ -1172,15 +1136,6 @@
    "name": "山木",
    "type": 3,
    "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "山楂影视",
-   "name": "山楂影视",
-   "type": 3,
-   "api": "https://mpimg.cn/down.php/e02034214f0705bfe1e5f4d936f0925f.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -1327,5 +1282,27 @@
    "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960",
    "filterable": 1
   }
- ]
+ ],
+ "updated_note": "deduped spider scripts by content hash",
+ "dedupe": {
+  "dropped_content_duplicates": [
+   {
+    "dropped": "三六零",
+    "kept": "360资源-采集",
+    "reason": "same CMS response"
+   },
+   {
+    "dropped": "山楂影视(mpimg)",
+    "kept": "分享米诺",
+    "reason": "identical py script hash"
+   }
+  ],
+  "renamed_same_name_impls": {
+   "AGE动漫_2": "AGE动漫XYQ",
+   "爱看机器人_2": "爱看机器人L",
+   "哔嘀影视_2": "哔嘀影视BD",
+   "魔都动漫_2": "魔都动漫DM"
+  },
+  "kept": 95
+ }
 }
