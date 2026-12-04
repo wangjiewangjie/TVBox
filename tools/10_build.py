@@ -150,6 +150,11 @@ else:
 # ---------- global spider & extras ----------
 jar_counts = Counter(s["jar_abs"] for s in kept if str(s["api"]).startswith("csp_"))
 top_jar = jar_counts.most_common(1)[0][0] if jar_counts else ""
+spider_path = os.path.join(ROOT, "tools", "spider.txt")
+if os.path.exists(spider_path):
+    spider = open(spider_path, encoding="utf-8").read().strip() or top_jar
+else:
+    spider = top_jar
 
 src_kept = Counter(s["src"] for s in kept)
 main_src = src_kept.most_common(1)[0][0] if src_kept else ""
@@ -172,7 +177,7 @@ doh_path = os.path.join(ROOT, "tools", "doh.json")
 doh = json.load(open(doh_path, encoding="utf-8")) if os.path.exists(doh_path) else (main_cfg.get("doh") or [])
 
 config = {
-    "spider": top_jar,
+    "spider": spider,
     "sites": out_sites,
     "parses": out_parses,
     "flags": flags,
