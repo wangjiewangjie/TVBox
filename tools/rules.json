@@ -23,10 +23,7 @@
       "15.1666",
       "15.2666",
       "15.025",
-      "17.19",
-      "19.63",
       "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6.433333,[\\s\\S]*?#EXT-X-DISCONTINUITY",
-      "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:18.5333,[\\s\\S]*?#EXT-X-DISCONTINUITY",
       "#EXTINF.*?\\s+.*?1o.*?\\.ts\\s+"
     ]
   },
@@ -40,9 +37,6 @@
       "25.2",
       "25.4",
       "25.5",
-      "20.52",
-      "17.99",
-      "14.45",
       "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
       "#EXTINF.*?\\s+.*?1170(20|32).*?\\.ts\\s+",
       "#EXTINF.*?\\s+.*?1o.*?\\.ts\\s+"
@@ -72,7 +66,7 @@
   {
     "name": "优质",
     "hosts": ["yzzy", "yzzy1", "yzzy2", "yzzy.play", "cdn.yzzy", "yzzy-dy", "playback"],
-    "regex": ["16.6", "16.6333", "16.6666", "16.63", "16.45", "17.66", "18.66", "19.13"]
+    "regex": ["16.6", "16.6333", "16.6666"]
   },
   {
     "name": "海外看",
@@ -83,9 +77,6 @@
     "name": "快看",
     "hosts": ["kuaikan", "vip.kuaikan"],
     "regex": [
-      "15.32",
-      "15.231",
-      "18.066",
       "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:5,[\\s\\S]*?#EXT-X-DISCONTINUITY",
       "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:2.4,[\\s\\S]*?#EXT-X-DISCONTINUITY"
     ]
@@ -98,9 +89,6 @@
   {
     "name": "360",
     "hosts": ["lyhuicheng"],
-    "regex": [
-      "#EXTINF.*?\\s+.*?hrz8QcR9.*?\\.ts\\s+",
-      "#EXT-X-KEY:METHOD=NONE[\\s\\S]*?#EXT-X-DISCONTINUITY"
-    ]
+    "regex": ["#EXTINF.*?\\s+.*?hrz8QcR9.*?\\.ts\\s+"]
   }
 ]
