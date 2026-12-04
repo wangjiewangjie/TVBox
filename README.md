@@ -7,11 +7,11 @@
 jsDelivr（推荐，带版本号，国内通常可用）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.21/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.22/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.21/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.22/tvbox-merged.json
 ```
 
 GitHub 加速镜像：
@@ -59,8 +59,6 @@ TVBox / 影视仓 → 设置 → **配置地址**，填上面任一 URL。
 | `tvbox-merged.json` | 点播订阅配置（主文件） |
 | `live.txt` | 直播源（TXT），填到「直播源」，不要填到点播配置 |
 | `api.json` | 含 `lives` 的直播配置，给部分壳子用 |
-| `verify.html` | 本地核对页 |
-| `tools/` | 可手工维护的配置片段：`doh` / `flags` / `parses` / `rules` / `spider` |
 
 ## 直播源
 
@@ -80,8 +78,6 @@ https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.3/live.txt
 分组名,#genre#
 频道名,地址1#地址2
 ```
-
-本地预览：在仓库目录执行 `python -m http.server 8765`，浏览器打开 `verify.html`。
 
 ## 免责声明
 
