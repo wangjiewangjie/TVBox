@@ -65,8 +65,8 @@
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
   },
   {
-   "key": "歪比巴卜",
-   "name": "歪比巴卜",
+   "key": "📚歪比巴卜",
+   "name": "📚歪比巴卜",
    "type": 3,
    "playerType": 2,
    "api": "https://mpimg.cn/down.php/6f7f933b02ae7a30553c474642e92347.py",
@@ -175,8 +175,8 @@
    "filterable": 1
   },
   {
-   "key": "稀饭聚合",
-   "name": "稀饭聚合",
+   "key": "📚稀饭聚合",
+   "name": "📚稀饭聚合",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/影探聚合.py",
    "searchable": 1,
@@ -233,8 +233,8 @@
    "filterable": 1
   },
   {
-   "key": "华谊影视",
-   "name": "华谊影视",
+   "key": "📚华谊影视",
+   "name": "📚华谊影视",
    "type": 3,
    "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
    "searchable": 1,
@@ -323,8 +323,8 @@
    "filterable": 1
   },
   {
-   "key": "米诺4K",
-   "name": "米诺4K",
+   "key": "📚米诺4K",
+   "name": "📚米诺4K",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者mino.py",
    "searchable": 1,
@@ -344,8 +344,8 @@
    "filterable": 1
   },
   {
-   "key": "牛牛视频",
-   "name": "牛牛视频",
+   "key": "📚牛牛视频",
+   "name": "📚牛牛视频",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者牛牛.py",
    "categories": [
@@ -408,8 +408,8 @@
    "filterable": 1
   },
   {
-   "key": "影探4K",
-   "name": "影探4K",
+   "key": "📚影探4K",
+   "name": "📚影探4K",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/影探4K.py",
    "quickSearch": 1,
@@ -546,8 +546,8 @@
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
   },
   {
-   "key": "山有木兮",
-   "name": "山有木兮",
+   "key": "📚山有木兮",
+   "name": "📚山有木兮",
    "type": 3,
    "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
    "searchable": 1,
