@@ -65,8 +65,8 @@
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
   },
   {
-   "key": "巴卜",
-   "name": "巴卜",
+   "key": "歪比巴卜",
+   "name": "歪比巴卜",
    "type": 3,
    "playerType": 2,
    "api": "https://mpimg.cn/down.php/6f7f933b02ae7a30553c474642e92347.py",
@@ -120,8 +120,8 @@
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
   },
   {
-   "key": "懂片",
-   "name": "懂片",
+   "key": "懂片帝",
+   "name": "懂片帝",
    "type": 3,
    "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
    "searchable": 1,
@@ -129,8 +129,8 @@
    "filterable": 1
   },
   {
-   "key": "半日闲",
-   "name": "半日闲",
+   "key": "APP99",
+   "name": "APP99",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/app99.py",
    "ext": {
@@ -147,8 +147,8 @@
    "filterable": 1
   },
   {
-   "key": "分享北漂",
-   "name": "分享北漂",
+   "key": "北漂",
+   "name": "北漂",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
    "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/bpy.js",
@@ -175,8 +175,8 @@
    "filterable": 1
   },
   {
-   "key": "影探聚合",
-   "name": "影探聚合",
+   "key": "稀饭聚合",
+   "name": "稀饭聚合",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/影探聚合.py",
    "searchable": 1,
@@ -255,8 +255,8 @@
    "filterable": 1
   },
   {
-   "key": "橘汁",
-   "name": "橘汁",
+   "key": "橘汁视频",
+   "name": "橘汁视频",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py",
    "searchable": 1,
@@ -323,8 +323,8 @@
    "filterable": 1
   },
   {
-   "key": "分享米诺",
-   "name": "分享米诺",
+   "key": "米诺4K",
+   "name": "米诺4K",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者mino.py",
    "searchable": 1,
@@ -344,8 +344,8 @@
    "filterable": 1
   },
   {
-   "key": "分享牛牛",
-   "name": "分享牛牛",
+   "key": "牛牛视频",
+   "name": "牛牛视频",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者牛牛.py",
    "categories": [
@@ -371,8 +371,8 @@
    "filterable": 1
   },
   {
-   "key": "分享苹果",
-   "name": "分享苹果",
+   "key": "小苹果",
+   "name": "小苹果",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者小苹果.py",
    "searchable": 1,
@@ -380,8 +380,8 @@
    "filterable": 1
   },
   {
-   "key": "分享企鹅",
-   "name": "分享企鹅",
+   "key": "企鹅",
+   "name": "企鹅",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
    "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/qq.js",
@@ -390,8 +390,8 @@
    "filterable": 1
   },
   {
-   "key": "分享全看",
-   "name": "分享全看",
+   "key": "分享者全看",
+   "name": "分享者全看",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者全看.py",
    "searchable": 1,
@@ -399,8 +399,8 @@
    "filterable": 0
   },
   {
-   "key": "分享视讯",
-   "name": "分享视讯",
+   "key": "新视讯",
+   "name": "新视讯",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者新视讯.py",
    "searchable": 1,
@@ -447,8 +447,8 @@
    "filterable": 1
   },
   {
-   "key": "分享云朵",
-   "name": "分享云朵",
+   "key": "云朵",
+   "name": "云朵",
    "type": 3,
    "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/JS/分享者yunduo.js",
    "ext": {
@@ -468,8 +468,8 @@
    "filterable": 1
   },
   {
-   "key": "分享在线",
-   "name": "分享在线",
+   "key": "八戒影视",
+   "name": "八戒影视",
    "type": 3,
    "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
    "searchable": 1,
@@ -487,8 +487,8 @@
    "filterable": 1
   },
   {
-   "key": "咕噜",
-   "name": "咕噜",
+   "key": "咕噜咕噜",
+   "name": "咕噜咕噜",
    "type": 3,
    "api": "https://mpimg.cn/down.php/2542f809bfd6602273ad747965ce77f9.py",
    "searchable": 1,
@@ -546,8 +546,8 @@
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
   },
   {
-   "key": "山木",
-   "name": "山木",
+   "key": "山有木兮",
+   "name": "山有木兮",
    "type": 3,
    "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
    "searchable": 1,
@@ -555,8 +555,8 @@
    "filterable": 1
   },
   {
-   "key": "我的哔哩",
-   "name": "我的哔哩",
+   "key": "我的哔哩影视",
+   "name": "我的哔哩影视",
    "type": 3,
    "api": "https://meow.668yun.top/api/s/d26yObEbm8rr5LbHYgdJg2OsfmN3Skue/我的哔哩影视.py",
    "searchable": 1,
