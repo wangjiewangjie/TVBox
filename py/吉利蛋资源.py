@@ -1,21 +1,29 @@
 # -*- coding: utf-8 -*-
 """
-吉利蛋资源 · TVBox / FongMi Python 聚合爬虫
+吉利蛋资源 · TVBox / FongMi Python 爬虫
 
-基于当前仓库已筛选可用的苹果 CMS（MacCMS）采集接口做多源聚合：
-首页分类、分类翻页、搜索、详情、播放。
+直连底层接口（从现有站点脚本反查得到），不再二次包装别人的采集脚本 / MacCMS provide/vod：
 
-仅用于个人学习测试，请勿用于商业用途。
+1) 南瓜底层：https://api.apinangua.com
+   /api/home  /api/config  /api/channel/{tid}  /api/search  /api/video/{id}
+
+2) mw-movie 底层：https://www.lwdys.com （同源签名协议）
+   /api/mw-movie/anonymous/home/hotSearch
+   /api/mw-movie/anonymous/video/searchByWord
+   /api/mw-movie/anonymous/video/detail
+   /api/mw-movie/anonymous/v2/video/episode/url
+
+vod_id 形如：ng::123 / mw::456
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from urllib.parse import quote, urlencode, urlsplit, urlunsplit
-from xml.etree import ElementTree as ET
+from urllib.parse import quote
 
 try:
     import urllib.request as _ur
@@ -30,51 +38,49 @@ except Exception:
         pass
 
 
-# 来自 tvbox-merged.json 中实测可用的 JSON/XML 采集源
-SOURCES = [
-    {"key": "hongniu", "name": "红牛", "api": "https://www.hongniuzy2.com/api.php/provide/vod/", "fmt": "json"},
-    {"key": "hhzy", "name": "豪华", "api": "https://hhzyapi.com/api.php/provide/vod/", "fmt": "json"},
-    {"key": "modu", "name": "魔都", "api": "https://www.mdzyapi.com/api.php/provide/vod/", "fmt": "json"},
-    {"key": "bdzy", "name": "烂大街", "api": "https://api.apibdzy.com/api.php/provide/vod/", "fmt": "json"},
-    {"key": "zy360", "name": "360", "api": "https://360zy.com/api.php/provide/vod/", "fmt": "json"},
-    {"key": "iqiyi", "name": "异果", "api": "https://iqiyizyapi.com/api.php/provide/vod/", "fmt": "json"},
-]
-
-# 统一分类（各源 type_id 不完全一致时，用名称映射；请求时按源侧 class 再对齐）
-HOME_CLASS = [
-    {"type_id": "1", "type_name": "电影"},
-    {"type_id": "2", "type_name": "连续剧"},
-    {"type_id": "3", "type_name": "综艺"},
-    {"type_id": "4", "type_name": "动漫"},
-]
-
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+NG_HOST = "https://api.apinangua.com"
+MW_HOST = "https://www.lwdys.com"
+MW_SIGN_KEY = "cb808529bae6b6be45ecfab29a4889bc"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 TIMEOUT = 10
+PAGE_SIZE = 24
+
+# mw 分类（站点原始 type1）
+MW_CLASS = [
+    {"type_id": "mw:1", "type_name": "华视·电影"},
+    {"type_id": "mw:2", "type_name": "华视·电视剧"},
+    {"type_id": "mw:3", "type_name": "华视·综艺"},
+    {"type_id": "mw:4", "type_name": "华视·动漫"},
+]
 
 
 class Spider(BaseSpider):
     def __init__(self):
-        self.name = "吉利蛋资源"
-        self.sources = [dict(x) for x in SOURCES]
-        self._class_map = {}  # src_key -> {type_name: type_id}
-        self._session_headers = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*"}
+        self.ng_host = NG_HOST
+        self.mw_host = MW_HOST
+        self._img_bases = []
+        self._ng_home_cache = None
 
     def init(self, extend=""):
-        # extend 可覆盖源列表 JSON：[{"key","name","api","fmt"}]
-        if isinstance(extend, str) and extend.strip().startswith("["):
+        conf = {}
+        if isinstance(extend, str) and extend.strip().startswith("{"):
             try:
-                custom = json.loads(extend)
-                if isinstance(custom, list) and custom:
-                    self.sources = custom
+                conf = json.loads(extend)
             except Exception:
-                pass
+                conf = {}
+        elif isinstance(extend, dict):
+            conf = extend
+        if conf.get("ng_host"):
+            self.ng_host = str(conf["ng_host"]).rstrip("/")
+        if conf.get("mw_host"):
+            self.mw_host = str(conf["mw_host"]).rstrip("/")
         return None
 
     def getName(self):
-        return self.name
+        return "吉利蛋资源"
 
     def isVideoFormat(self, url):
-        return bool(re.search(r"\.(m3u8|mp4|flv|mkv)(\?|$)", str(url or ""), re.I))
+        return bool(re.search(r"\.(?:m3u8|mp4|mkv|flv|ts|mov|webm|m4v|mpd)(?:\?|$)", str(url or ""), re.I))
 
     def manualVideoCheck(self):
         return False
@@ -83,175 +89,337 @@ class Spider(BaseSpider):
         pass
 
     # ---------------- HTTP ----------------
-    def _encode(self, url):
-        sp = urlsplit(url)
-        path = quote(sp.path, safe="/%:@&=+$,;~*")
-        query = quote(sp.query, safe="=&%+")
-        return urlunsplit((sp.scheme, sp.netloc, path, query, sp.fragment))
-
-    def _get(self, url):
+    def _http_get(self, url, headers=None):
         if _ur is None:
             return None
-        req = _ur.Request(self._encode(url), headers=self._session_headers)
+        h = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*"}
+        if headers:
+            h.update(headers)
         try:
+            req = _ur.Request(url, headers=h)
             with _ur.urlopen(req, timeout=TIMEOUT) as r:
                 return r.read()
         except Exception:
             return None
 
-    def _api(self, src, params):
-        base = (src.get("api") or "").rstrip("/")
-        if not base:
-            return None
-        # 兼容已带 query 的地址
-        joiner = "&" if "?" in base else "?"
-        url = base + joiner + urlencode(params, doseq=True)
-        raw = self._get(url)
+    def _http_json(self, url, headers=None):
+        raw = self._http_get(url, headers=headers)
         if not raw:
             return None
-        text = raw.decode("utf-8", "ignore")
-        fmt = (src.get("fmt") or "json").lower()
-        if fmt == "xml" or text.lstrip().startswith("<"):
-            return self._parse_xml(text)
         try:
-            return json.loads(text)
+            return json.loads(raw.decode("utf-8", "ignore"))
         except Exception:
             return None
 
-    def _parse_xml(self, text):
-        # 简化 XML：尽量抽出 list/video 字段
-        try:
-            root = ET.fromstring(text)
-        except Exception:
+    def _build_qs(self, params):
+        pairs = []
+        for k, v in (params or {}).items():
+            if v is None or v == "":
+                continue
+            pairs.append("%s=%s" % (quote(str(k), safe=""), quote(str(v), safe="")))
+        return "&".join(pairs)
+
+    # ---------------- 南瓜底层 ----------------
+    def _ng_get(self, path, params=None):
+        url = self.ng_host.rstrip("/") + path
+        qs = self._build_qs(params)
+        if qs:
+            url += "?" + qs
+        body = self._http_json(url)
+        if not isinstance(body, dict):
             return None
-        out = {"list": [], "class": [], "page": 1, "pagecount": 1, "total": 0}
-        for cls in root.findall(".//class/ty"):
-            out["class"].append({"type_id": cls.get("id") or (cls.text or ""), "type_name": (cls.text or "").strip()})
-        lst = root.find("list")
-        if lst is not None:
-            out["page"] = int(lst.get("page") or 1)
-            out["pagecount"] = int(lst.get("pagecount") or 1)
-            out["total"] = int(lst.get("recordcount") or lst.get("total") or 0)
-            for v in lst.findall("video"):
-                item = {}
-                for child in list(v):
-                    item[child.tag] = (child.text or "").strip()
-                out["list"].append(item)
-        return out
-
-    # ---------------- helpers ----------------
-    def _ensure_class_map(self, src):
-        key = src["key"]
-        if key in self._class_map:
-            return self._class_map[key]
-        data = self._api(src, {"ac": "list"})
-        mapping = {}
-        if data:
-            for c in data.get("class") or []:
-                name = str(c.get("type_name") or "").strip()
-                tid = str(c.get("type_id") or "").strip()
-                if name and tid:
-                    mapping[name] = tid
-        self._class_map[key] = mapping
-        return mapping
-
-    def _resolve_tid(self, src, tid):
-        tid = str(tid or "")
-        mapping = self._ensure_class_map(src)
-        # 直接可用
-        if tid in set(mapping.values()):
-            return tid
-        # 按首页统一名映射
-        name = None
-        for c in HOME_CLASS:
-            if c["type_id"] == tid:
-                name = c["type_name"]
-                break
-        if name and name in mapping:
-            return mapping[name]
-        # 模糊包含
-        if name:
-            for k, v in mapping.items():
-                if name in k or k in name:
-                    return v
-        return tid
-
-    def _pack_id(self, src_key, vod_id):
-        return "%s::%s" % (src_key, vod_id)
-
-    def _unpack_id(self, vod_id):
-        s = str(vod_id or "")
-        if "::" in s:
-            a, b = s.split("::", 1)
-            return a, b
-        return self.sources[0]["key"], s
-
-    def _src_by_key(self, key):
-        for s in self.sources:
-            if s["key"] == key:
-                return s
-        return self.sources[0]
-
-    def _card(self, src, item):
-        vod_id = item.get("vod_id") or item.get("id") or ""
-        name = item.get("vod_name") or item.get("name") or ""
-        pic = item.get("vod_pic") or item.get("pic") or ""
-        remarks = item.get("vod_remarks") or item.get("vod_score") or item.get("type_name") or ""
-        src_name = src.get("name") or src.get("key")
-        if remarks:
-            remarks = "%s · %s" % (src_name, remarks)
+        # code 可能是整数 0，不能用 `or ""`（0 会被当成假值）
+        if "code" not in body:
+            code = ""
         else:
-            remarks = src_name
+            code = str(body.get("code"))
+        if code.lower() in ("0", "200", "ok", "success") and "data" in body:
+            return body["data"]
+        return None
+
+    def _ng_img(self, path):
+        url = str(path or "")
+        if not url:
+            return ""
+        if re.match(r"^https?://", url, re.I):
+            return url
+        if self._img_bases:
+            return self._img_bases[0].rstrip("/") + "/" + url.lstrip("/")
+        return url
+
+    def _ng_load_config(self):
+        data = self._ng_get("/api/config")
+        if isinstance(data, dict):
+            bases = data.get("storageBases")
+            if isinstance(bases, list):
+                self._img_bases = [
+                    str(b).rstrip("/")
+                    for b in bases
+                    if re.match(r"^https?://", str(b or ""), re.I)
+                ]
+
+    def _ng_card(self, row):
+        if not isinstance(row, dict) or row.get("id") is None:
+            return None
         return {
-            "vod_id": self._pack_id(src["key"], vod_id),
-            "vod_name": name,
-            "vod_pic": pic,
-            "vod_remarks": remarks,
+            "vod_id": "ng::%s" % row.get("id"),
+            "vod_name": str(row.get("title") or ""),
+            "vod_pic": self._ng_img(row.get("cover") or row.get("wide")),
+            "vod_remarks": "南瓜 · %s" % (row.get("latest") or row.get("category") or ""),
+            "vod_year": str(row.get("year") or ""),
+            "vod_area": str(row.get("region") or ""),
         }
 
-    def _page(self, items, pg, limit=20, total=None):
-        pg = int(pg or 1)
-        limit = int(limit or 20)
-        if total is None:
-            total = len(items)
+    def _ng_home(self):
+        if self._ng_home_cache:
+            return self._ng_home_cache
+        self._ng_load_config()
+        data = self._ng_get("/api/home")
+        classes, seen = [], set()
+        picks, pick_seen = [], set()
+        if isinstance(data, dict):
+            for row in data.get("rows") or []:
+                if not isinstance(row, dict):
+                    continue
+                ch = str(row.get("channel") or "")
+                if ch and ch not in seen:
+                    seen.add(ch)
+                    nm = str(row.get("name") or ch)
+                    classes.append({"type_id": "ng:%s" % ch, "type_name": "南瓜·%s" % nm})
+                for video in list(row.get("videos") or []) + list(row.get("ranking") or []):
+                    card = self._ng_card(video)
+                    if card and card["vod_id"] not in pick_seen:
+                        pick_seen.add(card["vod_id"])
+                        picks.append(card)
+            for row in data.get("hero") or []:
+                card = self._ng_card(row)
+                if card and card["vod_id"] not in pick_seen:
+                    pick_seen.add(card["vod_id"])
+                    picks.append(card)
+        if not classes:
+            classes = [
+                {"type_id": "ng:movie", "type_name": "南瓜·电影"},
+                {"type_id": "ng:tv", "type_name": "南瓜·剧集"},
+                {"type_id": "ng:variety", "type_name": "南瓜·综艺"},
+                {"type_id": "ng:anime", "type_name": "南瓜·动漫"},
+            ]
+        self._ng_home_cache = {"class": classes, "list": picks}
+        return self._ng_home_cache
+
+    def _ng_category(self, tid, pg, extend):
+        page = max(1, int(pg or 1))
+        params = {"page": page, "size": PAGE_SIZE, "sort": "new"}
+        if isinstance(extend, dict):
+            for k in ("genre", "region", "year"):
+                v = str(extend.get(k) or "")
+                if v and v != "all":
+                    params[k] = v
+            sort = str(extend.get("sort") or "")
+            if sort and sort != "all":
+                params["sort"] = sort
+        data = self._ng_get("/api/channel/" + quote(tid, safe=""), params)
+        rows = []
+        total = 0
+        if isinstance(data, dict):
+            rows = data.get("list") or []
+            total = int(data.get("total") or 0)
+        elif isinstance(data, list):
+            rows = data
+        items = [c for c in (self._ng_card(r) for r in rows) if c]
+        pagecount = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE) if total else page
+        if len(items) < PAGE_SIZE:
+            pagecount = page
+        return {"list": items, "page": page, "pagecount": pagecount, "limit": PAGE_SIZE, "total": total or len(items)}
+
+    def _ng_search(self, key, pg):
+        page = max(1, int(pg or 1))
+        data = self._ng_get("/api/search", {"q": key, "page": page, "size": PAGE_SIZE})
+        rows = []
+        total = 0
+        if isinstance(data, dict):
+            rows = data.get("list") or []
+            total = int(data.get("total") or 0)
+        items = [c for c in (self._ng_card(r) for r in rows) if c]
+        return items, total
+
+    def _ng_detail(self, vod_id):
+        data = self._ng_get("/api/video/" + quote(str(vod_id), safe=""))
+        if not isinstance(data, dict):
+            return None
+        actors = data.get("actors") if isinstance(data.get("actors"), list) else []
+        item = {
+            "vod_id": "ng::%s" % (data.get("id") or vod_id),
+            "vod_name": str(data.get("title") or ""),
+            "vod_pic": self._ng_img(data.get("cover") or data.get("wide")),
+            "vod_year": str(data.get("year") or ""),
+            "vod_remarks": str(data.get("latest") or data.get("category") or ""),
+            "vod_area": str(data.get("region") or ""),
+            "vod_director": str(data.get("director") or ""),
+            "vod_actor": ",".join([str(a) for a in actors if a]),
+            "type_name": str(data.get("category") or ""),
+            "vod_content": re.sub(r"<[^>]*>", "", str(data.get("description") or "")),
+        }
+        froms, urls = [], []
+        for src in data.get("sources") or []:
+            if not isinstance(src, dict):
+                continue
+            eps = src.get("episodes") if isinstance(src.get("episodes"), list) else []
+            parts = []
+            for i, ep in enumerate(eps):
+                if not isinstance(ep, dict) or not ep.get("url"):
+                    continue
+                nm = str(ep.get("name") or ("第%d集" % (i + 1)))
+                parts.append("%s$%s" % (nm, ep.get("url")))
+            if not parts:
+                continue
+            froms.append("南瓜-%s" % (src.get("name") or "线路"))
+            urls.append("#".join(parts))
+        item["vod_play_from"] = "$$$".join(froms) if froms else "南瓜"
+        item["vod_play_url"] = "$$$".join(urls)
+        return item
+
+    # ---------------- mw-movie 底层 ----------------
+    def _mw_sign(self, params_str):
+        t = str(int(time.time() * 1000))
+        raw = (params_str + "&key=" + MW_SIGN_KEY + "&t=" + t) if params_str else ("key=" + MW_SIGN_KEY + "&t=" + t)
+        sign = hashlib.sha1(hashlib.md5(raw.encode("utf-8")).hexdigest().encode("utf-8")).hexdigest()
+        return t, sign
+
+    def _mw_json(self, path, params_str):
+        t, sign = self._mw_sign(params_str)
+        headers = {
+            "User-Agent": UA,
+            "Referer": self.mw_host + "/",
+            "Accept": "application/json,text/plain,*/*",
+            "t": t,
+            "sign": sign,
+        }
+        return self._http_json(self.mw_host.rstrip("/") + path, headers=headers)
+
+    def _mw_card(self, row):
+        if not isinstance(row, dict) or row.get("vodId") is None:
+            return None
+        remarks = row.get("vodRemarks") or row.get("vodVersion") or ""
+        return {
+            "vod_id": "mw::%s" % row.get("vodId"),
+            "vod_name": str(row.get("vodName") or ""),
+            "vod_pic": str(row.get("vodPic") or ""),
+            "vod_remarks": "华视 · %s" % remarks,
+        }
+
+    def _mw_search(self, key, pg):
+        page = max(1, int(pg or 1))
+        params_str = "keyword=%s&pageNum=%s&pageSize=%s" % (key, page, PAGE_SIZE)
+        path = "/api/mw-movie/anonymous/video/searchByWord?keyword=%s&pageNum=%s&pageSize=%s" % (
+            quote(key, safe="!*()'"),
+            page,
+            PAGE_SIZE,
+        )
+        data = self._mw_json(path, params_str)
+        rows, total = [], 0
+        if isinstance(data, dict):
+            inner = data.get("data")
+            if isinstance(inner, dict):
+                result = inner.get("result") if isinstance(inner.get("result"), dict) else {}
+                rows = result.get("list") or []
+                total = int(result.get("totalCount") or 0)
+        items = [c for c in (self._mw_card(r) for r in rows) if c]
+        return items, total
+
+    def _mw_hot(self):
+        data = self._mw_json("/api/mw-movie/anonymous/home/hotSearch", "")
+        rows = data.get("data") if isinstance(data, dict) else []
+        if not isinstance(rows, list):
+            return []
+        return [c for c in (self._mw_card(r) for r in rows) if c]
+
+    def _mw_category(self, type1, pg):
+        page = max(1, int(pg or 1))
+        tid = str(type1 or "1")
+        params_str = "pageNum=%s&pageSize=%s&type1=%s" % (page, PAGE_SIZE, tid)
+        path = "/api/mw-movie/anonymous/video/list?%s" % params_str
+        data = self._mw_json(path, params_str)
+        rows, total = [], 0
+        if isinstance(data, dict):
+            inner = data.get("data")
+            if isinstance(inner, dict):
+                rows = inner.get("list") or []
+                total = int(inner.get("totalCount") or 0)
+        items = [c for c in (self._mw_card(r) for r in rows) if c]
+        pagecount = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE) if total else page
+        if len(items) < PAGE_SIZE:
+            pagecount = page
         return {
             "list": items,
-            "page": pg,
-            "pagecount": max(1, (int(total) + limit - 1) // limit) if limit else 1,
-            "limit": limit,
-            "total": int(total),
+            "page": page,
+            "pagecount": pagecount,
+            "limit": PAGE_SIZE,
+            "total": total or len(items),
         }
 
-    # ---------------- TVBox API ----------------
+    def _mw_detail(self, vod_id):
+        data = self._mw_json("/api/mw-movie/anonymous/video/detail?id=%s" % vod_id, "id=%s" % vod_id)
+        inner = data.get("data") if isinstance(data, dict) else None
+        if not isinstance(inner, dict):
+            return None
+        item = {
+            "vod_id": "mw::%s" % vod_id,
+            "vod_name": str(inner.get("vodName") or ""),
+            "vod_pic": str(inner.get("vodPic") or ""),
+            "vod_year": str(inner.get("vodYear") or ""),
+            "vod_remarks": str(inner.get("vodRemarks") or ""),
+            "vod_actor": str(inner.get("vodActor") or ""),
+            "vod_content": str(inner.get("vodContent") or ""),
+            "type_name": str(inner.get("typeName") or ""),
+        }
+        parts = []
+        for i, ep in enumerate(inner.get("episodeList") or []):
+            if not isinstance(ep, dict) or ep.get("nid") is None:
+                continue
+            nm = str(ep.get("name") or ep.get("sort") or (i + 1))
+            env = json.dumps({"vodId": str(vod_id), "nid": str(ep.get("nid"))}, ensure_ascii=False)
+            parts.append("%s$%s" % (nm, env))
+        item["vod_play_from"] = "华视"
+        item["vod_play_url"] = "#".join(parts)
+        return item
+
+    def _mw_play(self, vod_id, nid):
+        params_str = "id=%s&nid=%s" % (vod_id, nid)
+        path = "/api/mw-movie/anonymous/v2/video/episode/url?id=%s&nid=%s" % (vod_id, nid)
+        data = self._mw_json(path, params_str)
+        if isinstance(data, dict):
+            inner = data.get("data")
+            if isinstance(inner, dict):
+                lst = inner.get("list")
+                if isinstance(lst, list) and lst and isinstance(lst[0], dict):
+                    return str(lst[0].get("url") or "")
+        return ""
+
+    # ---------------- TVBox 入口 ----------------
     def homeContent(self, filter):
+        ng = self._ng_home()
+        classes = list(ng.get("class") or []) + list(MW_CLASS)
+        # 来源筛选
         filters = {}
-        src_values = [{"n": "全部源", "v": ""}] + [{"n": s["name"], "v": s["key"]} for s in self.sources]
-        for c in HOME_CLASS:
+        for c in classes:
             filters[c["type_id"]] = [
-                {"key": "src", "name": "来源", "value": src_values},
+                {
+                    "key": "src",
+                    "name": "来源",
+                    "value": [
+                        {"n": "全部", "v": ""},
+                        {"n": "南瓜底层", "v": "ng"},
+                        {"n": "华视底层", "v": "mw"},
+                    ],
+                }
             ]
-        return {"class": list(HOME_CLASS), "filters": filters}
+        return {"class": classes, "filters": filters}
 
     def homeVideoContent(self):
-        # 取前几个源首页电影类第一页混排
-        items = []
-        for src in self.sources[:3]:
-            tid = self._resolve_tid(src, "1")
-            data = self._api(src, {"ac": "detail", "t": tid, "pg": 1})
-            if not data:
-                continue
-            for it in (data.get("list") or [])[:8]:
-                items.append(self._card(src, it))
-        # 去重同名
-        seen = set()
-        uniq = []
-        for it in items:
-            k = it.get("vod_name")
-            if not k or k in seen:
-                continue
-            seen.add(k)
-            uniq.append(it)
-        return {"list": uniq[:24]}
+        items = list(self._ng_home().get("list") or [])[:16]
+        for c in self._mw_hot()[:8]:
+            items.append(c)
+        return {"list": items[:24]}
 
     def categoryContent(self, tid, pg, filter, extend):
         extend = extend or {}
@@ -260,112 +428,115 @@ class Spider(BaseSpider):
                 extend = json.loads(extend) if extend else {}
             except Exception:
                 extend = {}
-        src_key = str(extend.get("src") or "")
-        sources = [self._src_by_key(src_key)] if src_key else self.sources
+        tid = str(tid or "")
+        src = str(extend.get("src") or "")
 
-        # 单源：直接翻页；多源：只取各源当前页再混排（避免深度翻页过慢）
-        merged = []
-        total = 0
-        for src in sources:
-            real_tid = self._resolve_tid(src, tid)
-            data = self._api(src, {"ac": "detail", "t": real_tid, "pg": pg})
-            if not data:
-                continue
-            total += int(data.get("total") or 0)
-            for it in data.get("list") or []:
-                merged.append(self._card(src, it))
-        # 多源时 total 用累加近似
-        limit = 20 * len(sources) if len(sources) > 1 else 20
-        return self._page(merged, pg, limit=limit, total=total or len(merged))
+        if tid.startswith("mw:"):
+            return self._mw_category(tid.split(":", 1)[1], pg)
+
+        # ng:xxx
+        real = tid.split(":", 1)[1] if tid.startswith("ng:") else tid
+        if src == "mw":
+            return self._mw_category("1", pg)
+        return self._ng_category(real, pg, extend)
 
     def searchContent(self, key, quick, pg=1):
-        key = (key or "").strip()
+        key = str(key or "").strip()
         if not key:
-            return {"list": [], "page": 1, "pagecount": 1, "limit": 20, "total": 0}
-
-        def one(src):
-            data = self._api(src, {"ac": "detail", "wd": key, "pg": pg})
-            if not data:
-                return []
-            return [self._card(src, it) for it in (data.get("list") or [])]
+            return {"list": [], "page": 1, "pagecount": 1, "limit": PAGE_SIZE, "total": 0}
 
         items = []
-        with ThreadPoolExecutor(max_workers=min(6, len(self.sources))) as ex:
-            futs = [ex.submit(one, s) for s in self.sources]
+        totals = []
+
+        def ng():
+            return self._ng_search(key, pg)
+
+        def mw():
+            return self._mw_search(key, pg)
+
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            futs = [ex.submit(ng), ex.submit(mw)]
             for f in as_completed(futs):
                 try:
-                    items.extend(f.result() or [])
+                    part, total = f.result()
+                    items.extend(part or [])
+                    totals.append(int(total or 0))
                 except Exception:
                     pass
 
-        # 同名去重，保留先到源
-        seen = set()
-        uniq = []
+        # 按 vod_id 去重（同名不同源都保留）
+        seen, uniq = set(), []
         for it in items:
-            n = it.get("vod_name")
-            if not n or n in seen:
+            vid = it.get("vod_id")
+            if not vid or vid in seen:
                 continue
-            seen.add(n)
+            seen.add(vid)
             uniq.append(it)
-        return self._page(uniq, pg, limit=40, total=len(uniq))
+        total = sum(totals) if totals else len(uniq)
+        page = max(1, int(pg or 1))
+        return {
+            "list": uniq,
+            "page": page,
+            "pagecount": page + (1 if len(uniq) >= PAGE_SIZE else 0),
+            "limit": PAGE_SIZE,
+            "total": total,
+        }
 
     def detailContent(self, ids):
         if not ids:
             return {"list": []}
-        vod_id = ids[0] if isinstance(ids, list) else ids
-        src_key, real_id = self._unpack_id(vod_id)
-        src = self._src_by_key(src_key)
-        data = self._api(src, {"ac": "detail", "ids": real_id})
-        if not data or not data.get("list"):
-            return {"list": []}
-        item = data["list"][0]
-        play_from = item.get("vod_play_from") or "吉利蛋"
-        play_url = item.get("vod_play_url") or ""
-        # 给线路名加源前缀，避免多源撞名
-        prefix = src.get("name") or src_key
-        parts = [p for p in str(play_from).split("$$$") if p]
-        play_from2 = "$$$".join(["%s-%s" % (prefix, p) for p in parts]) if parts else prefix
+        raw = str(ids[0] if isinstance(ids, list) else ids)
+        if raw.startswith("mw::"):
+            item = self._mw_detail(raw.split("::", 1)[1])
+        elif raw.startswith("ng::"):
+            item = self._ng_detail(raw.split("::", 1)[1])
+        else:
+            # 兼容裸 id：先南瓜后华视
+            item = self._ng_detail(raw) or self._mw_detail(raw)
+        return {"list": [item] if item else []}
 
-        return {
-            "list": [
-                {
-                    "vod_id": self._pack_id(src_key, item.get("vod_id") or real_id),
-                    "vod_name": item.get("vod_name") or "",
-                    "vod_pic": item.get("vod_pic") or "",
-                    "type_name": item.get("type_name") or "",
-                    "vod_year": item.get("vod_year") or "",
-                    "vod_area": item.get("vod_area") or "",
-                    "vod_actor": item.get("vod_actor") or "",
-                    "vod_director": item.get("vod_director") or "",
-                    "vod_content": item.get("vod_content") or item.get("vod_blurb") or "",
-                    "vod_remarks": item.get("vod_remarks") or "",
-                    "vod_play_from": play_from2,
-                    "vod_play_url": play_url,
-                }
-            ]
-        }
+    def playerContent(self, flag, id, vipFlags=None):
+        raw = str(id or "").strip()
+        # mw 播放信封
+        if raw.startswith("{"):
+            try:
+                env = json.loads(raw)
+            except Exception:
+                env = None
+            if isinstance(env, dict) and env.get("vodId") and env.get("nid"):
+                url = self._mw_play(str(env["vodId"]), str(env["nid"]))
+                if url:
+                    return {
+                        "parse": 0 if self.isVideoFormat(url) else 1,
+                        "url": url,
+                        "header": {"User-Agent": UA, "Referer": self.mw_host + "/"},
+                    }
+                return {"parse": 0, "url": "", "msg": "未能提取播放地址"}
 
-    def playerContent(self, flag, id, vipFlags):
-        url = str(id or "")
-        # 详情里已是直链时直接播
-        if self.isVideoFormat(url) or url.startswith("http"):
+        # 南瓜直链
+        if raw.startswith("http"):
             return {
-                "parse": 0 if self.isVideoFormat(url) else 1,
-                "url": url,
-                "header": {"User-Agent": UA, "Referer": url},
+                "parse": 0 if self.isVideoFormat(raw) else 1,
+                "url": raw,
+                "header": {"User-Agent": UA, "Referer": self.ng_host + "/"},
             }
-        return {"parse": 1, "url": url, "header": {"User-Agent": UA}}
+        return {"parse": 1, "url": raw, "header": {"User-Agent": UA}}
 
 
 if __name__ == "__main__":
-    # 本地冒烟：搜索 + 详情
     sp = Spider()
     sp.init("")
-    print("home", sp.homeContent(False).get("class"))
-    print("homeVideo", len(sp.homeVideoContent().get("list") or []))
-    sr = sp.searchContent("凡人修仙传", True, 1)
-    print("search", sr.get("total"), [x["vod_name"] for x in (sr.get("list") or [])[:5]])
-    if sr.get("list"):
+    print("home class", [c["type_name"] for c in sp.homeContent(True)["class"][:8]])
+    print("homeVideo", len(sp.homeVideoContent()["list"]))
+    cat = sp.categoryContent("ng:movie", "1", True, {})
+    print("cat", cat.get("total"), [x["vod_name"] for x in cat["list"][:3]])
+    sr = sp.searchContent("凡人", True, 1)
+    print("search", sr.get("total"), [(x["vod_name"], x["vod_id"][:12]) for x in sr["list"][:6]])
+    if sr["list"]:
         d = sp.detailContent([sr["list"][0]["vod_id"]])
-        item = (d.get("list") or [{}])[0]
-        print("detail", item.get("vod_name"), item.get("vod_play_from"))
+        it = d["list"][0]
+        print("detail", it["vod_name"], it["vod_play_from"], bool(it.get("vod_play_url")))
+        first = (it.get("vod_play_url") or "").split("#")[0]
+        if "$" in first:
+            play_id = first.split("$", 1)[1]
+            print("player", sp.playerContent(it["vod_play_from"].split("$$$")[0], play_id, []))

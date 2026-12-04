@@ -982,7 +982,7 @@
    "key": "吉利蛋资源",
    "name": "吉利蛋资源",
    "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.17/py/吉利蛋资源.py",
+   "api": "https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.18/py/吉利蛋资源.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
