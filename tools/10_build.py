@@ -160,13 +160,16 @@ for sid in [main_src] + list(src_kept):
 rules_path = os.path.join(ROOT, "tools", "rules.json")
 rules = json.load(open(rules_path, encoding="utf-8")) if os.path.exists(rules_path) else (main_cfg.get("rules") or [])
 
+doh_path = os.path.join(ROOT, "tools", "doh.json")
+doh = json.load(open(doh_path, encoding="utf-8")) if os.path.exists(doh_path) else (main_cfg.get("doh") or [])
+
 config = {
     "spider": top_jar,
     "sites": out_sites,
     "parses": out_parses,
     "flags": flags,
     "rules": rules,
-    "doh": main_cfg.get("doh") or [],
+    "doh": doh,
 }
 
 out_path = os.path.join(ROOT, "tvbox-merged.json")

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "阿里",
+    "url": "https://dns.alidns.com/dns-query",
+    "ips": ["223.5.5.5", "223.6.6.6"]
+  },
+  {
+    "name": "腾讯",
+    "url": "https://doh.pub/dns-query",
+    "ips": ["1.12.12.12", "120.53.53.53"]
+  },
+  {
+    "name": "360",
+    "url": "https://doh.360.cn/dns-query",
+    "ips": ["101.198.198.198", "101.199.1.1"]
+  },
+  {
+    "name": "Cloudflare",
+    "url": "https://cloudflare-dns.com/dns-query",
+    "ips": ["1.1.1.1", "1.0.0.1"]
+  },
+  {
+    "name": "Google",
+    "url": "https://dns.google/dns-query",
+    "ips": ["8.8.8.8", "8.8.4.4"]
+  }
+]
