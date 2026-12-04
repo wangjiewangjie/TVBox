@@ -1,6 +1,7 @@
 {
  "created": "2026-12-04T10:27:33",
- "updated": "2026-12-04T11:05:49",
+ "updated": "2026-12-04T13:11:42",
+ "note": "仅保留用户筛选的可用点播站点",
  "source_list": [
   "小鹿",
   "大师兄",
@@ -90,7 +91,8 @@
   "分享华视",
   "分享全看",
   "分享看鸭",
-  "嗷呜动漫"
+  "嗷呜动漫",
+  "我的哔哩"
  ],
  "matched_labels": [
   "小鹿",
@@ -179,13 +181,14 @@
   "分享华视",
   "分享全看",
   "分享看鸭",
-  "嗷呜动漫"
+  "嗷呜动漫",
+  "我的哔哩"
  ],
  "unmatched_labels": [
   "分享奇异",
   "贱贱"
  ],
- "removed_count": 96,
+ "removed_count": 97,
  "sites": [
   {
    "key": "小鹿",
@@ -1314,6 +1317,15 @@
    "filterable": 1,
    "ext": "https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQHiker/嗷呜动漫.json",
    "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6"
+  },
+  {
+   "key": "我的哔哩",
+   "name": "我的哔哩",
+   "type": 3,
+   "api": "https://meow.668yun.top/api/s/d26yObEbm8rr5LbHYgdJg2OsfmN3Skue/我的哔哩影视.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   }
  ]
 }
