@@ -19,7 +19,7 @@
 | 项目 | 数量 |
 | --- | ---: |
 | 可用点播站点 | 502 |
-| 可用解析接口 | 40 |
+| 可用解析接口 | 15 |
 | 合并前候选站点 | 1218 |
 | 剔除失效线路 | ~206 |
 | 剔除网盘/Token 站点 | 245 |
@@ -41,11 +41,11 @@
 jsDelivr（推荐，国内通常可用，带版本号不会被缓存）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.10/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.11/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.10/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.11/tvbox-merged.json
 ```
 
 GitHub 加速镜像（国内可用）：
