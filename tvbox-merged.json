@@ -260,16 +260,6 @@
    "filterable": 1
   },
   {
-   "key": "分享巴卜",
-   "name": "分享巴卜",
-   "type": 3,
-   "playerType": 2,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享巴卜.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "分享半日",
    "name": "分享半日",
    "type": 3,
@@ -307,15 +297,6 @@
    "filterable": 1
   },
   {
-   "key": "分享懂片",
-   "name": "分享懂片",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/懂片.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "分享豆播",
    "name": "分享豆播",
    "type": 3,
@@ -342,15 +323,6 @@
    "changeable": 0,
    "quickSearch": 0,
    "filterable": 0
-  },
-  {
-   "key": "分享咕噜",
-   "name": "分享咕噜",
-   "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享咕噜.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "分享果果",
@@ -400,15 +372,6 @@
    "quickSearch": 1,
    "filterable": 1,
    "changeable": 1
-  },
-  {
-   "key": "分享巨鹿",
-   "name": "分享巨鹿",
-   "type": 3,
-   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/分享者小鹿.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0
   },
   {
    "key": "分享剧迷",
@@ -562,15 +525,6 @@
    "type": 3,
    "api": "https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py",
    "ext": "http://154.94.224.56:8762",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "分享片帝",
-   "name": "分享片帝",
-   "type": 3,
-   "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/片帝4K.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
