@@ -188,7 +188,7 @@
   "分享奇异",
   "贱贱"
  ],
- "removed_count": 95,
+ "removed_count": 96,
  "sites": [
   {
    "key": "360资源采集",
@@ -977,6 +977,15 @@
     "战争片"
    ],
    "quickSearch": 1
+  },
+  {
+   "key": "吉利蛋资源",
+   "name": "吉利蛋资源",
+   "type": 3,
+   "api": "https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.17/py/吉利蛋资源.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "name": "荐片快速",

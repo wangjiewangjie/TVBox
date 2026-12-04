@@ -790,6 +790,15 @@
    "quickSearch": 1
   },
   {
+   "key": "吉利蛋资源",
+   "name": "吉利蛋资源",
+   "type": 3,
+   "api": "https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.17/py/吉利蛋资源.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "name": "荐片快速",
    "key": "荐片快速",
    "type": 3,
