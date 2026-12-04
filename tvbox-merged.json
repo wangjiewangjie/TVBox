@@ -13,7 +13,6 @@
    "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt",
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
   },
- 
   {
    "key": "共和动漫",
    "name": "共和动漫",
@@ -5783,6 +5782,7 @@
     "hd.lz",
     "v.cdnlz",
     "cdnlz",
+    ".cdnlz",
     "lz-cdn"
    ],
    "regex": [
@@ -5792,7 +5792,12 @@
     "19.0666",
     "15.1666",
     "15.2666",
-    "15.025"
+    "15.025",
+    "17.19",
+    "19.63",
+    "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6.433333,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:18.5333,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXTINF.*?\\s+.*?1o.*?\\.ts\\s+"
    ]
   },
   {
@@ -5800,7 +5805,9 @@
    "hosts": [
     "vip.ffzy",
     "hd.ffzy",
-    "ffzy"
+    "ffzy",
+    "super.ffzy",
+    "cachem3u8.2s0"
    ],
    "regex": [
     "25.0666",
@@ -5808,17 +5815,27 @@
     "25.1",
     "25.2",
     "25.4",
-    "25.5"
+    "25.5",
+    "20.52",
+    "17.99",
+    "14.45",
+    "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXTINF.*?\\s+.*?1170(20|32).*?\\.ts\\s+",
+    "#EXTINF.*?\\s+.*?1o.*?\\.ts\\s+"
    ]
   },
   {
    "name": "暴风",
    "hosts": [
     "bfzy",
-    "bfzypc"
+    "bfzypc",
+    "bfbfvip",
+    "bfengbf",
+    "s5.bfzycdn"
    ],
    "regex": [
     "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:3,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXTINF.*?\\s+.*?adjump.*?\\.ts",
     "15.1666",
     "15.2666"
    ]
@@ -5827,12 +5844,15 @@
    "name": "索尼",
    "hosts": [
     "suonizy",
-    "snzy"
+    "snzy",
+    "qrssv.com"
    ],
    "regex": [
     "15.1666",
     "15.2666",
-    "15.025"
+    "15.025",
+    "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:1.000000,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXTINF.*?\\s+.*?p1ayer.*?\\.ts"
    ]
   },
   {
@@ -5840,12 +5860,21 @@
    "hosts": [
     "yzzy",
     "yzzy1",
-    "yzzy2"
+    "yzzy2",
+    "yzzy.play",
+    "cdn.yzzy",
+    "yzzy-dy",
+    "playback"
    ],
    "regex": [
     "16.6",
     "16.6333",
-    "16.6666"
+    "16.6666",
+    "16.63",
+    "16.45",
+    "17.66",
+    "18.66",
+    "19.13"
    ]
   },
   {
@@ -5861,6 +5890,40 @@
     "10.85",
     "12.33",
     "16.0599"
+   ]
+  },
+  {
+   "name": "快看",
+   "hosts": [
+    "kuaikan",
+    "vip.kuaikan"
+   ],
+   "regex": [
+    "15.32",
+    "15.231",
+    "18.066",
+    "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:5,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+    "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:2.4,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+   ]
+  },
+  {
+   "name": "乐视",
+   "hosts": [
+    "leshiyun",
+    "leshiyuncdn"
+   ],
+   "regex": [
+    "15.92"
+   ]
+  },
+  {
+   "name": "360",
+   "hosts": [
+    "lyhuicheng"
+   ],
+   "regex": [
+    "#EXTINF.*?\\s+.*?hrz8QcR9.*?\\.ts\\s+",
+    "#EXT-X-KEY:METHOD=NONE[\\s\\S]*?#EXT-X-DISCONTINUITY"
    ]
   }
  ],
