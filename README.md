@@ -7,11 +7,11 @@
 jsDelivr（推荐，带版本号，国内通常可用）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.27/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.28/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.27/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.28/tvbox-merged.json
 ```
 
 GitHub 加速镜像：
@@ -38,7 +38,7 @@ TVBox / 影视仓 → 设置 → **配置地址**，填上面任一 URL。
 
 | 项目 | 数量 |
 | --- | ---: |
-| 点播站点 | 51 |
+| 点播站点 | 45 |
 | 解析接口 | 15 |
 | DoH | 5 |
 | 去广告 / 代理规则 | 10 |
@@ -50,7 +50,6 @@ TVBox / 影视仓 → 设置 → **配置地址**，填上面任一 URL。
 - `key` 与站名一致，重名加 `_2`
 - 同源换皮只留一个
 - 不做网盘 / Token / 私有账号线路
-- 名称前带 `📚` 的站点：脚本会聚合多源 / 多接口，搜索同一片名常出现多条资源
 
 ## 仓库结构
 
