@@ -6,17 +6,17 @@
             "name": "AGE动漫",
             "type": 3,
             "api": "csp_XYQHiker",
-            "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/age%E5%8A%A8%E6%BC%AB.json",
-            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
+            "ext": "https://gh-proxy.org/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/refs/heads/main/XYQHiker/age%E5%8A%A8%E6%BC%AB.json",
+            "jar": "https://v6.gh-proxy.org/https://github.com/xyq254245/xyqonlinerule/blob/main/custom_spider.jar",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "APP99",
-            "name": "APP99",
+            "name": "半日闲",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/app99.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/app99.py",
             "ext": {
                 "host": "http://103.217.190.91:19987/app/bn",
                 "appkey": "24d625a8a29b4700a1a294c6f3b29e2c",
@@ -43,7 +43,7 @@
             "key": "八戒影视",
             "name": "八戒影视",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/八戒影视.py",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
             "changeable": 0,
             "searchable": 1,
             "quickSearch": 0,
@@ -51,10 +51,10 @@
         },
         {
             "key": "北漂",
-            "name": "北漂",
+            "name": "📚白嫖鸭",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/api/main/JS/drpy2.min.js",
-            "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/bpy.js",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+            "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/bpy.js",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -63,14 +63,14 @@
             "key": "大米星球",
             "name": "大米星球",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/大米星球.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/大米星球.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "大师兄",
-            "name": "大师兄",
+            "name": "📚大师兄",
             "type": 3,
             "api": "https://mpimg.cn/down.php/9f46cd2d278e847a096e1543fb81329b.py",
             "searchable": 1,
@@ -99,9 +99,9 @@
         },
         {
             "key": "豆播AI",
-            "name": "豆播AI",
+            "name": "📚搜剧",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/豆播AI.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/豆播AI.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -110,7 +110,7 @@
             "key": "飞快",
             "name": "飞快",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/飞快[推].py",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/飞快[推].py",
             "changeable": 0,
             "searchable": 1,
             "quickSearch": 0,
@@ -118,11 +118,11 @@
         },
         {
             "key": "分享蝴蝶",
-            "name": "分享蝴蝶",
+            "name": "📚蝴蝶",
             "type": 3,
             "api": "csp_Xdai",
             "ext": "7lj763gg0939791h1l239kj0g853i291lik7jk45j8i66j6l46590lkli918523h02826lh29i74948i3116h18kkgii17kki579606ik1h6kjlh2k8l36ll62h11k10g8",
-            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
+            "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
             "playerType": 2,
             "searchable": 1,
             "quickSearch": 1,
@@ -130,7 +130,7 @@
         },
         {
             "key": "分享蓝鹰",
-            "name": "分享蓝鹰",
+            "name": "📚蓝鹰",
             "type": 3,
             "api": "https://raw.giteeusercontent.com/monosodium-glutamate/wjwj/raw/master/lib/get.js",
             "ext": {
@@ -148,9 +148,9 @@
         },
         {
             "key": "分享联盟",
-            "name": "分享联盟",
+            "name": "📚联盟",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/skapp.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/skapp.py",
             "ext": {
                 "host": "https://kankelm.cn:2024/appdomain.txt",
                 "key": "ygcnbcvybqqckwqy",
@@ -162,11 +162,11 @@
         },
         {
             "key": "分享柠檬",
-            "name": "分享柠檬",
+            "name": "📚柠檬",
             "type": 3,
             "api": "csp_Nmvod",
             "ext": "7lj763gg402i7942503g839jg74h8h88highi40799jh6i6k454419l0l5184k0g549h0kg2i01i838i2h42g891lgg1",
-            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
+            "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
             "playerType": 2,
             "searchable": 1,
             "quickSearch": 1,
@@ -174,7 +174,7 @@
         },
         {
             "key": "皮皮虾",
-            "name": "皮皮虾",
+            "name": "📚皮皮虾",
             "type": 3,
             "api": "https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py",
             "ext": "http://154.94.224.56:8762",
@@ -184,7 +184,7 @@
         },
         {
             "key": "分享异果",
-            "name": "分享异果",
+            "name": "异果资源",
             "type": 0,
             "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml/",
             "playUrl": "json:https://www.iqiyizyjx.com/?url=",
@@ -206,16 +206,16 @@
             "key": "果果短剧",
             "name": "果果短剧",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/果果短剧.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/果果短剧.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "河豚",
-            "name": "河豚",
+            "name": "📚河豚",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/河豚.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/河豚.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 0
@@ -224,25 +224,25 @@
             "key": "华视影院",
             "name": "华视影院",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/华视影院.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/华视影院.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "橘汁视频",
-            "name": "橘汁视频",
+            "name": "📚橘汁视频",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "开端影视",
-            "name": "开端影视",
+            "name": "📚开端影视",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/开端影视.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/开端影视.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -251,16 +251,16 @@
             "key": "看看鸭",
             "name": "看看鸭",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/看看鸭.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/看看鸭.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "看客TV",
-            "name": "看客TV",
+            "name": "📚看客TV",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/看客TV.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/看客TV.py",
             "ext": {
                 "CosUrl": "http://2025-1329689796.cos.ap-guangzhou.myqcloud.com/jumi1.0/app1.json"
             },
@@ -270,7 +270,7 @@
         },
         {
             "key": "洛雪TV",
-            "name": "洛雪TV",
+            "name": "📚洛雪TV",
             "type": 3,
             "api": "https://pan.szfx.top/down.php/5c0847922c8e8096eeb8687035667049.py",
             "searchable": 1,
@@ -279,16 +279,16 @@
         },
         {
             "key": "美剧侠",
-            "name": "美剧侠",
+            "name": "📚美剧侠",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/美剧侠.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/美剧侠.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "魔都影视",
-            "name": "魔都影视",
+            "name": "魔都资源",
             "type": 1,
             "api": "https://www.mdzyapi.com/api.php/provide/vod",
             "searchable": 1,
@@ -299,7 +299,7 @@
             "key": "南瓜影视",
             "name": "南瓜影视",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/南瓜影视.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/南瓜影视.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -309,7 +309,7 @@
             "name": "农民影视",
             "type": 3,
             "api": "csp_XYQHiker",
-            "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/农民影视.json",
+            "ext": "https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQHiker/农民影视.json",
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
             "searchable": 1,
             "quickSearch": 1,
@@ -317,10 +317,10 @@
         },
         {
             "key": "企鹅",
-            "name": "企鹅",
+            "name": "腾讯视频",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/api/main/JS/drpy2.min.js",
-            "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/qq.js",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+            "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/qq.js",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -336,7 +336,7 @@
         },
         {
             "key": "三六零",
-            "name": "三六零",
+            "name": "360资源",
             "type": 1,
             "api": "https://360zy.com/api.php/seaxml/vod/",
             "categories": [
@@ -377,10 +377,10 @@
         },
         {
             "key": "骚火电影VIP",
-            "name": "骚火电影VIP",
+            "name": "骚火电影",
             "type": 3,
             "api": "csp_XYQHiker",
-            "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/骚火电影VIP.json",
+            "ext": "https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQHiker/骚火电影VIP.json",
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
             "click": "document.getElementsByClassName(\"play_btn\")[0].click()",
             "searchable": 1,
@@ -391,14 +391,14 @@
             "key": "VS影院",
             "name": "VS影院",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/VS影院.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/VS影院.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "我的哔哩影视",
-            "name": "我的哔哩影视",
+            "name": "哔哩哔哩",
             "type": 3,
             "api": "https://meow.668yun.top/api/s/d26yObEbm8rr5LbHYgdJg2OsfmN3Skue/我的哔哩影视.py",
             "searchable": 1,
@@ -407,7 +407,7 @@
         },
         {
             "key": "小鹿快看",
-            "name": "小鹿快看",
+            "name": "📚小鹿快看",
             "type": 3,
             "api": "https://mpimg.cn/down.php/2c4900efe3f58cf239fdbbf28f787f59.py",
             "searchable": 1,
@@ -416,9 +416,9 @@
         },
         {
             "key": "小苹果",
-            "name": "小苹果",
+            "name": "📚小苹果",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者小苹果.py",
+            "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者小苹果.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -427,16 +427,16 @@
             "key": "新视讯",
             "name": "新视讯",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者新视讯.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者新视讯.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
         },
         {
             "key": "华谊影视",
-            "name": "华谊影视",
+            "name": "📚华谊",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
+            "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
             "changeable": 1,
             "searchable": 1,
             "quickSearch": 1,
@@ -444,18 +444,18 @@
         },
         {
             "key": "米诺4K",
-            "name": "米诺4K",
+            "name": "📚米诺4K",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者mino.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者mino.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 0
         },
         {
             "key": "牛牛视频",
-            "name": "牛牛视频",
+            "name": "📚牛牛视频",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者牛牛.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者牛牛.py",
             "categories": [
                 "剧集",
                 "电影",
@@ -489,9 +489,9 @@
         },
         {
             "key": "稀饭聚合",
-            "name": "稀饭聚合",
+            "name": "📚稀饭聚合",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/影探聚合.py",
+            "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/影探聚合.py",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
