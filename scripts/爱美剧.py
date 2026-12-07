@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 # 爱美剧 TVBox Python 爬虫
 # 站点：https://aimeiju.org/（amjXX.com 为跳转镜像）
-# 线路策略：只保留名称含「AMJ」或「蓝光」的线路
-# 播放：encrypt=4 时 POST /amj-play.php 用 token 换真实地址
+# 线路策略：只保留名称含「蓝光」的线路（已放弃 AMJ 加密线路）
 import base64
 import json
 import re
@@ -39,7 +38,6 @@ except Exception:
 class Spider(BaseSpider):
     name = "爱美剧"
     host = "https://aimeiju.org"
-    play_api = "/amj-play.php"
     timeout = 20
     UA = (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -54,8 +52,6 @@ class Spider(BaseSpider):
         {"type_id": "3", "type_name": "综艺"},
     ]
 
-    # 线路名需命中其一（大小写不敏感匹配 AMJ）
-    LINE_KEEP = ("AMJ", "蓝光")
     # 枪版 / 抢鲜残片选集标签
     EP_BLOCK = re.compile(
         r"(?:^|[^A-Za-z0-9])(?:TC|CAM|HDTS|HDTC|TS版|枪版|枪\s*版|抢先(?:版)?|抢鲜|枪鲜)(?:$|[^A-Za-z0-9])|^TC$|^CAM$",
@@ -163,33 +159,6 @@ class Spider(BaseSpider):
                 time.sleep(0.25 * (i + 1))
         return last
 
-    def _post_form(self, url, form, headers=None):
-        hdrs = dict(self.headers)
-        hdrs["Content-Type"] = "application/x-www-form-urlencoded"
-        hdrs["Accept"] = "application/json"
-        hdrs["Origin"] = self.host
-        if headers:
-            hdrs.update(headers)
-        body = urllib.parse.urlencode(form).encode("utf-8")
-        # 优先标准库，保证 form POST 行为稳定
-        try:
-            req = urllib.request.Request(url, data=body, method="POST", headers=hdrs)
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return self._decode_raw(r.read())
-        except Exception:
-            pass
-        try:
-            resp = self.fetch(url, headers=hdrs, timeout=self.timeout, data=body)
-            if resp is None:
-                return ""
-            text = getattr(resp, "text", None)
-            if text:
-                return text
-            data = getattr(resp, "content", None)
-            return self._decode_raw(data) if data else ""
-        except Exception:
-            return ""
-
     # ---------------- helpers ----------------
     @staticmethod
     def _abs(host, url):
@@ -208,9 +177,9 @@ class Spider(BaseSpider):
     def _keep_line(name):
         if not name:
             return False
-        upper = name.upper()
-        if "AMJ" in upper:
-            return True
+        # 放弃全部 AMJ 加密线路
+        if "AMJ" in name.upper():
+            return False
         return "蓝光" in name
 
     def _is_cam_ep(self, label):
@@ -297,7 +266,7 @@ class Spider(BaseSpider):
         return items
 
     def _parse_sources(self, html, vod_id):
-        """返回 [(line_name, [(ep_name, play_path), ...]), ...]，已按 AMJ/蓝光过滤。"""
+        """返回 [(line_name, [(ep_name, play_path), ...]), ...]，仅保留蓝光线路。"""
         # sid -> name（保留第一次出现顺序）
         order = []
         names = {}
@@ -399,99 +368,12 @@ class Spider(BaseSpider):
                 pass
         return {}
 
-    def _resolve_media(self, token, referer):
-        raw = self._post_form(
-            self.host + self.play_api,
-            {"token": token},
-            headers={"Referer": referer},
-        )
-        if not raw:
-            return ""
-        try:
-            data = json.loads(raw)
-        except Exception:
-            return ""
-        if data.get("error"):
-            return ""
-        url = str(data.get("url") or "").strip()
-        return url
-
     def _play_headers(self, media_url="", referer=""):
         """播放头：不带 Origin，避免部分壳子/CDN 拒播。"""
         h = {"User-Agent": self.UA, "Accept": "*/*"}
-        # doapi / 站内解析链：带站点 Referer 更稳
-        if "110.42.52.12" in (media_url or "") or "/doapi/" in (media_url or ""):
+        if referer or media_url:
             h["Referer"] = self.host + "/"
-        elif referer:
-            h["Referer"] = self.host + "/"
-        return h
-
-    def _header_out(self, media_url="", referer=""):
-        # 多数壳子要求 header 为 JSON 字符串
-        return json.dumps(self._play_headers(media_url, referer), ensure_ascii=False)
-
-    def _needs_proxy(self, media_url):
-        u = media_url or ""
-        # IP CDN / doapi / 带校验参数：壳子直链常因证书或二次防盗链失败
-        return any(
-            x in u
-            for x in (
-                "110.42.52.12",
-                "/doapi/",
-                "whip=",
-                "verify=",
-                "auth_key=",
-            )
-        )
-
-    def _proxy_play_url(self, media_url):
-        # 优先 http://127.0.0.1:9978/proxy?...（部分壳会直接跳过 proxy://）
-        base = ""
-        try:
-            base = str(self.getProxyUrl() or "").strip()
-        except Exception:
-            base = ""
-        if not base:
-            base = "http://127.0.0.1:9978/proxy?do=py"
-        sep = "&" if "?" in base else "?"
-        return "{}{}url={}".format(
-            base, sep, urllib.parse.quote(media_url, safe="")
-        )
-
-    def _http_get_bytes(self, url, headers=None, timeout=20):
-        hdrs = {"User-Agent": self.UA, "Accept": "*/*"}
-        if headers:
-            hdrs.update(headers)
-        try:
-            import ssl
-
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-            req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-                return r.status, r.headers.get("Content-Type") or "", r.read()
-        except Exception:
-            try:
-                req = urllib.request.Request(url, headers=hdrs)
-                with urllib.request.urlopen(req, timeout=timeout) as r:
-                    return r.status, r.headers.get("Content-Type") or "", r.read()
-            except Exception:
-                return 0, "", b""
-
-    def _rewrite_m3u8(self, text, base_url):
-        """把 m3u8 内分片改写到本地代理，避免二次防盗链失败。"""
-        out = []
-        for line in text.splitlines():
-            raw = line.strip()
-            if not raw or raw.startswith("#"):
-                out.append(line)
-                continue
-            seg = raw
-            if not seg.startswith("http"):
-                seg = urllib.parse.urljoin(base_url, seg)
-            out.append(self._proxy_play_url(seg))
-        return "\n".join(out) + "\n"
+        return json.dumps(h, ensure_ascii=False)
 
     # ---------------- spider API ----------------
     def homeContent(self, filter):
@@ -650,20 +532,10 @@ class Spider(BaseSpider):
     def playerContent(self, flag, id, vipFlags):
         # id 期望为 /vodplay/{id}-{sid}-{nid}.html 或完整 URL
         path = str(id or "").strip()
-        if path.startswith("proxy://") or "127.0.0.1:9978/proxy" in path:
-            return {"parse": 0, "jx": 0, "url": path, "header": self._header_out()}
         if path.startswith("http") and not path.startswith(self.host) and (
-            ".m3u8" in path or ".mp4" in path or "/doapi/" in path or ".ts" in path
+            ".m3u8" in path or ".mp4" in path or ".ts" in path
         ):
-            media = path
-            if self._needs_proxy(media):
-                return {
-                    "parse": 0,
-                    "jx": 0,
-                    "url": self._proxy_play_url(media),
-                    "header": self._header_out(media),
-                }
-            return {"parse": 0, "jx": 0, "url": media, "header": self._header_out(media)}
+            return {"parse": 0, "jx": 0, "url": path, "header": self._play_headers(path)}
 
         if path.startswith("http"):
             play_page = path
@@ -676,104 +548,40 @@ class Spider(BaseSpider):
 
         html = self._get(play_page, headers={"Referer": self.host + "/"})
         if not html:
-            return {"parse": 0, "jx": 0, "url": "", "header": self._header_out()}
+            return {"parse": 0, "jx": 0, "url": "", "header": self._play_headers()}
 
         data = self._player_data(html)
         token = str(data.get("url") or "")
         encrypt = str(data.get("encrypt", 0))
-        media = ""
-
-        if token and encrypt == "4":
-            # AMJ 加密线路：服务端换链拿真实 m3u8，不能靠页面嗅探
-            media = self._resolve_media(token, play_page)
-        elif token:
+        # encrypt=4 为已放弃的 AMJ 加密，不处理
+        if token and encrypt != "4":
             media = self._decode_play_url(token, encrypt)
-
-        if media:
-            if media.startswith("//"):
-                media = "https:" + media
-            # 加密 / IP CDN：本地代理拉流并改写分片，壳子直链易失败
-            if encrypt == "4" or self._needs_proxy(media):
+            if media:
+                if media.startswith("//"):
+                    media = "https:" + media
                 return {
                     "parse": 0,
                     "jx": 0,
-                    "url": self._proxy_play_url(media),
-                    "header": self._header_out(media, play_page),
+                    "url": media,
+                    "header": self._play_headers(media, play_page),
                 }
-            return {
-                "parse": 0,
-                "jx": 0,
-                "url": media,
-                "header": self._header_out(media, play_page),
-            }
 
-        # 仅非 AMJ 明文线路允许回退嗅探
-        if encrypt != "4" and "AMJ" not in str(flag or "").upper():
-            return {
-                "parse": 1,
-                "jx": 0,
-                "url": play_page,
-                "header": self._header_out(referer=play_page),
-            }
-        return {"parse": 0, "jx": 0, "url": "", "header": self._header_out()}
+        return {
+            "parse": 1,
+            "jx": 0,
+            "url": play_page,
+            "header": self._play_headers(referer=play_page),
+        }
 
     def isVideoFormat(self, url):
         u = str(url or "")
-        if u.startswith("proxy://") or "127.0.0.1:9978/proxy" in u:
-            return True
-        return bool(
-            re.search(r"\.(?:m3u8|mp4|flv|ts)(?:$|\?)", u, re.I) or "/doapi/" in u
-        )
+        return bool(re.search(r"\.(?:m3u8|mp4|flv|ts)(?:$|\?)", u, re.I))
 
     def manualVideoCheck(self):
         return True
 
     def localProxy(self, param):
-        try:
-            if isinstance(param, dict):
-                url = param.get("url") or param.get("url=") or ""
-                if not url and param:
-                    raw = urllib.parse.urlencode(param)
-                    qs = urllib.parse.parse_qs(raw)
-                    url = (qs.get("url") or [""])[0]
-            else:
-                raw = str(param or "")
-                if raw.startswith("proxy://"):
-                    raw = raw[len("proxy://") :]
-                qs = urllib.parse.parse_qs(raw)
-                url = (qs.get("url") or [""])[0]
-            url = urllib.parse.unquote(url or "")
-            if not url.startswith("http"):
-                return [404, "text/plain", {}, b"bad url"]
-
-            headers = self._play_headers(url)
-            status, ctype, body = self._http_get_bytes(url, headers=headers)
-            if status != 200 or not body:
-                return [404, "text/plain", {}, b"fetch failed"]
-
-            text_head = body[:256].decode("utf-8", "ignore")
-            is_m3u8 = (
-                "mpegurl" in (ctype or "").lower()
-                or "#EXTM3U" in text_head
-                or "/doapi/m3u8/" in url
-                or ".m3u8" in url.lower()
-            )
-            if is_m3u8:
-                try:
-                    text = body.decode("utf-8", "replace")
-                except Exception:
-                    text = text_head
-                rewritten = self._rewrite_m3u8(text, url)
-                return [
-                    200,
-                    "application/vnd.apple.mpegurl",
-                    {},
-                    rewritten.encode("utf-8"),
-                ]
-
-            return [200, ctype or "application/octet-stream", {}, body]
-        except Exception:
-            return [404, "text/plain", {}, b"proxy error"]
+        return None
 
     def destroy(self):
         pass
