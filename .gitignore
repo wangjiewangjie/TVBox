@@ -4,3 +4,7 @@ work/
 __pycache__/
 *.pyc
 tools/_*.py
+
+# 本地抓取的第三方脚本缓存；仅保留本仓库维护的源
+scripts/*
+!scripts/爱美剧.py

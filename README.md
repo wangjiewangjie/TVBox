@@ -7,11 +7,11 @@
 jsDelivr（推荐，带版本号，国内通常可用）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.28/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.29/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.28/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.29/tvbox-merged.json
 ```
 
 GitHub 加速镜像：
@@ -38,7 +38,7 @@ TVBox / 影视仓 → 设置 → **配置地址**，填上面任一 URL。
 
 | 项目 | 数量 |
 | --- | ---: |
-| 点播站点 | 45 |
+| 点播站点 | 46 |
 | 解析接口 | 15 |
 | DoH | 5 |
 | 去广告 / 代理规则 | 10 |
