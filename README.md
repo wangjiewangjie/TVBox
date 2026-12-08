@@ -7,11 +7,11 @@
 jsDelivr（推荐，带版本号，国内通常可用）：
 
 ```
-https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.34/tvbox-merged.json
+https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.35/tvbox-merged.json
 ```
 
 ```
-https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.34/tvbox-merged.json
+https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.35/tvbox-merged.json
 ```
 
 GitHub 加速镜像：
