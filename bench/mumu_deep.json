@@ -1,0 +1,2376 @@
+{
+  "keywords": [
+    "凡人修仙传",
+    "欢迎来龙餐馆",
+    "两京十五日"
+  ],
+  "sites": [
+    {
+      "name": "企鹅",
+      "key": "企鹅",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7526,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 26382,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2264,
+          "search_ok": true,
+          "results": 40,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 40
+          },
+          "play_ok": false,
+          "play_ms": 26029,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2211,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "山有木兮",
+      "key": "山有木兮",
+      "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 18423,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0,
+            "timeout": 1
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2326,
+          "search_ok": true,
+          "results": 5,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 5
+          },
+          "play_ok": false,
+          "play_ms": 23828,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2349,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 23067,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "半日闲",
+      "key": "半日闲",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/app99.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 5720,
+          "search_ok": true,
+          "results": 21,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 21
+          },
+          "play_ok": true,
+          "play_ms": 10237,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2191,
+          "search_ok": true,
+          "results": 6,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 6
+          },
+          "play_ok": false,
+          "play_ms": 31004,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2089,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": true,
+          "play_ms": 47672,
+          "play_note": "late_ok"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "蓝鹰",
+      "key": "蓝鹰",
+      "api": "https://raw.giteeusercontent.com/monosodium-glutamate/wjwj/raw/master/lib/get.js",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 2745,
+          "search_ok": true,
+          "results": 18,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 18
+          },
+          "play_ok": false,
+          "play_ms": 24106,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2538,
+          "search_ok": true,
+          "results": 6,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 6
+          },
+          "play_ok": false,
+          "play_ms": 25315,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2505,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 27763,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "VS影院",
+      "key": "VS影院",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/VS影院.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7602,
+          "search_ok": true,
+          "results": 24,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 24
+          },
+          "play_ok": false,
+          "play_ms": 44663,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2834,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 29021,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2880,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 31692,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "开端影视",
+      "key": "开端影视",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/开端影视.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4854,
+          "search_ok": true,
+          "results": 10,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 10
+          },
+          "play_ok": false,
+          "play_ms": 75963,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2269,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 25120,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2250,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 71756,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "联盟",
+      "key": "联盟",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/skapp.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4889,
+          "search_ok": true,
+          "results": 10,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 10
+          },
+          "play_ok": false,
+          "play_ms": 44696,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 3028,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 22649,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2798,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 27595,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "河豚",
+      "key": "河豚",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/河豚.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 5363,
+          "search_ok": true,
+          "results": 5,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 5
+          },
+          "play_ok": false,
+          "play_ms": 29230,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2082,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 24854,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2129,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23990,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "小苹果",
+      "key": "小苹果",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享者小苹果.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4843,
+          "search_ok": true,
+          "results": 5,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 5
+          },
+          "play_ok": false,
+          "play_ms": 25109,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2091,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23863,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2095,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23587,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "白嫖鸭",
+      "key": "白嫖鸭",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7574,
+          "search_ok": true,
+          "results": 6,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 6
+          },
+          "play_ok": false,
+          "play_ms": 26938,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2806,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 23976,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2998,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 46615,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "华视影院",
+      "key": "华视影院",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/华视影院.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4991,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 24197,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4872,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 51502,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 3016,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 49662,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "美剧侠",
+      "key": "美剧侠",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/美剧侠.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 18512,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0,
+            "timeout": 1
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4857,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 31970,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2118,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 30935,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "华谊影视",
+      "key": "华谊影视",
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4834,
+          "search_ok": true,
+          "results": 5,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 5
+          },
+          "play_ok": false,
+          "play_ms": 26733,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2098,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 24757,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2090,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23960,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "小鹿快看",
+      "key": "小鹿快看",
+      "api": "https://mpimg.cn/down.php/2c4900efe3f58cf239fdbbf28f787f59.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4830,
+          "search_ok": true,
+          "results": 20,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 20
+          },
+          "play_ok": false,
+          "play_ms": 22669,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2091,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 24004,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2096,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 28644,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "农民影视",
+      "key": "农民影视",
+      "api": "csp_XYQHiker",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4807,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2081,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 29517,
+          "play_note": "late_ok"
+        },
+        "两京十五日": {
+          "search_ms": 2096,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 24060,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "米诺4K",
+      "key": "米诺4K",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者mino.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4814,
+          "search_ok": true,
+          "results": 20,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 20
+          },
+          "play_ok": false,
+          "play_ms": 25751,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2709,
+          "search_ok": true,
+          "results": 20,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 20
+          },
+          "play_ok": false,
+          "play_ms": 23120,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2672,
+          "search_ok": true,
+          "results": 20,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 20
+          },
+          "play_ok": false,
+          "play_ms": 23689,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "豆播AI",
+      "key": "豆播AI",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/豆播AI.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 2900,
+          "search_ok": true,
+          "results": 16,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 16
+          },
+          "play_ok": true,
+          "play_ms": 8385,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2093,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 9159,
+          "play_note": "ui_playing"
+        },
+        "两京十五日": {
+          "search_ms": 2130,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": true,
+          "play_ms": 8285,
+          "play_note": "ui_playing"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "牛牛视频",
+      "key": "牛牛视频",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者牛牛.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4824,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": true,
+          "play_ms": 9167,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2225,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 8476,
+          "play_note": "ui_playing"
+        },
+        "两京十五日": {
+          "search_ms": 2136,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 10013,
+          "play_note": "ui_playing"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "洛雪TV",
+      "key": "洛雪TV",
+      "api": "https://pan.szfx.top/down.php/5c0847922c8e8096eeb8687035667049.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "魔都影视",
+      "key": "魔都影视",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4839,
+          "search_ok": true,
+          "results": 10,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 10
+          },
+          "play_ok": false,
+          "play_ms": 34270,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2471,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 25928,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2812,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 70662,
+          "play_note": "timeout"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "骚火电影",
+      "key": "骚火电影VIP",
+      "api": "csp_XYQHiker",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4807,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": true,
+          "play_ms": 9426,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2560,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 25953,
+          "play_note": "late_ok"
+        },
+        "两京十五日": {
+          "search_ms": 2616,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 12285,
+          "play_note": "ui_playing"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "爱美剧",
+      "key": "爱美剧",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/scripts/爱美剧.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4872,
+          "search_ok": true,
+          "results": 24,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 24
+          },
+          "play_ok": true,
+          "play_ms": 9840,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2566,
+          "search_ok": true,
+          "results": 24,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 24
+          },
+          "play_ok": false,
+          "play_ms": 32179,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2887,
+          "search_ok": true,
+          "results": 24,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 24
+          },
+          "play_ok": false,
+          "play_ms": 24244,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "三六零",
+      "key": "三六零",
+      "api": "https://360zy.com/api.php/seaxml/vod/",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4825,
+          "search_ok": true,
+          "results": 11,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 11
+          },
+          "play_ok": false,
+          "play_ms": 126933,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "看看鸭",
+      "key": "看看鸭",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/看看鸭.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "影探聚合",
+      "key": "影探聚合",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/影探聚合.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "新视讯",
+      "key": "新视讯",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者新视讯.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 5523,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 49870,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2683,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 47178,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 4798,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 47695,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "橘汁视频",
+      "key": "橘汁视频",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4892,
+          "search_ok": true,
+          "results": 24,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 24
+          },
+          "play_ok": false,
+          "play_ms": 48632,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2305,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 34745,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2322,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 30484,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "看客TV",
+      "key": "看客TV",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/看客TV.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 18429,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0,
+            "timeout": 1
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2095,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "两京十五日": {
+          "search_ms": 2088,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "三词均无搜索结果"
+    },
+    {
+      "name": "八戒影视",
+      "key": "八戒影视",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 3262,
+          "search_ok": true,
+          "results": 16,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 16
+          },
+          "play_ok": false,
+          "play_ms": 29328,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2109,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 22572,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 3117,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 39262,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "大师兄",
+      "key": "大师兄",
+      "api": "https://mpimg.cn/down.php/9f46cd2d278e847a096e1543fb81329b.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4808,
+          "search_ok": true,
+          "results": 11,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 11
+          },
+          "play_ok": false,
+          "play_ms": 39610,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2384,
+          "search_ok": true,
+          "results": 3,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 3
+          },
+          "play_ok": false,
+          "play_ms": 24036,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2336,
+          "search_ok": true,
+          "results": 4,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 4
+          },
+          "play_ok": false,
+          "play_ms": 24908,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "布布追剧",
+      "key": "布布追剧",
+      "api": "https://pan.szfx.top/down.php/254f42dd986cccf7bec7c7f069ef5346.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 2882,
+          "search_ok": true,
+          "results": 15,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 15
+          },
+          "play_ok": false,
+          "play_ms": 28597,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2186,
+          "search_ok": true,
+          "results": 15,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 15
+          },
+          "play_ok": false,
+          "play_ms": 23542,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2154,
+          "search_ok": true,
+          "results": 15,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 15
+          },
+          "play_ok": false,
+          "play_ms": 25680,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "果果短剧",
+      "key": "果果短剧",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/果果短剧.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7538,
+          "search_ok": true,
+          "results": 10,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 10
+          },
+          "play_ok": true,
+          "play_ms": 9247,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4815,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 9132,
+          "play_note": "ui_playing"
+        },
+        "两京十五日": {
+          "search_ms": 4792,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 10137,
+          "play_note": "ui_playing"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "高清点播",
+      "key": "高清点播",
+      "api": "https://pan.vron.cn/down.php/323eba3848f29250c407a014113c784a.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4804,
+          "search_ok": true,
+          "results": 8,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 8
+          },
+          "play_ok": false,
+          "play_ms": 24853,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4853,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 22417,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 4855,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 29101,
+          "play_note": "error_ui"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "皮皮虾",
+      "key": "皮皮虾",
+      "api": "https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 8617,
+          "search_ok": true,
+          "results": 12,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 12
+          },
+          "play_ok": false,
+          "play_ms": 24833,
+          "play_note": "error_ui"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4807,
+          "search_ok": true,
+          "results": 3,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 3
+          },
+          "play_ok": true,
+          "play_ms": 9171,
+          "play_note": "ui_playing"
+        },
+        "两京十五日": {
+          "search_ms": 4803,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 9156,
+          "play_note": "ui_playing"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "全看影院",
+      "key": "全看影院",
+      "api": "https://mpimg.cn/down.php/dd661a252935cd30df6aa185e23d4488.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7557,
+          "search_ok": true,
+          "results": 13,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 13
+          },
+          "play_ok": false,
+          "play_ms": 23686,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 5727,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 52577,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2154,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 27895,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "南瓜影视",
+      "key": "南瓜影视",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/南瓜影视.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 4807,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 22686,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 3047,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 34422,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 4823,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 29534,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "异果资源",
+      "key": "异果资源",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml/",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 5732,
+          "search_ok": true,
+          "results": 10,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 10
+          },
+          "play_ok": true,
+          "play_ms": 10156,
+          "play_note": "ui_playing"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 5266,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": true,
+          "play_ms": 8481,
+          "play_note": "ui_playing"
+        },
+        "两京十五日": {
+          "search_ms": 4795,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 24182,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "",
+      "flag_reason": ""
+    },
+    {
+      "name": "懂片帝",
+      "key": "懂片帝",
+      "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 2948,
+          "search_ok": true,
+          "results": 11,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 11
+          },
+          "play_ok": false,
+          "play_ms": 25030,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4813,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 26516,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2755,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23773,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "歪比巴卜",
+      "key": "歪比巴卜",
+      "api": "https://mpimg.cn/down.php/6f7f933b02ae7a30553c474642e92347.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 18408,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0,
+            "timeout": 1
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 4808,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23000,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 3135,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23290,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "飞快",
+      "key": "飞快",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/飞快[推].py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 7642,
+          "search_ok": true,
+          "results": 16,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 16
+          },
+          "play_ok": false,
+          "play_ms": 23910,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 5177,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23704,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 4815,
+          "search_ok": true,
+          "results": 2,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 2
+          },
+          "play_ok": false,
+          "play_ms": 25050,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    },
+    {
+      "name": "蝴蝶",
+      "key": "蝴蝶",
+      "api": "csp_Xdai",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 3190,
+          "search_ok": true,
+          "results": 5,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 5
+          },
+          "play_ok": false,
+          "play_ms": 132262,
+          "play_note": "timeout"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2846,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 24114,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "AGE动漫",
+      "key": "AGE动漫",
+      "api": "csp_XYQHiker",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "动漫巴士",
+      "key": "动漫巴士",
+      "api": "csp_XBPQ",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "无法勾选该搜索源"
+    },
+    {
+      "name": "哔哩影视",
+      "key": "哔哩影视",
+      "api": "https://meow.668yun.top/api/s/d26yObEbm8rr5LbHYgdJg2OsfmN3Skue/我的哔哩影视.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "select_failed"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "无法勾选该搜索源"
+    },
+    {
+      "name": "大米星球",
+      "key": "大米星球",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/大米星球.py",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "欢迎来龙餐馆": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        },
+        "两京十五日": {
+          "search_ok": false,
+          "search_ms": null,
+          "results": 0,
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "exception"
+        }
+      },
+      "finished": false,
+      "flag": "",
+      "flag_reason": "dump_ui fail: adb fail: ERROR: could not get idle state."
+    },
+    {
+      "name": "柠檬",
+      "key": "柠檬",
+      "api": "csp_Nmvod",
+      "by_kw": {
+        "凡人修仙传": {
+          "search_ms": 2111,
+          "search_ok": false,
+          "results": 0,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 0
+          },
+          "play_ok": false,
+          "play_ms": null,
+          "play_note": "no_search"
+        },
+        "欢迎来龙餐馆": {
+          "search_ms": 2088,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 29366,
+          "play_note": "timeout"
+        },
+        "两京十五日": {
+          "search_ms": 2113,
+          "search_ok": true,
+          "results": 1,
+          "search_complete": true,
+          "status": {
+            "done": 1,
+            "total": 1,
+            "complete": true,
+            "results": 1
+          },
+          "play_ok": false,
+          "play_ms": 23109,
+          "play_note": "timeout"
+        }
+      },
+      "finished": true,
+      "flag": "问题源",
+      "flag_reason": "有搜索结果但均无法播放"
+    }
+  ],
+  "ts": 1796734303.2793794
+}
