@@ -2,7 +2,7 @@
   "spider": "https://xiuxiu-pro-new.meitudata.com/posters/29274aabc93ee5a8d371441eeecc9245.jpg;md5;f78e7f35f6e342f27de9e855799248bd",
   "sites": [
     {
-      "name": "🕊┃︎咕噜┃APP",
+      "name": "4K｜咕噜",
       "type": 3,
       "api": "csp_Gulu",
       "searchable": 1,
@@ -12,7 +12,7 @@
       "key": "🕊┃︎咕噜┃APP"
     },
     {
-      "name": "极影",
+      "name": "4K｜奇迹云·极影",
       "type": 3,
       "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
       "searchable": 1,
@@ -22,13 +22,13 @@
       "key": "极影"
     },
     {
-      "name": "懂骗",
+      "name": "4K｜懂片帝",
       "type": 3,
       "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
       "key": "懂骗"
     },
     {
-      "name": "💝分享华谊",
+      "name": "4K｜华谊影视",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
       "searchable": 1,
@@ -38,7 +38,7 @@
       "key": "💝分享华谊"
     },
     {
-      "name": "💝分享星河",
+      "name": "4K｜幕启星河",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/幕启星河.py",
       "searchable": 1,
@@ -47,20 +47,20 @@
       "key": "💝分享星河"
     },
     {
-      "name": "💝分享企鹅",
+      "name": "4K｜腾讯视频",
       "type": 3,
       "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
       "ext": "https://raw.githubusercontent.com/maoystv/6/main/PY/qq.js",
       "key": "💝分享企鹅"
     },
     {
-      "name": "我的哔哩",
+      "name": "4K｜哔哩影视·宽幅",
       "type": 3,
       "api": "https://meow.668yun.top/api/s/d26yObEbm8rr5LbHYgdJg2OsfmN3Skue/我的哔哩影视.py",
       "key": "我的哔哩"
     },
     {
-      "name": "🐼┃豆瓣┃预告",
+      "name": "HD｜豆瓣预告",
       "type": 3,
       "api": "csp_YGP",
       "playerType": 2,
@@ -69,7 +69,7 @@
       "key": "🐼┃豆瓣┃预告"
     },
     {
-      "name": "🍉短剧┃星星🍉",
+      "name": "HD｜星芽短剧",
       "type": 3,
       "类型": "短剧",
       "api": "csp_DuanJuAiXingYaGuard",
@@ -79,7 +79,7 @@
       "key": "🍉短剧┃星星🍉"
     },
     {
-      "name": "🏜┃潮流┃APP",
+      "name": "HD｜热播影视·1",
       "type": 3,
       "api": "csp_AppRJ",
       "ext": "http://v.rbotv.cn",
@@ -87,14 +87,14 @@
       "key": "🏜┃潮流┃APP"
     },
     {
-      "name": "🦆┃天鹅┃APP",
+      "name": "HD｜白天鹅",
       "type": 3,
       "api": "csp_AppTe",
       "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
       "key": "🦆┃天鹅┃APP"
     },
     {
-      "name": "💥柚子┃秒播💥",
+      "name": "HD｜小柚子",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -108,7 +108,7 @@
       "key": "💥柚子┃秒播💥"
     },
     {
-      "name": "🍓┆热播┆APP",
+      "name": "HD｜热播影视·2",
       "type": 3,
       "api": "csp_AppRJ",
       "searchable": 1,
@@ -121,7 +121,7 @@
       "key": "🍓┆热播┆APP"
     },
     {
-      "name": "💥下饭┃秒播💥",
+      "name": "HD｜剧下饭",
       "type": 3,
       "api": "csp_WexAiJuXiaFanGuard",
       "searchable": 1,
@@ -131,7 +131,7 @@
       "key": "💥下饭┃秒播💥"
     },
     {
-      "name": "💥师兄┃秒播💥",
+      "name": "HD｜大师兄·1",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -145,7 +145,7 @@
       "key": "💥师兄┃秒播💥"
     },
     {
-      "name": "🌼金鹰┃资源🌼",
+      "name": "HD｜金鹰资源",
       "type": 1,
       "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
       "searchable": 1,
@@ -153,7 +153,7 @@
       "key": "🌼金鹰┃资源🌼"
     },
     {
-      "name": "🏝皮蛋┃多线",
+      "name": "HD｜皮蛋",
       "type": 3,
       "api": "csp_PianDiGuard",
       "timeout": 10,
@@ -164,7 +164,7 @@
       "key": "🏝皮蛋┃多线"
     },
     {
-      "name": "🎥┃红牛┃资源",
+      "name": "HD｜红牛资源",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
       "searchable": 1,
@@ -184,7 +184,7 @@
       "key": "🎥┃红牛┃资源"
     },
     {
-      "name": "💝分享爬虫",
+      "name": "HD｜爬虫影视",
       "type": 1,
       "api": "https://dy.7772888.xyz/api.php/tvbox",
       "searchable": 1,
@@ -193,7 +193,7 @@
       "key": "💝分享爬虫"
     },
     {
-      "name": "💥黄人┃秒播💥",
+      "name": "HD｜小黄人",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -207,13 +207,13 @@
       "key": "💥黄人┃秒播💥"
     },
     {
-      "name": "艾旦 | 采集",
+      "name": "HD｜艾旦影视",
       "type": 1,
       "api": "https://www.lovedan.net/api.php/provide/vod/",
       "key": "艾旦 | 采集"
     },
     {
-      "name": "💝分享厰長",
+      "name": "HD｜厂长资源",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/js/厂长资源.js",
       "searchable": 1,
@@ -223,7 +223,7 @@
       "key": "💝分享厰長"
     },
     {
-      "name": "💥追剧┃秒播💥",
+      "name": "HD｜追剧达人",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -237,7 +237,7 @@
       "key": "💥追剧┃秒播💥"
     },
     {
-      "name": "🥰荐片┃VOX",
+      "name": "HD｜荐片·1",
       "type": 3,
       "api": "csp_Jianpian",
       "searchable": 1,
@@ -250,7 +250,7 @@
       "key": "🥰荐片┃VOX"
     },
     {
-      "name": "💥太奇┃秒播💥",
+      "name": "HD｜蒙太奇",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -264,7 +264,7 @@
       "key": "💥太奇┃秒播💥"
     },
     {
-      "name": "🤡魔都┃动漫🤡",
+      "name": "HD｜魔都动漫",
       "type": 3,
       "api": "csp_AnimeAiMoDuGuard",
       "searchable": 1,
@@ -273,7 +273,7 @@
       "key": "🤡魔都┃动漫🤡"
     },
     {
-      "name": "💮文采┃秒播",
+      "name": "HD｜文采",
       "type": 3,
       "api": "csp_JpysGuard",
       "timeout": 10,
@@ -285,13 +285,13 @@
       "key": "💮文采┃秒播"
     },
     {
-      "name": "暴风 | 采集",
+      "name": "HD｜暴风资源",
       "type": 1,
       "api": "https://apibfzy.com/api.php/provide/vod/",
       "key": "暴风 | 采集"
     },
     {
-      "name": "🌼虎牙┃采集🌼",
+      "name": "HD｜虎牙资源·1",
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "searchable": 1,
@@ -299,7 +299,7 @@
       "key": "🌼虎牙┃采集🌼"
     },
     {
-      "name": "🎇爱看┃采集🎇",
+      "name": "HD｜爱看机器人·1",
       "type": 3,
       "api": "csp_WexAiIkanBotGuard",
       "searchable": 1,
@@ -309,13 +309,13 @@
       "key": "🎇爱看┃采集🎇"
     },
     {
-      "name": "优质 | 采集",
+      "name": "HD｜优质资源",
       "type": 1,
       "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "key": "优质 | 采集"
     },
     {
-      "name": "巴蜀｜影视",
+      "name": "HD｜八点半剧场",
       "type": 3,
       "api": "csp_HBPQ",
       "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/巴蜀影视.json",
@@ -323,7 +323,7 @@
       "key": "巴蜀｜影视"
     },
     {
-      "name": "🍓糯米┃秒播",
+      "name": "HD｜糯米",
       "type": 3,
       "api": "csp_NmyswvGuard",
       "timeout": 15,
@@ -334,7 +334,7 @@
       "key": "🍓糯米┃秒播"
     },
     {
-      "name": "🎯┆独播┆影视",
+      "name": "HD｜独播库",
       "type": 3,
       "api": "csp_Duboku",
       "searchable": 1,
@@ -344,7 +344,7 @@
       "key": "🎯┆独播┆影视"
     },
     {
-      "name": "💖分享异果",
+      "name": "HD｜爱奇艺资源·XML",
       "type": 0,
       "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml/",
       "searchable": 1,
@@ -353,7 +353,7 @@
       "key": "💖分享异果"
     },
     {
-      "name": "🍄比特┃不卡",
+      "name": "HD｜比特",
       "type": 3,
       "api": "csp_BttwooGuard",
       "timeout": 10,
@@ -364,7 +364,7 @@
       "key": "🍄比特┃不卡"
     },
     {
-      "name": "随客｜影视",
+      "name": "HD｜VS影院·1",
       "type": 3,
       "api": "csp_HBPQ",
       "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/随客影视.json",
@@ -372,13 +372,13 @@
       "key": "随客｜影视"
     },
     {
-      "name": "速播 | 采集",
+      "name": "HD｜速播资源",
       "type": 1,
       "api": "https://subocj.com/api.php/provide/vod/",
       "key": "速播 | 采集"
     },
     {
-      "name": "烂大街",
+      "name": "HD｜虎牙资源·2",
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/",
       "playUrl": "",
@@ -420,14 +420,14 @@
       "key": "烂大街"
     },
     {
-      "name": "🌤︎️┃云播┃影视",
+      "name": "HD｜云播影视",
       "type": 3,
       "api": "csp_Tvyb",
       "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
       "key": "🌤︎️┃云播┃影视"
     },
     {
-      "name": "🥇️┃金牌┃影视",
+      "name": "HD｜金牌影视",
       "type": 3,
       "api": "csp_Jpys",
       "ext": "https://m.vv3nwjk.com",
@@ -435,7 +435,7 @@
       "key": "🥇️┃金牌┃影视"
     },
     {
-      "name": "🥝荐片┃多线",
+      "name": "HD｜荐片·2",
       "type": 3,
       "api": "csp_JPJGuard",
       "timeout": 10,
@@ -446,7 +446,7 @@
       "key": "🥝荐片┃多线"
     },
     {
-      "name": "SVIP｜影视",
+      "name": "HD｜VIP电影",
       "type": 3,
       "api": "csp_XBPQ",
       "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/SVIP影视.json",
@@ -454,7 +454,7 @@
       "key": "SVIP｜影视"
     },
     {
-      "name": "🤡共和┃动漫🤡",
+      "name": "HD｜动漫共和国·1",
       "type": 3,
       "api": "csp_AnimeAiGongHeGuoGuard",
       "searchable": 1,
@@ -463,7 +463,7 @@
       "key": "🤡共和┃动漫🤡"
     },
     {
-      "name": "🌼光速┃资源🌼",
+      "name": "HD｜光速资源",
       "type": 1,
       "api": "https://api.guangsuapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -471,7 +471,7 @@
       "key": "🌼光速┃资源🌼"
     },
     {
-      "name": "iQIYI｜采集",
+      "name": "HD｜爱奇艺资源·JSON",
       "type": 1,
       "api": "https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -479,7 +479,7 @@
       "key": "iQIYI｜采集"
     },
     {
-      "name": "奇趣｜影视",
+      "name": "HD｜奇趣影视",
       "type": 3,
       "api": "csp_XYQHiker",
       "searchable": 1,
@@ -490,7 +490,7 @@
       "key": "奇趣｜影视"
     },
     {
-      "name": "农牧｜APP",
+      "name": "HD｜农民影视",
       "type": 3,
       "api": "csp_XYQHiker",
       "searchable": 1,
@@ -501,7 +501,7 @@
       "key": "农牧｜APP"
     },
     {
-      "name": "🔥┃火火┃影视",
+      "name": "HD｜骚火电影·1",
       "type": 3,
       "api": "csp_SaoHuo",
       "playerType": 2,
@@ -510,7 +510,7 @@
       "key": "🔥┃火火┃影视"
     },
     {
-      "name": "🎥┃豪华┃资源",
+      "name": "HD｜豪华资源",
       "type": 1,
       "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -545,7 +545,7 @@
       "key": "🎥┃豪华┃资源"
     },
     {
-      "name": "路飞｜影视",
+      "name": "HD｜麦田影院",
       "type": 3,
       "api": "csp_HBPQ",
       "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/路飞影视.json",
@@ -553,28 +553,28 @@
       "key": "路飞｜影视"
     },
     {
-      "name": "奇珍异兽[js]",
+      "name": "HD｜爱奇艺·1",
       "type": 3,
       "api": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/libs/drpy2.min.js",
       "ext": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/js/奇珍异兽.js",
       "key": "奇珍异兽[js]"
     },
     {
-      "name": "📺┃360┃官源",
+      "name": "HD｜360影视·1",
       "type": 3,
       "api": "csp_SP360",
       "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
       "key": "📺┃360┃官源"
     },
     {
-      "name": "爱奇异｜视频",
+      "name": "HD｜爱奇艺·2",
       "type": 3,
       "api": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/js/drpy2.min.js",
       "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/js/爱奇艺.js",
       "key": "爱奇异｜视频"
     },
     {
-      "name": "💘360",
+      "name": "HD｜360影视·2",
       "type": 3,
       "api": "csp_SP33",
       "searchable": 1,
@@ -585,7 +585,7 @@
       "key": "💘360"
     },
     {
-      "name": "采集┃聚合",
+      "name": "HD｜裤佬聚合",
       "type": 4,
       "api": "http://zhangqun1818.serv00.net/cj/cjjh.php?ac=list",
       "searchable": 1,
@@ -593,7 +593,7 @@
       "key": "采集┃聚合"
     },
     {
-      "name": "📄┆留白┆APP",
+      "name": "HD｜留白",
       "type": 3,
       "api": "csp_LiuBai",
       "searchable": 1,
@@ -603,7 +603,7 @@
       "key": "📄┆留白┆APP"
     },
     {
-      "name": "💥贱片┃秒播💥",
+      "name": "HD｜荐片·3",
       "type": 3,
       "api": "csp_WexAiJianPianGuard",
       "searchable": 1,
@@ -613,50 +613,50 @@
       "key": "💥贱片┃秒播💥"
     },
     {
-      "name": "漫国",
+      "name": "HD｜动漫共和国·2",
       "type": 3,
       "api": "https://meow.668yun.top/api/s/HbTHpqxjkBpL890ploo4GZ7TaVCdAfVu/动漫共和国.py",
       "key": "漫国"
     },
     {
-      "name": "影视iy",
+      "name": "HD｜影视大全",
       "type": 3,
       "api": "https://mpimg.cn/down.php/a9b8ced9c81a230f4239c7c6f4e4d3d3.py",
       "key": "影视iy"
     },
     {
-      "name": "小鹿",
+      "name": "HD｜小鹿快看·1",
       "type": 3,
       "api": "https://mpimg.cn/down.php/2c4900efe3f58cf239fdbbf28f787f59.py",
       "key": "小鹿"
     },
     {
-      "name": "大师兄",
+      "name": "HD｜大师兄·2",
       "type": 3,
       "api": "https://mpimg.cn/down.php/9f46cd2d278e847a096e1543fb81329b.py",
       "key": "大师兄"
     },
     {
-      "name": "全看影院",
+      "name": "HD｜全看影院·1",
       "type": 3,
       "api": "https://mpimg.cn/down.php/dd661a252935cd30df6aa185e23d4488.py",
       "searchable": 1,
       "key": "全看影院"
     },
     {
-      "name": "山楂影视",
+      "name": "HD｜MiNO",
       "type": 3,
       "api": "https://mpimg.cn/down.php/e02034214f0705bfe1e5f4d936f0925f.py",
       "key": "山楂影视"
     },
     {
-      "name": "山木",
+      "name": "HD｜山有木兮·1",
       "type": 3,
       "api": "https://fastlink.cokey.xyz/f/p6rZcj/%E5%B1%B1%E6%9C%89%E6%9C%A8%E5%85%AE.py",
       "key": "山木"
     },
     {
-      "name": "动漫",
+      "name": "HD｜漫国动漫",
       "type": 3,
       "api": "https://mpimg.cn/down.php/37a8852cebefc099a91b65fcccb5a375.py",
       "searchable": 1,
@@ -665,21 +665,21 @@
       "key": "动漫"
     },
     {
-      "name": "🦐腾讯",
+      "name": "HD｜腾讯视频",
       "type": 3,
       "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
       "ext": "https://fastlink.cokey.xyz/f/1MOEc5/%E8%85%BE%E8%85%BE.js",
       "key": "🦐腾讯"
     },
     {
-      "name": "🦐优酷",
+      "name": "HD｜优酷",
       "type": 3,
       "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
       "ext": "https://fastlink.cokey.xyz/f/9Y0jHb/%E4%BC%98%E9%85%B7.js",
       "key": "🦐优酷"
     },
     {
-      "name": "👾Ikanbot",
+      "name": "HD｜爱看机器人·2",
       "type": 3,
       "api": "csp_Ikanbot",
       "searchable": 1,
@@ -690,7 +690,7 @@
       "key": "👾Ikanbot"
     },
     {
-      "name": "🎬短剧五五",
+      "name": "HD｜短剧五五",
       "type": 3,
       "api": "csp_XYQHiker",
       "searchable": 1,
@@ -701,7 +701,7 @@
       "key": "🎬短剧五五"
     },
     {
-      "name": "🔥骚火电影VIP(XYQH)",
+      "name": "HD｜骚火电影·2",
       "type": 3,
       "api": "csp_XYQHiker",
       "searchable": 1,
@@ -713,7 +713,7 @@
       "key": "🔥骚火电影VIP(XYQH)"
     },
     {
-      "name": "🔍看影网(XYQH)",
+      "name": "HD｜看影网",
       "type": 3,
       "api": "csp_XYQHiker",
       "searchable": 1,
@@ -724,7 +724,7 @@
       "key": "🔍看影网(XYQH)"
     },
     {
-      "name": "💖分享在线",
+      "name": "HD｜八戒影视",
       "type": 3,
       "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
       "searchable": 1,
@@ -734,7 +734,7 @@
       "key": "💖分享在线"
     },
     {
-      "name": "💝分享矮瓜",
+      "name": "HD｜爱瓜TV",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/aigua.py",
       "searchable": 1,
@@ -745,7 +745,7 @@
       "key": "💝分享矮瓜"
     },
     {
-      "name": "💝分享凡客",
+      "name": "HD｜凡客TV",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/凡客.py",
       "searchable": 1,
@@ -754,7 +754,7 @@
       "key": "💝分享凡客"
     },
     {
-      "name": "💝分享巨鹿",
+      "name": "HD｜小鹿快看·2",
       "type": 3,
       "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/分享者小鹿.py",
       "searchable": 1,
@@ -763,7 +763,7 @@
       "key": "💝分享巨鹿"
     },
     {
-      "name": "💝分享西西",
+      "name": "HD｜POMO",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/pomo修复v2.py",
       "searchable": 1,
@@ -772,7 +772,7 @@
       "key": "💝分享西西"
     },
     {
-      "name": "💝分享全看",
+      "name": "HD｜全看影院·2",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/分享者全看.py",
       "searchable": 1,
@@ -781,19 +781,19 @@
       "key": "💝分享全看"
     },
     {
-      "name": "💝分享华视",
+      "name": "HD｜金牌影院·华视",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/华视影院.py",
       "key": "💝分享华视"
     },
     {
-      "name": "💝分享豆播",
+      "name": "HD｜豆播AI",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/豆播AI.py",
       "key": "💝分享豆播"
     },
     {
-      "name": "💝分享看鸭",
+      "name": "HD｜看看鸭",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/看看鸭.py",
       "searchable": 1,
@@ -802,37 +802,37 @@
       "key": "💝分享看鸭"
     },
     {
-      "name": "💝分享木兮",
+      "name": "HD｜山有木兮·2",
       "type": 3,
       "api": "https://fastlink.cokey.xyz/f/p6rZcj/山有木兮.py",
       "key": "💝分享木兮"
     },
     {
-      "name": "💝分享洛雪",
+      "name": "HD｜洛雪TV",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/落雪.py",
       "key": "💝分享洛雪"
     },
     {
-      "name": "💝分享开端",
+      "name": "HD｜开端影视",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/开端影视.py",
       "key": "💝分享开端"
     },
     {
-      "name": "💝分享果果",
+      "name": "HD｜果果短剧",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/果果短剧.py",
       "key": "💝分享果果"
     },
     {
-      "name": "💝分享影院",
+      "name": "HD｜VS影院·2",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/VS影院.py",
       "key": "💝分享影院"
     },
     {
-      "name": "热热｜APP",
+      "name": "HD｜热播影视·3",
       "type": 3,
       "api": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/py/热播影视.py",
       "searchable": 1,
