@@ -60,25 +60,6 @@
       "key": "4K｜哔哩影视·宽幅"
     },
     {
-      "name": "HD｜豆瓣预告",
-      "type": 3,
-      "api": "csp_YGP",
-      "playerType": 2,
-      "searchable": 0,
-      "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
-      "key": "HD｜豆瓣预告"
-    },
-    {
-      "name": "HD｜星芽短剧",
-      "type": 3,
-      "类型": "短剧",
-      "api": "csp_DuanJuAiXingYaGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
-      "key": "HD｜星芽短剧"
-    },
-    {
       "name": "HD｜热播影视·1",
       "type": 3,
       "api": "csp_AppRJ",
@@ -323,17 +304,6 @@
       "key": "HD｜八点半剧场"
     },
     {
-      "name": "HD｜糯米",
-      "type": 3,
-      "api": "csp_NmyswvGuard",
-      "timeout": 15,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/29274aabc93ee5a8d371441eeecc9245.jpg;md5;f78e7f35f6e342f27de9e855799248bd",
-      "key": "HD｜糯米"
-    },
-    {
       "name": "HD｜独播库",
       "type": 3,
       "api": "csp_Duboku",
@@ -490,17 +460,6 @@
       "key": "HD｜奇趣影视"
     },
     {
-      "name": "HD｜农民影视",
-      "type": 3,
-      "api": "csp_XYQHiker",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XYQHiker/农牧影视.json",
-      "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
-      "key": "HD｜农民影视"
-    },
-    {
       "name": "HD｜骚火电影·1",
       "type": 3,
       "api": "csp_SaoHuo",
@@ -583,14 +542,6 @@
       "changeable": 1,
       "jar": "http://xhztv.top/xhz/Yoursmile.jar;md5;69DADB9A99A618EA9E2F4E2B92968E41",
       "key": "HD｜360影视·2"
-    },
-    {
-      "name": "HD｜裤佬聚合",
-      "type": 4,
-      "api": "http://zhangqun1818.serv00.net/cj/cjjh.php?ac=list",
-      "searchable": 1,
-      "changeable": 1,
-      "key": "HD｜裤佬聚合"
     },
     {
       "name": "HD｜留白",
