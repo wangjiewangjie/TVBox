@@ -54,16 +54,6 @@
       "filterable": 1
     },
     {
-      "name": "4K｜奇迹云·极影",
-      "type": 3,
-      "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "http://cmsyun2.qijiyun.vip/api.php/app/",
-      "key": "4K｜奇迹云·极影"
-    },
-    {
       "name": "4K｜咕噜",
       "type": 3,
       "api": "csp_Gulu",
@@ -79,12 +69,6 @@
       "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
       "ext": "https://raw.githubusercontent.com/maoystv/6/main/PY/qq.js",
       "key": "4K｜腾讯视频"
-    },
-    {
-      "name": "4K｜懂片帝",
-      "type": 3,
-      "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
-      "key": "4K｜懂片帝"
     },
     {
       "name": "4K｜幕启星河",
@@ -187,12 +171,6 @@
       "key": "HD｜爱奇艺资源"
     },
     {
-      "name": "HD｜艾旦影视",
-      "type": 1,
-      "api": "https://www.lovedan.net/api.php/provide/vod/",
-      "key": "HD｜艾旦影视"
-    },
-    {
       "name": "HD｜小黄人",
       "type": 3,
       "api": "csp_WexAppV7Guard",
@@ -205,18 +183,6 @@
       "timeout": 120,
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "key": "HD｜小黄人"
-    },
-    {
-      "name": "HD｜骚火电影",
-      "type": 3,
-      "api": "csp_XYQHiker",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/骚火电影VIP.json",
-      "click": "document.getElementsByClassName(\"play_btn\")[0].click()",
-      "jar": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
-      "key": "HD｜骚火电影"
     },
     {
       "key": "HD｜爱美剧",
@@ -286,20 +252,6 @@
       "key": "HD｜影视大全"
     },
     {
-      "key": "HD｜看客联盟",
-      "name": "HD｜看客联盟",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/skapp.py",
-      "ext": {
-        "host": "https://kankelm.cn:2024/appdomain.txt",
-        "key": "ygcnbcvybqqckwqy",
-        "iv": "1583560747143708"
-      },
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "HD｜牛牛视频",
       "name": "HD｜牛牛视频",
       "type": 3,
@@ -335,15 +287,6 @@
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/开端影视.py",
       "key": "HD｜开端影视"
-    },
-    {
-      "name": "HD｜POMO",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/pomo修复v2.py",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "key": "HD｜POMO"
     },
     {
       "key": "HD｜高清点播",
@@ -394,12 +337,6 @@
       "key": "HD｜红牛资源"
     },
     {
-      "name": "HD｜果果短剧",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/果果短剧.py",
-      "key": "HD｜果果短剧"
-    },
-    {
       "name": "HD｜VIP电影",
       "type": 3,
       "api": "csp_XBPQ",
@@ -430,13 +367,6 @@
       "key": "HD｜金牌影院·华视"
     },
     {
-      "name": "HD｜爱奇艺",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/libs/drpy2.min.js",
-      "ext": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/js/奇珍异兽.js",
-      "key": "HD｜爱奇艺"
-    },
-    {
       "name": "HD｜独播库",
       "type": 3,
       "api": "csp_Duboku",
@@ -445,13 +375,6 @@
       "changeable": 1,
       "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
       "key": "HD｜独播库"
-    },
-    {
-      "name": "HD｜优酷",
-      "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js",
-      "ext": "https://fastlink.cokey.xyz/f/9Y0jHb/%E4%BC%98%E9%85%B7.js",
-      "key": "HD｜优酷"
     },
     {
       "key": "HD｜魔都资源",
@@ -593,17 +516,6 @@
       "key": "HD｜豪华资源"
     },
     {
-      "name": "HD｜比特",
-      "type": 3,
-      "api": "csp_BttwooGuard",
-      "timeout": 10,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/29274aabc93ee5a8d371441eeecc9245.jpg;md5;f78e7f35f6e342f27de9e855799248bd",
-      "key": "HD｜比特"
-    },
-    {
       "name": "HD｜360影视",
       "type": 3,
       "api": "csp_SP360",
@@ -662,38 +574,6 @@
       "changeable": 0,
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "key": "HD｜剧下饭"
-    },
-    {
-      "name": "HD｜爱瓜TV",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/aigua.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 5,
-      "ext": "",
-      "key": "HD｜爱瓜TV"
-    },
-    {
-      "name": "HD｜短剧五五",
-      "type": 3,
-      "api": "csp_XYQHiker",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/短剧五五.json",
-      "jar": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
-      "key": "HD｜短剧五五"
-    },
-    {
-      "key": "HD｜白嫖鸭",
-      "name": "HD｜白嫖鸭",
-      "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
-      "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/bpy.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
     },
     {
       "name": "HD｜蒙太奇",
