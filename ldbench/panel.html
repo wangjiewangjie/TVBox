@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雷电 · TVBox 测试台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172632;font:14px/1.55 "Microsoft YaHei UI",sans-serif}
+header{background:#112835;color:white}main,.head{max-width:1480px;margin:auto;padding:22px 4%}
+.head,.bar,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{font-size:21px;margin:0;letter-spacing:.4px}h2{font-size:16px;margin:0}small,#cfg{color:#b7cad1;font:13px Consolas,monospace}
+button,input,select{border:1px solid #d5dfe5;color:#213546;border-radius:7px;padding:9px 14px;background:white;font:inherit}
+button{cursor:pointer;font-weight:600;white-space:nowrap}button:hover{border-color:#0a9481;color:#007369}button:disabled{color:#9ba5ad;background:#e8edf0;cursor:default}
+button.primary{color:white;background:#007c6e;border-color:#007c6e}button.primary:hover{background:#00655b}button.primary:disabled{background:#879ba5;border-color:#879ba5}
+.tools{display:flex;gap:9px;flex-wrap:wrap}button.link{padding:3px 8px;font-size:12px}
+.box{background:white;border-radius:12px;border:1px solid #dfe6eb;overflow:hidden;margin-bottom:18px}
+.pad{padding:17px 20px}.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:14px}
+.stats div{padding:2px 18px;border-left:1px solid #e5eaee;color:#637685}.stats div:first-child{border:0;padding-left:0}
+strong{display:block;color:#163246;font:600 30px/1.35 Consolas,monospace}
+progress{display:block;width:100%;height:10px;accent-color:#008776}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:18px}
+.line{padding:15px 18px;border-bottom:1px solid #e1e7eb}
+.table{overflow:auto;max-height:65vh}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#f8fafb;color:#576e7e;z-index:1}
+td,th{padding:12px 10px;border-bottom:1px solid #eef2f5;font-size:13px}td:first-child,th:first-child{padding-left:18px}
+tr:hover{background:#f6fbfa}td select{font-size:12px;padding:4px}
+.tag{display:inline-block;padding:3px 9px;border-radius:6px;color:#51667b;background:#eaf0f5;font-size:12px}
+.ok{background:#d9f6ed;color:#007361}.bad{background:#fae8df;color:#a34b23}.active{background:#dcefff;color:#146db3}
+.low{background:#fff0c7;color:#805100}.hd{background:#d9f6ed;color:#007361}
+#state{font-size:13px;padding:4px 10px;border-radius:20px;background:#244553;color:#cdeee5}
+#notice,#log,.sub{font-size:12px;color:#627787;overflow-wrap:anywhere}
+#notice{margin:10px 0;min-height:19px}#log{padding:12px 18px;max-height:320px;overflow:auto}
+#log div{margin-bottom:9px}img{max-width:100%;display:block;border-radius:7px;margin-top:12px}
+details{white-space:normal;min-width:130px}summary{cursor:pointer;font-weight:600}
+details p{font-size:12px;max-width:270px;word-break:break-all}
+input{width:156px}
+#latest[hidden]{display:none}#latest{justify-content:flex-start}#latest select{max-width:100%}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr);gap:12px}.stats div{border:0;padding:0}strong{font-size:24px}.pad,.line{padding:12px}.tools{gap:5px}button{padding:7px 10px}}
+</style>
+<header><div class="head"><div><h1>TVBox 测试台</h1><span id="cfg"></span></div><span id="state">正在连接</span></div></header>
+<main>
+<div class="bar"><h2>检测概览</h2><div class="tools"><button class="primary" id="start">开始检测</button><button id="pause" disabled>暂停</button><button id="export">导出结果</button><button id="shutdown" disabled>退出服务</button></div></div>
+<div id="notice" role="status">使用本地配置，点击站名查看各关键词的检测数据。</div>
+<div class="box pad"><div class="stats" id="stats"></div><progress value="0" max="1" aria-label="任务进度"></progress></div>
+<div class="grid"><section>
+<div class="box">
+<div class="row line"><h2>站点记录</h2><div class="tools"><input id="query" placeholder="搜索站名" aria-label="搜索站名"><select id="filter" aria-label="按状态筛选"><option value="">全部状态</option></select><select id="quality" aria-label="按画质筛选"><option value="">全部画质</option></select></div></div>
+<div class="row line" id="latest" hidden>
+<b>最新集</b><select id="show" aria-label="按剧目筛选"><option value="">全部剧目</option></select>
+<select id="episode" aria-label="按最新集结果筛选"><option value="">全部结果</option><option value="play">最新集可播</option><option value="hd">最新集 1080p 及以上</option><option value="uhd">最新集 4K</option><option value="missing">未找到目标集</option><option value="failed">已尝试但未通过</option><option value="all">四部均可播</option><option value="allhd">四部均达 1080p</option></select>
+<span id="matches" class="sub" aria-live="polite"></span></div>
+<div class="table"><table><thead><tr><th>站点与样本</th><th>状态</th><th title="通过样本的最佳尺寸，宽 ≥ 1920 且高 ≥ 1080 才达标">画质状态</th><th>成功</th><th>搜索</th><th>首个进度</th><th>评分</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+<div class="pad sub" id="tip">首个进度为从点击搜索结果到首次读到正进度的时间，包含自动化采样开销。手动保留项独立导出。</div>
+</div>
+</section>
+<aside><div class="box"><h2 class="line">雷电实例</h2><div id="workers" class="pad"></div></div>
+<div class="box"><h2 class="line">运行记录</h2><div id="log"></div></div></aside>
+</div></main>
+<script>
+const $=s=>document.querySelector(s), el=(t,v,c)=>{let n=document.createElement(t);if(v!=null)n.textContent=v;if(c)n.className=c;return n}
+let data,last='',loading=false
+const fmt=v=>v==null?'—':(v/1000).toFixed(1)+' s'
+async function send(action,index,mark){
+ try{
+ const res=await fetch('/control',{method:'POST',headers:{'X-LD-Control':'1','Content-Type':'application/json'},body:JSON.stringify({action,index,mark})})
+ const msg=await res.json()
+ $('#notice').textContent=msg.message
+ await update()
+ }catch{$('#notice').textContent='操作失败，请检查服务是否在线。'}
+}
+for(const key of ['start','pause','export','shutdown'])$('#'+key).onclick=()=>send(key)
+function episodeRow(row,word,mode){
+ const jobs=row.jobs.filter(j=>!word||j.word===word)
+ const passed=j=>j.status==='passed'&&!!j.player_title&&!row.risk
+ const hd=j=>passed(j)&&j.quality==='hd'
+ const uhd=j=>{const [w,h]=(j.size||'').split('x').map(Number);return hd(j)&&w>=3840&&h>=2160}
+ const filters={play:passed,hd,uhd,missing:j=>j.status==='no_episode',
+  failed:j=>j.status!=='passed'&&j.line_attempts?.some(a=>a.episode)}
+ if(mode==='all'||mode==='allhd'){
+  if(row.jobs.length!==4||!row.jobs.every(mode==='all'?passed:hd))return null
+ }
+ const shown=filters[mode]?jobs.filter(filters[mode]):jobs
+ if(!shown.length)return null
+ if(!word&&!filters[mode])return row
+ const pixels=j=>{const [w,h]=(j.size||'').split('x').map(Number);return w*h||0}
+ const tier=j=>uhd(j)?2:hd(j)?1:0
+ const j=shown.reduce((best,item)=>tier(item)>tier(best)||(tier(item)===tier(best)&&pixels(item)>pixels(best))?item:best)
+ return {...row,jobs:shown,status:j.status,size:j.size,quality:j.quality,
+  play_ms:j.play_ms,search_ms:j.search_title?null:j.search_ms,score:null,
+  passed:shown.filter(x=>x.status==='passed').length,total:shown.length}
+}
+function rows(){
+ if(!data)return
+ const filter=$('#filter').value,quality=$('#quality').value
+ const visible=data.latest?data.rows.map(r=>episodeRow(r,$('#show').value,$('#episode').value)).filter(Boolean):data.rows
+ const list=visible.filter(x=>x.name.toLowerCase().includes($('#query').value.toLowerCase())&&(!quality||x.quality===quality)&&(!filter||(filter==='risk'?x.risk:x.status===filter&&!(filter==='passed'&&x.risk))))
+ $('#matches').textContent='匹配 '+list.length+' / '+data.rows.length+' 站'
+ const snap=JSON.stringify([data.busy,list])
+ if(snap===last)return
+ last=snap
+ const body=$('tbody'),opened=new Set([...body.querySelectorAll('details[open]')].map(x=>x.dataset.id))
+ body.replaceChildren()
+ for(const r of list){
+ const tr=el('tr'),cell=(v)=>{const td=el('td',v);tr.append(td);return td}
+ const det=el('details');det.dataset.id=String(r.index);det.open=opened.has(det.dataset.id);det.append(el('summary',r.name))
+ for(const j of r.jobs){
+ const info=[j.target||j.word||'分类',data.labels[j.status],j.origin,j.search_title,j.hit_title,j.source?'已核实 '+j.source:'',j.episode?'点选 '+j.episode:'',j.player_title?'播放器 '+j.player_title:'',j.size,data.quality_labels[j.quality],j.line,j.observed!=null?'观察 '+j.observed+'s':'',j.progress!=null?'进度 '+j.progress+'s':'',j.changes!=null?'画面变化 '+j.changes+' 次':'',j.note]
+ det.append(el('p',info.filter(Boolean).join(' · '),'sub'))
+ }
+ cell().append(det)
+ const status=r.risk?'风险待核':data.labels[r.status]
+ cell().append(el('span',status,'tag '+(r.risk?'bad':r.status==='passed'?'ok':r.status==='running'?'active':r.status==='pending'?'':'bad')))
+ const size=cell(r.quality?'':'—')
+ if(r.quality)size.append(el('span',data.quality_labels[r.quality],'tag '+r.quality),el('div',r.size,'sub'))
+ cell(r.passed+' / '+r.total);cell(fmt(r.search_ms));cell(fmt(r.play_ms));cell(r.score||'—')
+ const op=cell(),sel=el('select');sel.setAttribute('aria-label',r.name+'标记')
+ for(const [val,label] of [['auto','自动'],['keep','保留'],['exclude','排除']])sel.add(new Option(label,val,false,r.mark===val))
+ sel.onchange=()=>send('mark',r.index,sel.value)
+ const btn=el('button','单测','link');btn.disabled=data.busy||r.mark==='exclude'||['integrity','dependency','unsupported'].includes(r.status);btn.onclick=()=>send('retry',r.index)
+ op.append(sel,' ',btn);body.append(tr)
+ }
+ if(!list.length){const row=el('tr'),empty=el('td','没有符合条件的站点');empty.colSpan=8;row.append(empty);body.append(row)}
+}
+$('#query').oninput=rows;$('#filter').onchange=rows;$('#quality').onchange=rows
+$('#show').onchange=rows;$('#episode').onchange=rows
+async function update(){
+ if(loading)return;loading=true
+ try{
+ const response=await fetch('/state');if(!response.ok)throw Error()
+ data=await response.json()
+ $('#latest').hidden=!data.latest
+ if(data.latest&&$('#show').dataset.queue!==(data.alternate?'alternate':'latest')){
+  $('#show').dataset.queue=data.alternate?'alternate':'latest'
+  $('#show').options.length=1
+  $('#latest b').textContent=data.alternate?'换片复查':'最新集'
+  const part=data.alternate?'正片':'最新集'
+  $('#episode option[value="play"]').textContent=part+'可播'
+  $('#episode option[value="hd"]').textContent=part+' 1080p 及以上'
+  $('#episode option[value="uhd"]').textContent=part+' 4K'
+  for(const j of data.rows[0].jobs)if(j.target)$('#show').add(new Option(j.target,j.word))
+  $('#tip').textContent=(data.alternate?'只复查上轮未入选站点。':'按本轮已核实的最新正片集号检测。')+'选择剧目后查看实测画质和成功线路起播耗时。站名前缀为原订阅最高画质。导出包含完整队列。'
+ }
+ if($('#filter').options.length===1)for(const [key,value] of Object.entries({...data.labels,risk:'风险待核'}))$('#filter').add(new Option(value,key))
+ if($('#quality').options.length===1)for(const [key,value] of Object.entries(data.quality_labels))$('#quality').add(new Option(value,key))
+ $('#cfg').textContent=data.config+(data.full?' · 全量分组':data.aggregate?' · 聚合 '+data.rows.length+' 站':data.recheck?' · 单源复核 '+data.rows.length+' 站':'')+' · 雷电 '+data.instances.join('、')+' 号 · '+(data.driver==='u2'?'UIAutomator2':'ADB')
+ const lst=data.rows.filter(x=>x.mark!=='exclude'),total=lst.length,done=lst.filter(x=>x.total===x.count).length
+ const ok=lst.filter(x=>x.status==='passed'&&!x.risk).length
+ const retry=lst.some(x=>x.status==='device'||(data.recheck&&x.jobs.some(j=>j.status==='unconfirmed')))
+ $('#start').disabled=data.busy||(done===total&&!retry)
+ $('#start').textContent=retry&&done===total?(data.recheck?'重试未确认项':'重试设备异常'):lst.some(x=>x.count)?'继续检测':'开始检测'
+ $('#pause').disabled=!data.busy||data.stopping
+ $('#shutdown').disabled=data.busy
+ $('#state').textContent=data.stopping?'正在恢复配置':data.busy?'检测中':done===total?'本轮结束':'待启动'
+ if(data.restore_errors.length)$('#state').textContent='请核对 '+data.restore_errors.join('、')+' 号实例的原配置'
+ if(data.export_error)$('#state').textContent='自动导出失败，请查看运行记录'
+ $('#stats').replaceChildren()
+ const jobs=lst.flatMap(x=>x.jobs)
+ const measured=jobs.filter(j=>!['pending','running'].includes(j.status)).length
+ const detailed=data.aggregate||data.recheck||data.latest
+ const completed=detailed?measured:done, planned=detailed?jobs.length:total
+ const counters=detailed?[['纳入站点',total],['已测样本',measured+' / '+planned],['来源已核实',jobs.filter(j=>j.filtered).length],['播放通过样本',jobs.filter(j=>j.status==='passed').length]]:[['纳入站点',total],['已完成',done],['可入选',ok],['未通过或待复核',done-ok]]
+ for(const [label,val] of [...counters,['进度',Math.round(100*completed/(planned||1))+'%']]){
+ let group=el('div',label);group.append(el('strong',val));$('#stats').append(group)}
+ $('progress').max=planned||1;$('progress').value=completed
+ $('#workers').replaceChildren()
+ if(!data.workers.length)$('#workers').append(el('div',measured?'已读取保存的检测结果。展开站名可查看逐次记录。':'尚未启动测试。设备连接后将在这里显示检测阶段和播放采样画面。','sub'))
+ for(const w of data.workers){
+ const node=el('div');node.append(el('b','实例 '+w.index+' · '+w.site),el('div',w.stage,'sub'))
+ if(w.image){const img=el('img');img.src='/img/'+w.index+'?v='+w.image;img.alt='播放采样';node.append(img)}
+ $('#workers').append(node)}
+ $('#log').replaceChildren(...(data.log.length?data.log:[measured?'已读取本地进度':'等待任务']).map(x=>el('div',x)))
+ rows()
+ }catch{$('#state').textContent='本地服务已断开';$('#start').disabled=true}
+ finally{loading=false}
+}
+update();setInterval(update,1800)
+</script>
+</html>
