@@ -512,7 +512,7 @@
     {
       "name": "4K 聚合",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/4K/u4k_cb7aa6c527b9bd75.py",
+      "api": "./4K/u4k_cb7aa6c527b9bd75.py",
       "ext": "{\"mode\":\"portable\"}",
       "searchable": 1,
       "quickSearch": 1,
