@@ -7,7 +7,7 @@ import time
 from collections import deque
 from io import BytesIO
 
-from .bridge import Bridge, DeviceError, find
+from .bridge import Bridge, DeviceError
 from .flow import Interrupted, Session
 from .store import LABELS
 
@@ -36,6 +36,43 @@ class Runner:
             self.workers[idx]["stage"] = text
             self.log.appendleft(message)
         print(message, flush=True)
+
+    def set_site(self, idx, name):
+        # 图片和面板使用的版本号必须同时清除，避免换站后请求旧预览。
+        with self.lock:
+            self.workers[idx]["site"] = name
+            self.workers[idx].pop("image", None)
+            self.images.pop(idx, None)
+
+    def make_bridge(self, idx):
+        bridge = Bridge(self.opts.ld, idx, self.opts.package)
+        bridge.driver = self.opts.ui
+        return bridge
+
+    def make_session(self, idx, session_type, bridge, report):
+        return session_type(
+            bridge,
+            report,
+            self.halt.is_set,
+            lambda frame: self.preview(idx, frame),
+            self.opts.observe,
+        )
+
+    def finish_session(self, idx, session, *, grouped=False):
+        if session is not None:
+            if grouped:
+                self.report(idx, f"本轮配置请求 {session.feed.reads} 次")
+            try:
+                session.close()
+            except (OSError, DeviceError, ValueError) as exc:
+                with self.lock:
+                    self.restore_errors.add(idx)
+                self.report(idx, "恢复未确认，请核对设备当前配置 · " + type(exc).__name__)
+                return
+            if grouped and session.previous is not None:
+                self.report(idx, "已恢复原配置")
+        if not grouped:
+            self.report(idx, "已暂停" if self.halt.is_set() else "已结束")
 
     def preview(self, idx, frame):
         frame = frame.copy()
@@ -128,8 +165,7 @@ class Runner:
             from .aggregate import RecheckSession
 
             session_type = RecheckSession
-        b = Bridge(self.opts.ld, idx, self.opts.package)
-        b.driver = self.opts.ui
+        b = self.make_bridge(idx)
         session = None
         errors = 0
         job = None
@@ -140,10 +176,7 @@ class Runner:
                 if not job:
                     break
                 site = self.store.sites[job["site"]]
-                with self.lock:
-                    self.workers[idx]["site"] = site["name"]
-                    self.workers[idx].pop("image", None)
-                    self.images.pop(idx, None)
+                self.set_site(idx, site["name"])
                 try:
                     for turn in range(self.opts.retries + 1):
                         if self.halt.is_set():
@@ -152,13 +185,7 @@ class Runner:
                             if session is None:
                                 report("连接雷电")
                                 b.connect(self.opts.apk)
-                                session = session_type(
-                                    b,
-                                    report,
-                                    self.halt.is_set,
-                                    lambda im: self.preview(idx, im),
-                                    self.opts.observe,
-                                )
+                                session = self.make_session(idx, session_type, b, report)
                             result = session.attempt(self.store.cfg, site, job["word"])
                             if (
                                 result.get("line_attempts")
@@ -179,13 +206,7 @@ class Runner:
                             if session:
                                 b.launch()
                                 time.sleep(1)
-                                ns = b.ui()
-                                if (
-                                    find(ns, "tipInfo")
-                                    and find(ns, "rightBtn")
-                                    and find(ns, "rightBtn").text == "取消"
-                                ):
-                                    b.tap(find(ns, "rightBtn"))
+                                session.dismiss_update(b.ui())
                     errors = 0
                     result["tries"] = turn + 1
                 except Interrupted:
@@ -220,14 +241,7 @@ class Runner:
                     report("连续设备或程序错误，停止此实例")
                     break
         finally:
-            try:
-                if session:
-                    session.close()
-                report("已暂停" if self.halt.is_set() else "已结束")
-            except (OSError, DeviceError, ValueError) as exc:
-                with self.lock:
-                    self.restore_errors.add(idx)
-                report("恢复未确认，请核对设备当前配置 · " + type(exc).__name__)
+            self.finish_session(idx, session)
 
     def join(self):
         if self.supervisor:

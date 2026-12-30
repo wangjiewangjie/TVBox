@@ -93,7 +93,7 @@ function rows(){
  if(!data)return
  const filter=$('#filter').value,quality=$('#quality').value
  const visible=data.latest?data.rows.map(r=>episodeRow(r,$('#show').value,$('#episode').value)).filter(Boolean):data.rows
- const list=visible.filter(x=>x.name.toLowerCase().includes($('#query').value.toLowerCase())&&(!quality||x.quality===quality)&&(!filter||(filter==='risk'?x.risk:x.status===filter&&!(filter==='passed'&&x.risk))))
+ const list=visible.filter(x=>x.name.toLowerCase().includes($('#query').value.toLowerCase())&&(!quality||x.quality===quality)&&(!filter||(filter==='risk'?x.risk:(x.block||x.status)===filter&&!(filter==='passed'&&x.risk))))
  $('#matches').textContent='匹配 '+list.length+' / '+data.rows.length+' 站'
  const snap=JSON.stringify([data.busy,list])
  if(snap===last)return
@@ -108,13 +108,19 @@ function rows(){
  det.append(el('p',info.filter(Boolean).join(' · '),'sub'))
  }
  cell().append(det)
- const status=r.risk?'风险待核':data.labels[r.status]
+ const status=r.block?data.labels[r.block]:r.risk?'风险待核':data.labels[r.status]
  cell().append(el('span',status,'tag '+(r.risk?'bad':r.status==='passed'?'ok':r.status==='running'?'active':r.status==='pending'?'':'bad')))
  const size=cell(r.quality?'':'—')
  if(r.quality)size.append(el('span',data.quality_labels[r.quality],'tag '+r.quality),el('div',r.size,'sub'))
  cell(r.passed+' / '+r.total);cell(fmt(r.search_ms));cell(fmt(r.play_ms));cell(r.score||'—')
  const op=cell(),sel=el('select');sel.setAttribute('aria-label',r.name+'标记')
  for(const [val,label] of [['auto','自动'],['keep','保留'],['exclude','排除']])sel.add(new Option(label,val,false,r.mark===val))
+ if(r.block){
+  const keep=sel.querySelector('[value="keep"]')
+  keep.disabled=true
+  keep.textContent='已屏蔽'
+  sel.title=data.labels[r.block]+'，不导出该站'
+ }
  sel.onchange=()=>send('mark',r.index,sel.value)
  const btn=el('button','单测','link');btn.disabled=data.busy||r.mark==='exclude'||['integrity','dependency','unsupported'].includes(r.status);btn.onclick=()=>send('retry',r.index)
  op.append(sel,' ',btn);body.append(tr)
@@ -145,9 +151,9 @@ async function update(){
  $('#cfg').textContent=data.config+(data.full?' · 全量分组':data.aggregate?' · 聚合 '+data.rows.length+' 站':data.recheck?' · 单源复核 '+data.rows.length+' 站':'')+' · 雷电 '+data.instances.join('、')+' 号 · '+(data.driver==='u2'?'UIAutomator2':'ADB')
  const lst=data.rows.filter(x=>x.mark!=='exclude'),total=lst.length,done=lst.filter(x=>x.total===x.count).length
  const ok=lst.filter(x=>x.status==='passed'&&!x.risk).length
- const retry=lst.some(x=>x.status==='device'||(data.recheck&&x.jobs.some(j=>j.status==='unconfirmed')))
+ const retry=lst.some(x=>x.status==='device'||x.jobs.some(j=>j.status==='ocr_error'||(data.recheck&&j.status==='unconfirmed')))
  $('#start').disabled=data.busy||(done===total&&!retry)
- $('#start').textContent=retry&&done===total?(data.recheck?'重试未确认项':'重试设备异常'):lst.some(x=>x.count)?'继续检测':'开始检测'
+ $('#start').textContent=retry&&done===total?'重试异常项':lst.some(x=>x.count)?'继续检测':'开始检测'
  $('#pause').disabled=!data.busy||data.stopping
  $('#shutdown').disabled=data.busy
  $('#state').textContent=data.stopping?'正在恢复配置':data.busy?'检测中':done===total?'本轮结束':'待启动'

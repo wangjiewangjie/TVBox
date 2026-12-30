@@ -405,7 +405,7 @@
       "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
       "key": "HD｜八点半剧场"
     },
-
+   
     {
       "name": "HD｜360影视",
       "type": 3,
@@ -443,7 +443,7 @@
       "changeable": 1,
       "key": "HD｜厂长资源"
     },
-
+  
     {
       "name": "HD｜蒙太奇",
       "type": 3,
@@ -508,17 +508,6 @@
       "filterable": 1,
       "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
       "key": "HD｜留白"
-    },
-    {
-      "name": "4K 聚合",
-      "type": 3,
-      "api": "./4K/u4k_ea0eb1237633ef68.py",
-      "ext": "{\"mode\":\"manual\"}",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 0,
-      "key": "u4k_portable"
     }
   ],
   "parses": [

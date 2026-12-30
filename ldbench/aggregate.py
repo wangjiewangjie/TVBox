@@ -7,7 +7,7 @@ import re
 import time
 from urllib.parse import urlsplit
 
-from .bridge import Bridge, DeviceError, find
+from .bridge import DeviceError, find
 from .episodes import matching_hits
 from .flow import Interrupted, PageTimeout, Session, address, pick_result
 from .store import LABELS, Store, load_only, words
@@ -50,18 +50,24 @@ def select_sites(cfg, limit, blocked=()):
     for site in cfg["sites"]:
         if site.get("type") != 1 or not all(words(site)):
             continue
-        u = urlsplit(site["api"])
+        try:
+            u = urlsplit(site["api"])
+            port = u.port
+        except ValueError:
+            continue
         name = site["name"].strip()
         if (
             name in blocked
             or name in names
             or name == "全部"
-            or u.scheme != "https"
+            or u.scheme not in ("http", "https")
+            or port == 0
             or not u.hostname
             or u.hostname in hosts
             or u.query
-            or u.username
-            or u.password
+            or u.username is not None
+            or "\\" in site["api"]
+            or any(ord(c) <= 32 for c in site["api"])
             or u.fragment
             or "/provide/vod" not in u.path
             or any(k in site for k in ("jar", "ext", "playUrl", "playurl"))
@@ -278,9 +284,7 @@ class AggregateSession(Session):
             job = store.claim(idx, i, word=word)
             if not job:
                 continue
-            with runner.lock:
-                runner.workers[idx]["site"] = name
-                runner.images.pop(idx, None)
+            runner.set_site(idx, name)
             try:
                 result = self.check_source(tab, word, store.sites[i], meta)
             except Interrupted:
@@ -402,8 +406,7 @@ class RecheckSession(AggregateSession):
 
 def run_batch(runner, idx, report):
     opts, store = runner.opts, runner.store
-    bridge = Bridge(opts.ld, idx, opts.package)
-    bridge.driver = opts.ui
+    bridge = runner.make_bridge(idx)
     session = None
     try:
         names = {s["name"].strip(): i for i, s in enumerate(store.sites)}
@@ -413,22 +416,11 @@ def run_batch(runner, idx, report):
         for word in store.plan[0]:
             if runner.halt.is_set():
                 raise Interrupted()
-            if not any(
-                j["word"] == word and j["status"] == "pending"
-                for r in store.rows()
-                if r["mark"] != "exclude"
-                for j in r["jobs"]
-            ):
+            if not store.has_pending_word(word):
                 continue
             if session is None:
                 bridge.connect(opts.apk)
-                session = AggregateSession(
-                    bridge,
-                    report,
-                    runner.halt.is_set,
-                    lambda frame: runner.preview(idx, frame),
-                    opts.observe,
-                )
+                session = runner.make_session(idx, AggregateSession, bridge, report)
                 session.load_batch(store.cfg)
             session.sweep(runner, idx, word, names)
         report("聚合检测结束")
@@ -448,12 +440,4 @@ def run_batch(runner, idx, report):
             + (str(exc) if isinstance(exc, DeviceError) else type(exc).__name__)
         )
     finally:
-        if session:
-            report(f"本次聚合配置请求 {session.feed.reads} 次")
-            try:
-                session.close()
-                report("已恢复原配置")
-            except (OSError, DeviceError, ValueError) as exc:
-                with runner.lock:
-                    runner.restore_errors.add(idx)
-                report("恢复未确认 · " + type(exc).__name__)
+        runner.finish_session(idx, session, grouped=True)

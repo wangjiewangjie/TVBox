@@ -18,6 +18,10 @@ from .episodes import ALTERNATES, AS_OF, TARGETS
 DEFAULT_WORDS = ("两京十五日", "凡人修仙传", "欢迎来龙餐馆", "权利的游戏")
 DEFAULT_ROUNDS = len(DEFAULT_WORDS)
 FULL_HD = (1920, 1080)
+SCREEN_BLOCKS = ("sponsor", "ocr_error")
+# 批次计划与实际领取共用排除规则。正在执行的站点由领取事务单独判断。
+PENDING_JOBS = """FROM jobs AS j WHERE j.status='pending'
+    AND NOT EXISTS (SELECT 1 FROM marks WHERE site=j.site AND mark='exclude')"""
 QUALITY = {"low": "低于 1080p", "hd": "1080p 及以上", "unknown": "分辨率未知"}
 
 LABELS = {
@@ -33,6 +37,8 @@ LABELS = {
     "review": "待复核",
     "login": "登录提示",
     "cloud": "疑似网盘",
+    "sponsor": "黄字赞助广告",
+    "ocr_error": "OCR 识别异常",
     "device": "设备异常",
     "integrity": "插件校验不符，未执行",
     "dependency": "依赖检查未通过",
@@ -131,7 +137,7 @@ def avg(values):
 
 def has_risk(sample):
     return bool(
-        sample["status"] in ("cloud", "login")
+        sample["status"] in ("cloud", "login", *SCREEN_BLOCKS)
         or sample.get("has_cloud")
         or sample.get("has_login")
     )
@@ -188,12 +194,13 @@ def summarize(site, jobs, mark):
     done = [r for r in jobs if r["status"] not in ("running", "pending")]
     ok = [r for r in done if r["status"] == "passed"]
     flags = {r["status"] for r in jobs}
+    block = next((s for s in SCREEN_BLOCKS if s in flags), "")
     risk = any(has_risk(r) for r in jobs)
     last = done[-1] if done else {}
     status = next(
         (s for s in ("running", "pending", "device", "error") if s in flags), None
     )
-    status = status or (
+    status = status or block or (
         "passed"
         if ok
         else next(
@@ -256,8 +263,11 @@ def summarize(site, jobs, mark):
         "quality": quality(size) if ok else "",
         "line": next((r.get("line", "") for r in ok), ""),
         "risk": risk,
+        "block": block,
         "mark": mark,
-        "note": (ok[-1] if ok and ok[-1].get("search_title") else last).get("note", ""),
+        "note": LABELS[block] if block else (
+            ok[-1] if ok and ok[-1].get("search_title") else last
+        ).get("note", ""),
         "jobs": jobs,
     }
 
@@ -321,6 +331,8 @@ class Store:
             spec.append(["latest", AS_OF, [t.label for t in TARGETS.values()]])
         if retry_misses:
             spec.append("retry_misses")
+        # 旧记录从未检查过片头，不把它们当作已通过 OCR 的样本。
+        spec.append("sponsor-ocr-v1")
         self.key = hashlib.sha256(
             json.dumps(spec, sort_keys=True).encode()
         ).hexdigest()[:20]
@@ -332,6 +344,8 @@ class Store:
             CREATE TABLE IF NOT EXISTS jobs(
               id INTEGER PRIMARY KEY,site INTEGER,word TEXT,status TEXT DEFAULT 'pending',
               result TEXT DEFAULT '{}', worker INTEGER,UNIQUE(site,word));
+            -- 局部索引按站点和隐含的行号 id 排列，领取下一项时跳过已完成的历史。
+            CREATE INDEX IF NOT EXISTS jobs_pending_site ON jobs(site) WHERE status='pending';
             CREATE TABLE IF NOT EXISTS marks(site INTEGER PRIMARY KEY,mark TEXT);
             CREATE TABLE IF NOT EXISTS history(
               id INTEGER PRIMARY KEY,stamp TEXT DEFAULT CURRENT_TIMESTAMP,site INTEGER,word TEXT,
@@ -379,7 +393,7 @@ class Store:
         with closing(self.connect()) as db, db:
             db.execute(
                 """UPDATE jobs SET status='pending', result='{}', worker=NULL
-                   WHERE (status='device' OR (? AND status='unconfirmed'))
+                     WHERE (status IN ('device','ocr_error') OR (? AND status='unconfirmed'))
                    AND (? IS NULL OR site=?)
                    AND site NOT IN (SELECT site FROM marks WHERE mark='exclude')""",
                 (self.recheck, site, site),
@@ -446,6 +460,25 @@ class Store:
                     queued.append(i)
         return queued
 
+    def pending_by_site(self, indices):
+        """只读当前检测组的待测词，无需解码结果或生成全库评分。"""
+        indices = tuple(indices)
+        if not indices:
+            return {}
+        slots = ",".join("?" for _ in indices)
+        sql = f"SELECT j.site,j.word {PENDING_JOBS} AND j.site IN ({slots})"
+        pending = {}
+        with closing(self.connect()) as db:
+            for site, word in db.execute(sql, indices):
+                pending.setdefault(site, set()).add(word)
+        return pending
+
+    def has_pending_word(self, word):
+        with closing(self.connect()) as db:
+            return db.execute(
+                f"SELECT 1 {PENDING_JOBS} AND j.word=? LIMIT 1", (word,)
+            ).fetchone() is not None
+
     def claim(self, worker, only=None, *, word=None):
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -453,14 +486,18 @@ class Store:
 
     @staticmethod
     def _claim(db, worker, only, word=None):
-        job = db.execute(
-            """SELECT * FROM jobs WHERE status='pending'
-            AND (? IS NULL OR site=?) AND site NOT IN (SELECT site FROM jobs WHERE status='running')
-            AND (? IS NULL OR word=?)
-            AND site NOT IN (SELECT site FROM marks WHERE mark='exclude')
-            ORDER BY site,id LIMIT 1""",
-            (only, only, word, word),
-        ).fetchone()
+        # 定向领取用已有 (site, word) 索引，避免可空条件导致每次都遍历整张表。
+        sql = f"""SELECT j.* {PENDING_JOBS}
+            AND NOT EXISTS (SELECT 1 FROM jobs AS busy
+                            WHERE busy.site=j.site AND busy.status='running')"""
+        params = []
+        if only is not None:
+            sql += " AND j.site=?"
+            params.append(only)
+        if word is not None:
+            sql += " AND j.word=?"
+            params.append(word)
+        job = db.execute(sql + " ORDER BY j.site,j.id LIMIT 1", params).fetchone()
         if job:
             db.execute(
                 "UPDATE jobs SET status='running',worker=? WHERE id=?",
@@ -564,7 +601,9 @@ class Store:
         current = {s["key"]: s for s in self.sites}
         if not all(current.get(k) == site for k, site in old.items()):
             raise ValueError("旧订阅与本轮站点字段不一致")
-        selected = list(old.values())
+        # 历史保留和手动保留都不能覆盖赞助广告屏蔽。
+        blocked = {self.sites[r["index"]]["key"] for r in rows if r["block"]}
+        selected = [site for key, site in old.items() if key not in blocked]
         sizes = {}
         for row in rows:
             if row["total"] != len(self.plan[row["index"]]) or row["status"] in (
@@ -576,6 +615,8 @@ class Store:
                 raise ValueError("尚有未完成的检测任务")
             site = self.sites[row["index"]]
             key = site["key"]
+            if key in blocked:
+                continue
             if key in old:
                 sizes[key] = row["size"] or previous_sizes.get(key, "")
             elif (
@@ -604,7 +645,7 @@ class Store:
         manual = []
         for row in rows:
             item = self.sites[row["index"]]
-            if row["mark"] == "exclude" or row["status"] in (
+            if row["block"] or row["mark"] == "exclude" or row["status"] in (
                 "integrity",
                 "dependency",
                 "unsupported",
@@ -667,7 +708,7 @@ class Store:
                 [
                     "风险待核",
                     sum(r["risk"] for r in rows),
-                    "发现登录或网盘提示，可能与其他计数重叠",
+                    "发现登录、网盘、黄字赞助广告或 OCR 异常，可能与其他计数重叠",
                 ]
             )
             for status, label in LABELS.items():
@@ -776,7 +817,7 @@ class Store:
                     **r,
                     "status": LABELS[r["status"]],
                     "quality": QUALITY.get(r["quality"], ""),
-                    "risk": "需复核" if r["risk"] else "",
+                    "risk": LABELS[r["block"]] if r["block"] else ("需复核" if r["risk"] else ""),
                 }
                 add(view[k] for k in fields)
                 for j in r["jobs"]:
@@ -854,8 +895,8 @@ class Store:
                     else:
                         titles.append(LABELS[job["status"]])
                 count = sum(j["quality"] == "hd" for j in row["jobs"])
-                matrix.append([safe(row["name"]), row["passed"], count,
-                               "需复核" if row["risk"] else "", *titles])
+                risk = LABELS[row["block"]] if row["block"] else ("需复核" if row["risk"] else "")
+                matrix.append([safe(row["name"]), row["passed"], count, risk, *titles])
         for sh in book:
             sh.freeze_panes = "B2"
             sh.auto_filter.ref = sh.dimensions

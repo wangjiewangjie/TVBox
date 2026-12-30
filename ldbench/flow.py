@@ -10,7 +10,8 @@ from PIL import ImageChops, ImageStat
 
 from .bridge import Bridge, DeviceError, Feed, find
 from .episodes import TARGETS, Target, locate_episode
-from .store import LABELS, load_only
+from .sponsor import RecognitionError, SponsorDetector
+from .store import LABELS, SCREEN_BLOCKS, load_only
 
 LOGIN = re.compile(
     r"扫码登录|扫码授权|请.{0,4}登录|登录后.{0,4}(播放|观看)|输入.{0,5}(token|cookie)|请.{0,4}(转存|绑定账号)|授权登录|绑定网盘",
@@ -176,6 +177,7 @@ class Session:
         self.stop = stop
         self.preview = preview
         self.observe = observe
+        self.sponsor = SponsorDetector()
         self.previous = None
         self.feed = Feed()
         self.restoring = False
@@ -206,15 +208,17 @@ class Session:
                 raise PageTimeout("页面切换超时")
             time.sleep(0.35)
 
+    def dismiss_update(self, nodes):
+        button = find(nodes, "rightBtn")
+        if button and button.text == "取消" and find(nodes, "tipInfo"):
+            self.b.tap(button)
+            return True
+        return False
+
     def home(self):
         for _ in range(9):
             ns = self.ui()
-            if (
-                find(ns, "tipInfo")
-                and find(ns, "rightBtn")
-                and find(ns, "rightBtn").text == "取消"
-            ):
-                self.b.tap(find(ns, "rightBtn"))
+            if self.dismiss_update(ns):
                 time.sleep(0.6)
                 continue
             if find(ns, "tvSetting") and not find(ns, "tvPlay", "inputConfirm"):
@@ -400,6 +404,16 @@ class Session:
             signals.append("辅助日志不可读")
         return "、".join(signals)
 
+    def inspect_frame(self, frame, result):
+        try:
+            if self.sponsor.detect(frame):
+                result["note"] = "本片由…赞助播出（中间黄字）"
+                return "sponsor"
+        except RecognitionError as exc:
+            result["note"] = str(exc)
+            return "ocr_error"
+        return None
+
     def observe_video(self, result, start):
         self.report("观察播放进度和画面")
         series = []
@@ -407,6 +421,7 @@ class Session:
         stalls = 0
         last_change = now()
         first = None
+        last_scan = None
         end = now() + 25 + self.observe
         while now() < end:
             self.check()
@@ -431,6 +446,11 @@ class Session:
                     continue
                 return "review"
             progress = find(ns, "curr_time")
+            # 片头有时早于播放器时间控件出现，先检查未被控制栏遮住的画面。
+            if not progress and (last_scan is None or now() - last_scan >= 0.8):
+                last_scan = now()
+                if blocked := self.inspect_frame(self.b.frame(), result):
+                    return blocked
             if not progress:
                 self.b.tap(view)
                 time.sleep(0.25)
@@ -466,12 +486,13 @@ class Session:
                 wh = re.search(r"(\d+)\s*[Xx×]\s*(\d+)", size.text)
                 if wh:
                     result["size"] = wh[1] + "x" + wh[2]
-            if value is None:
-                time.sleep(0.8)
-                continue
-            # 播放器缓冲时重复截同一进度不会增加证据，避免密集截图拖垮模拟器。
-            if series and series[-1][1] == value:
+            # 时间停住时仍有可能出现插播，但重复画面不计入进度证据。
+            if value is None or (series and series[-1][1] == value):
                 stamp = now()
+                if last_scan is None or stamp - last_scan >= 1:
+                    last_scan = stamp
+                    if blocked := self.inspect_frame(self.b.frame(), result):
+                        return blocked
                 if stamp - last_change >= 5:
                     stalls += 1
                     series.clear()
@@ -481,11 +502,13 @@ class Session:
                 time.sleep(0.8)
                 continue
             frame = self.b.frame()
+            stamp = last_scan = now()
+            if blocked := self.inspect_frame(frame, result):
+                return blocked
             self.preview(frame)
             current = crop(frame)
             moved = motion(previous, current)
             previous = current
-            stamp = now()
             if value > 0 and first is None:
                 first = stamp
                 result["play_ms"] = round((stamp - start) * 1000)
@@ -678,7 +701,7 @@ class Session:
             sample["status"] = status
             attempts.append(sample)
             self.report(sample["line"] + " · " + LABELS[status])
-            if status == "passed":
+            if status == "passed" or status in SCREEN_BLOCKS:
                 break
             if status == "cloud":
                 result["has_cloud"] = True
@@ -703,7 +726,7 @@ class Session:
             notes.append("未能返回原影片，剩余线路待复核")
         result["note"] = " → ".join(notes)
         status = attempts[-1]["status"]
-        if status == "passed":
+        if status == "passed" or status in SCREEN_BLOCKS:
             return status
         if self.latest and not incomplete and all(a["status"] == "no_episode" for a in attempts):
             return "no_episode"

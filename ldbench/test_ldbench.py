@@ -31,7 +31,16 @@ from .aggregate import (
     select_sites,
     source_tabs,
 )
-from .audit import audit, inspect_file, public_url
+from .audit import (
+    HTTP_UNVERIFIED,
+    LEGACY_HTTP_REASON,
+    audit,
+    dependencies,
+    fetch,
+    inspect_file,
+    public_url,
+    python_site,
+)
 from .bridge import LOCAL, Bridge, DeviceError, Feed, Node, parse_ui, single_config
 from .episodes import ALTERNATES, TARGETS, episode_number, episode_page, locate_episode, matching_hits
 from .flow import (
@@ -59,6 +68,7 @@ from .full import (
     split_jobs,
 )
 from .runner import Runner
+from .sponsor import RecognitionError, SponsorDetector
 from .store import Store, blocked_plugins, config, quality, remaining_sites, words
 
 
@@ -231,7 +241,87 @@ class LatestEpisodes(unittest.TestCase):
             self.assertTrue(all(r["count"] == 0 for r in normal.rows()))
 
 
+class SponsorScreen(unittest.TestCase):
+    @staticmethod
+    def output(*items):
+        return SimpleNamespace(
+            txts=[text for text, *_ in items],
+            boxes=[[(x, y), (end, y), (end, y + 20), (x, y + 20)]
+                   for _, x, end, y in items],
+            scores=[0.96] * len(items),
+        )
+
+    def setUp(self):
+        self.detector = SponsorDetector()
+        self.detector.engine = unittest.mock.Mock()
+        self.frame = Image.new("RGB", (240, 90), "black")
+        self.draw = ImageDraw.Draw(self.frame)
+        for x in range(70, 150, 10):
+            self.draw.rectangle((x, 29, x + 5, 40), fill=(255, 210, 15))
+
+    def test_unknown_name_and_spaces(self):
+        self.detector.engine.return_value = self.output(("本片由&#x20;任意品牌 赞助播出", 10, 230, 25))
+        self.assertTrue(self.detector.detect(self.frame))
+        self.detector.engine.return_value = self.output(("本片由****贊助播出", 10, 230, 25))
+        self.assertTrue(self.detector.detect(self.frame))
+
+    def test_split_boxes_and_unreadable_logo(self):
+        prefix = ("本片由", 10, 70, 25)
+        suffix = ("赞助播出", 150, 230, 26)
+        self.detector.engine.return_value = self.output(suffix, prefix, ("某品牌", 70, 150, 24))
+        self.assertTrue(self.detector.detect(self.frame))
+        self.detector.engine.return_value = self.output(prefix, suffix)
+        self.assertTrue(self.detector.detect(self.frame))
+        self.detector.engine.return_value = self.output(prefix, ("赞助播出", 150, 230, 62))
+        self.assertFalse(self.detector.detect(self.frame))
+
+    def test_yellow_elsewhere_or_unrelated_subtitle_is_not_an_ad(self):
+        self.detector.engine.return_value = self.output(("片头普通字幕", 10, 230, 25))
+        self.assertFalse(self.detector.detect(self.frame))
+        self.detector.engine.return_value = self.output(("本片由任意品牌赞助播出", 10, 230, 60))
+        self.assertFalse(self.detector.detect(self.frame))
+        self.detector.engine.reset_mock()
+        self.assertFalse(self.detector.detect(Image.new("RGB", self.frame.size, "white")))
+        self.detector.engine.assert_not_called()
+
+    def test_engine_failure_is_distinct_from_a_clean_frame(self):
+        self.detector.engine.side_effect = RuntimeError("private OCR data")
+        with self.assertRaises(RecognitionError) as err:
+            self.detector.detect(self.frame)
+        self.assertNotIn("private", str(err.exception))
+
+    def test_block_wins_over_success_manual_mark_and_baseline(self):
+        with TemporaryDirectory() as folder:
+            cfg = example()
+            store = Store(cfg, ["甲片", "乙片"], directory=folder, full=True)
+            for i, status in enumerate(("sponsor", "ocr_error", "passed")):
+                store.finish(store.claim(0, i), dict(status="passed", size="1920x1080"), 0)
+                store.finish(store.claim(0, i), dict(status=status, size="1920x1080"), 0)
+                if i < 2:
+                    store.mark(i, "keep")
+            self.assertEqual([r["status"] for r in store.rows()], ["sponsor", "ocr_error", "passed"])
+            merged, _ = store.ranked_subscription(cfg, {})
+            self.assertEqual(merged["sites"], cfg["sites"][2:])
+            dest, count = store.export()
+            self.assertEqual(count, 1)
+            self.assertFalse((dest / "manual.json").exists())
+            self.assertEqual(config(dest / "passed.json")["sites"], cfg["sites"][2:])
+            store.retry_device_errors()
+            self.assertEqual([r["status"] for r in store.rows()], ["sponsor", "pending", "passed"])
+
+
 class Evidence(unittest.TestCase):
+    @patch("ldbench.flow.Feed")
+    def test_dismiss_update_requires_tip_and_cancel(self, feed):
+        bridge = unittest.mock.Mock()
+        session = Session(bridge, lambda _: None, lambda: False, lambda _: None)
+        tip, cancel = node("tipInfo", "更新"), node("rightBtn", "取消")
+        self.assertFalse(session.dismiss_update([cancel]))
+        self.assertFalse(session.dismiss_update([tip, node("rightBtn", "确认")]))
+        bridge.tap.assert_not_called()
+        self.assertTrue(session.dismiss_update([tip, cancel]))
+        bridge.tap.assert_called_once_with(cancel)
+
     @patch("ldbench.flow.time.sleep")
     @patch("ldbench.flow.Feed")
     def test_stalled_progress_does_not_flood_screenshots(self, feed, sleep):
@@ -440,6 +530,22 @@ class LinePlayback(unittest.TestCase):
         self.assertEqual(self.s.play_lines(self.site, ns, self.result, 1), "cloud")
         self.b.tap.assert_not_called()
 
+    def test_sponsor_before_time_controls_prevents_pass(self):
+        self.b.ui.return_value = [node("mVideoView", "")]
+        self.s.sponsor.detect = unittest.mock.Mock(return_value=True)
+        self.assertEqual(self.s.observe_video(self.result, time.monotonic()), "sponsor")
+        self.assertIn("赞助播出", self.result["note"])
+        self.b.tap.assert_not_called()
+
+    def test_blocked_picture_is_not_overwritten_by_later_line(self):
+        for status in ("sponsor", "ocr_error"):
+            self.s.try_line = unittest.mock.Mock(side_effect=["failed", status, "passed"])
+            ns = self.detail("甲", "乙", "丙")
+            self.s.detail_again = unittest.mock.Mock(return_value=ns)
+            result = {"has_cloud": False}
+            self.assertEqual(self.s.play_lines(self.site, ns, result, 1), status)
+            self.assertEqual(self.s.try_line.call_count, 2)
+
     @patch("ldbench.flow.time.sleep")
     def test_missing_latest_never_falls_back_to_first_episode(self, sleep):
         self.s.latest = True
@@ -580,6 +686,108 @@ class Queue(unittest.TestCase):
             apk=None,
             observe=10,
         )
+
+    def test_pending_queries_skip_excluded_and_finished_without_scoring(self):
+        store = self.store
+        store.mark(1, "exclude")
+        store.mark(2, "keep")
+        first = store.claim(0, 0, word="甲片")
+        with patch("ldbench.store.summarize", side_effect=AssertionError):
+            self.assertEqual(store.pending_by_site([]), {})
+            self.assertEqual(store.pending_by_site([0, 1]), {0: {"乙片"}})
+            self.assertTrue(store.has_pending_word("甲片"))
+            self.assertIsNone(store.claim(1, 0, word="乙片"))
+            self.assertIsNone(store.claim(1, 1))
+            other = store.claim(1, word="甲片")
+            self.assertEqual(other["site"], 2)
+            for job, worker in ((first, 0), (other, 1)):
+                store.finish(job, {"status": "passed"}, worker)
+            self.assertFalse(store.has_pending_word("甲片"))
+            self.assertEqual(
+                store.pending_by_site(range(3)), {0: {"乙片"}, 2: {"乙片"}}
+            )
+            store.mark(1, "auto")
+            self.assertTrue(store.has_pending_word("甲片"))
+
+    def test_legacy_queue_reopens_without_reordering_or_losing_history(self):
+        # 只在本测试的临时库里模拟旧队列，关键词顺序故意与字典序相反。
+        labels = ["Z", "A"]
+        store = Store(self.cfg, labels, directory=self.root)
+        store.mark(1, "exclude")
+        store.finish(store.claim(0, 2), {"status": "passed"}, 0)
+        with closing(store.connect()) as db, db:
+            db.execute("DROP INDEX jobs_pending_site")
+        resumed = Store(self.cfg, labels, directory=self.root)
+        self.assertEqual(store.path, resumed.path)
+        with closing(resumed.connect()) as db:
+            indexes = {r["name"] for r in db.execute("PRAGMA index_list(jobs)")}
+            self.assertIn("jobs_pending_site", indexes)
+            self.assertEqual(db.execute("SELECT count(*) FROM history").fetchone()[0], 1)
+        order = []
+        while job := resumed.claim(0):
+            order.append((job["site"], job["word"]))
+            resumed.finish(job, {"status": "passed"}, 0)
+        self.assertEqual(order, [(0, "Z"), (0, "A"), (2, "A")])
+
+    def test_empty_word_only_claims_category_job(self):
+        self.assertIsNone(self.store.claim(0, 0, word=""))
+        for _ in range(2):
+            self.store.finish(self.store.claim(0, 0), {"status": "no_match"}, 0)
+        self.assertEqual(self.store.pending_by_site([0]), {0: {""}})
+        self.assertTrue(self.store.has_pending_word(""))
+        self.assertEqual(self.store.claim(0, word="")["site"], 0)
+
+    def test_restore_errors_are_visible_in_both_modes(self):
+        runner = Runner(self.store, self.opts)
+        for idx, grouped in enumerate((False, True)):
+            runner.workers[idx] = {}
+            session = unittest.mock.Mock()
+            session.feed.reads = 1
+            session.close.side_effect = DeviceError("详情不应出现在面板")
+            runner.finish_session(idx, session, grouped=grouped)
+            session.close.assert_called_once_with()
+            stage = runner.workers[idx]["stage"]
+            self.assertIn("恢复未确认", stage)
+            self.assertNotIn("详情", stage)
+        self.assertEqual(runner.restore_errors, {0, 1})
+
+    @patch("ldbench.runner.Bridge")
+    @patch("ldbench.full.prepare", return_value="")
+    @patch("ldbench.full.reconnect")
+    @patch("ldbench.full.FullSession")
+    def test_group_reconnect_keeps_only_unfinished_sites_and_words(
+        self, session_type, reconnect_mock, prepare_mock, bridge
+    ):
+        store = Store(self.cfg, ["甲片", "乙片"], directory=self.root, full=True)
+        store.finish(store.claim(0, 0, word="乙片"), {"status": "no_match"}, 0)
+        self.opts.reuse_aggregate = None
+        runner = Runner(store, self.opts)
+        runner.workers[0] = {}
+        session = session_type.return_value
+        session.feed.reads = 2
+
+        def sweep(runner, idx, word, names):
+            if word == "甲片":
+                store.mark(2, "exclude")
+            for i in names.values():
+                if job := store.claim(idx, i, word=word):
+                    store.finish(job, {"status": "no_match"}, idx)
+            if word == "甲片":
+                raise DeviceError("模拟断线")
+
+        session.sweep.side_effect = sweep
+        with patch.object(store, "rows", wraps=store.rows) as rows:
+            runner.worker(0, None)
+            rows.assert_called_once_with()
+        reconnect_mock.assert_called_once_with(session)
+        batches = [args.args[0]["sites"] for args in session.load_batch.call_args_list]
+        self.assertEqual(batches, [store.sites, store.sites[1:2]])
+        self.assertEqual(
+            [c.args[2] for c in session.sweep.call_args_list], ["甲片", "乙片"]
+        )
+        self.assertEqual(store.pending_by_site(range(3)), {})
+        self.assertEqual([r["count"] for r in store.rows()], [2, 2, 0])
+        session.close.assert_called_once_with()
 
     def test_quality_threshold_and_unknown(self):
         for size in ("1919x1080", "1920x1038", "1280x720", "1080x1920"):
@@ -917,7 +1125,11 @@ class AggregateTests(unittest.TestCase):
             {"searchable": 0},
             {"name": "音乐"},
             {"ext": "extra"},
-            {"api": "http://a.example.invalid/provide/vod"},
+            {"api": "ftp://a.example.invalid/provide/vod"},
+            {"api": "http://user@a.example.invalid/provide/vod"},
+            {"api": "http://a.example.invalid:0/provide/vod"},
+            {"api": "http://a.example.invalid:abc/provide/vod"},
+            {"api": "http://1.example.invalid/provide/vod"},
         ):
             cfg = {
                 "sites": [{**self.cfg["sites"][0], **change}, *self.cfg["sites"][1:]]
@@ -927,6 +1139,13 @@ class AggregateTests(unittest.TestCase):
         self.assertEqual(
             select_sites(self.cfg, 2, {"乙"})["sites"], self.batch["sites"][::2]
         )
+
+    def test_mixed_http_and_https_keep_original_scheme_and_port(self):
+        api = "http://0.example.invalid:8080/api.php/provide/vod"
+        self.cfg["sites"][0]["api"] = api
+        selected = select_sites(self.cfg, 3)["sites"]
+        self.assertCountEqual(selected, self.cfg["sites"])
+        self.assertIn(api, [s["api"] for s in selected])
 
     def test_recheck_resumes_only_missing_sources_in_separate_queue(self):
         with TemporaryDirectory() as directory:
@@ -1099,7 +1318,8 @@ class AggregateTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             store = Store(self.batch, ["样片"], directory=directory, aggregate=True)
             runner = Runner(store, SimpleNamespace(instances=[0], ui="u2"))
-            runner.workers[0] = {}
+            runner.workers[0] = {"image": 1, "site": "甲"}
+            runner.images[0] = b"previous"
             session = AggregateSession(
                 unittest.mock.Mock(), lambda msg: None, lambda: False, lambda img: None
             )
@@ -1118,6 +1338,9 @@ class AggregateTests(unittest.TestCase):
             store.finish(previous, {"status": "passed"}, 0)
             session.sweep(runner, 0, "样片", {"甲": 0, "乙": 1, "丙": 2})
             session.search.assert_called_once_with("样片", 3)
+            self.assertEqual(runner.workers[0]["site"], "乙")
+            self.assertNotIn("image", runner.workers[0])
+            self.assertNotIn(0, runner.images)
             self.assertEqual(session.check_source.call_count, 1)
             self.assertEqual(session.check_source.call_args.args[0].text, "乙")
             self.assertEqual(
@@ -1229,6 +1452,38 @@ class FullQueueTests(unittest.TestCase):
         digest = hashlib.md5(raw, usedforsecurity=False).hexdigest()
         self.assertEqual(inspect_file("jar", raw, digest)[0], "ok")
         self.assertEqual(inspect_file("jar", raw, "0" * 32)[0], "integrity")
+
+    @patch("ldbench.audit.socket.getaddrinfo", return_value=[(None, None, None, None, ("93.184.216.34", 80))])
+    @patch("ldbench.audit.build_opener")
+    def test_http_files_checked_for_content_and_supplied_digest(self, opener, dns):
+        read = opener.return_value.open
+        out = BytesIO()
+        with ZipFile(out, "w") as jar:
+            jar.writestr("classes.dex", b"sample")
+        for kind, data in (("js", b"let a = 1"), ("py", b"a = 1"), ("jar", out.getvalue())):
+            url = f"http://example.invalid/source.{kind}"
+            digest = hashlib.md5(data, usedforsecurity=False).hexdigest()
+            with self.subTest(kind=kind):
+                read.return_value = BytesIO(data)
+                self.assertEqual(fetch((kind, url)), ("ok", HTTP_UNVERIFIED))
+                self.assertEqual(dns.call_args.args[1], 80)
+                self.assertEqual(read.call_args.args[0].full_url, url)
+                read.return_value = BytesIO(data)
+                self.assertEqual(fetch((kind, url + ";md5;" + digest)), ("ok", "摘要一致"))
+                read.return_value = BytesIO(data)
+                self.assertEqual(fetch((kind, url + ";md5;" + "0" * 32))[0], "integrity")
+                read.return_value = BytesIO(b"<html>error")
+                self.assertEqual(fetch((kind, url))[0], "dependency")
+        read.return_value = BytesIO(b"a = 1")
+        self.assertEqual(fetch(("py", "https://example.invalid/source.py")), ("ok", "可读，未提供摘要"))
+        self.assertEqual(dns.call_args.args[1], 443)
+
+    def test_digest_suffix_does_not_hide_script_type(self):
+        api = "http://example.invalid/test.py;MD5;" + "0" * 32
+        ext = "http://example.invalid/file.js;md5;invalid"
+        site = {"type": 3, "api": api, "ext": ext}
+        self.assertTrue(python_site(site))
+        self.assertEqual(list(dependencies(site, {})), [("py", api), ("js", ext)])
 
     @patch("ldbench.full.time.sleep")
     @patch("ldbench.flow.Feed")
@@ -1368,6 +1623,37 @@ class FullQueueTests(unittest.TestCase):
         prepare(store, lambda _: None, lambda: False, python_client=True)
         self.assertEqual(fetch.call_count, 4)
         self.assertEqual(store.rows()[0]["passed"], 1)
+
+    @patch("ldbench.audit.fetch")
+    def test_resume_rechecks_only_legacy_http_dependency_failures(self, download):
+        cfg = {**self.cfg, "sites": self.cfg["sites"][:4]}
+        js = "http://example.invalid/source.js"
+        cfg["sites"][0].update(type=3, api=js, ext="https://example.invalid/data.json")
+        cfg["sites"][1].update(type=3, api="http://example.invalid/missing.js")
+        cfg["sites"][2].update(type=3, api="http://example.invalid/bad.js")
+        store = Store(cfg, directory=self.directory, full=True)
+        prior = {
+            js: ("dependency", LEGACY_HTTP_REASON),
+            cfg["sites"][1]["api"]: ("dependency", "HTTP 404"),
+            cfg["sites"][2]["api"]: ("integrity", "插件校验不符"),
+        }
+        download.side_effect = lambda item: prior.get(item[1], ("ok", "可读"))
+        prepare(store, lambda _: None, lambda: False)
+        self.assertEqual(store.rows()[0]["status"], "dependency")
+        store.finish(store.claim(0, 3), {"status": "passed"}, 0)
+        before = store.rows()
+        download.reset_mock()
+        download.side_effect = None
+        download.return_value = ("ok", HTTP_UNVERIFIED)
+        reports = []
+        prepare(store, reports.append, lambda: False)
+        download.assert_called_once_with(("js", js))
+        self.assertTrue(any("无摘要" in text for text in reports))
+        rows = store.rows()
+        self.assertEqual(rows[0]["status"], "pending")
+        self.assertEqual(rows[1:], before[1:])
+        prepare(store, reports.append, lambda: False)
+        self.assertEqual(download.call_count, 1)
 
     @patch("ldbench.audit.fetch")
     def test_audit_resumes_files_after_pause(self, fetch):

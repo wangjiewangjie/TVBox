@@ -142,7 +142,7 @@ def main():
     p.add_argument(
         "mode", nargs="?", choices=("panel", "run", "doctor", "export"), default="panel"
     )
-    p.add_argument("--config", type=Path, default=ROOT / "tvbox-merged.json")
+    p.add_argument("--config", type=Path, default=ROOT / "tvbox.json")
     p.add_argument("--latest", action="store_true", help="全量分组核验热播剧最新集，独立记录进度")
     p.add_argument("--alternate", type=Path, metavar="PASSED_JSON",
                    help="排除这份已入选配置，换片逐站复查其余站点")
@@ -290,7 +290,7 @@ def main():
                     runner.restore_errors
                     or runner.export_error
                     or any(
-                        r["status"] in ("device", "error", "pending", "running")
+                        r["status"] in ("device", "error", "ocr_error", "pending", "running")
                         for r in store.rows()
                         if r["mark"] != "exclude"
                     )

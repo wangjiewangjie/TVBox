@@ -8,8 +8,8 @@ from contextlib import closing
 from itertools import groupby
 
 from .aggregate import RecheckSession, recheck_store, select_sites
-from .audit import audit, python_site
-from .bridge import Bridge, DeviceError
+from .audit import LEGACY_HTTP_REASON, audit, python_site
+from .bridge import DeviceError
 from .flow import Interrupted, Session
 from .store import LABELS, Store, load_only
 
@@ -117,11 +117,17 @@ def prepare(store, report, stopped, *, python_client=False):
     with closing(store.connect()) as db:
         saved = {r[0]: (r[1], r[2]) for r in db.execute("SELECT * FROM checks")}
     initial = len(saved) != len(store.sites)
+    # 旧版将未带摘要的 HTTP 文件记为依赖失败。复查后只恢复由此产生的任务。
+    legacy_http = {
+        i for i, (status, note) in saved.items()
+        if status == "dependency" and LEGACY_HTTP_REASON in note
+    }
     # 原地更新客户端时保留同轮已测证据，只重查受能力变化影响的站点。
     targets = [
         i
         for i, s in enumerate(store.sites)
         if initial
+        or i in legacy_http
         or (
             python_site(s) and saved[i][0] == ("unsupported" if python_client else "ok")
         )
@@ -135,13 +141,20 @@ def prepare(store, report, stopped, *, python_client=False):
                 stopped,
                 cache,
                 python_client=python_client,
-                refresh=not initial,
+                refresh=not initial and any(i not in legacy_http for i in targets),
             )
         saved.update({i: checks[store.sites[i]["key"]] for i in targets})
         with closing(store.connect()) as db, db:
             db.executemany(
                 "INSERT OR REPLACE INTO checks VALUES(?,?,?)",
                 ((i, *saved[i]) for i in targets),
+            )
+            db.executemany(
+                """UPDATE jobs SET result='{}',status='pending',worker=NULL
+                   WHERE site=? AND status='dependency'
+                   AND json_extract(result,'$.origin')='依赖核查'
+                   AND instr(json_extract(result,'$.note'),?)>0""",
+                ((i, LEGACY_HTTP_REASON) for i in legacy_http),
             )
             if python_client:
                 db.executemany(
@@ -297,17 +310,13 @@ def run_full(runner, idx, report, only):
     session = None
 
     def stage(name):
-        with runner.lock:
-            runner.workers[idx]["site"] = name
-            runner.images.pop(idx, None)
-            runner.workers[idx].pop("image", None)
+        runner.set_site(idx, name)
         report(name)
 
     try:
         if opts.reuse_aggregate is not None and only is None:
             import_trials(store, opts, report)
-        bridge = Bridge(opts.ld, idx, opts.package)
-        bridge.driver = opts.ui
+        bridge = runner.make_bridge(idx)
         connected = any(python_site(s) for s in store.sites)
         python_client = False
         if connected:
@@ -327,40 +336,31 @@ def run_full(runner, idx, report, only):
             return
         if not connected:
             bridge.connect(opts.apk)
-        session = FullSession(
-            bridge,
-            report,
-            runner.halt.is_set,
-            lambda frame: runner.preview(idx, frame),
-            opts.observe,
-        )
+        session = runner.make_session(idx, FullSession, bridge, report)
         session.latest = store.latest
         session.targets = store.targets
         errors = 0
         blocked_plugins = set()
         for num, (family, indices) in enumerate(batches, 1):
-            session.check()
-            rows = store.rows()
-            indices = [i for i in indices if rows[i]["mark"] != "exclude"]
-            if not indices:
-                continue
-            stage(f"第 {num}/{len(batches)} 组 · {family} · {len(indices)} 站")
-            plugin = store.sites[indices[0]].get("jar")
-            if plugin and plugin in blocked_plugins:
-                mark_notice(store, indices, idx)
-                continue
-            names = {store.sites[i]["name"].strip(): i for i in indices}
-            sites = ([anchor] if anchor else []) + [store.sites[i] for i in indices]
-            cfg = playback_config(store.cfg, spider, sites)
             for attempt in range(2):
+                session.check()
+                # 断线重连时只下发仍有待测项的站点，保留配置中的站点和关键词顺序。
+                pending = store.pending_by_site(indices)
+                indices = [i for i in indices if i in pending]
+                if not indices:
+                    break
+                stage(f"第 {num}/{len(batches)} 组 · {family} · {len(indices)} 站")
+                plugin = store.sites[indices[0]].get("jar")
+                if plugin and plugin in blocked_plugins:
+                    mark_notice(store, indices, idx)
+                    break
+                names = {store.sites[i]["name"].strip(): i for i in indices}
+                sites = ([anchor] if anchor else []) + [store.sites[i] for i in indices]
+                cfg = playback_config(store.cfg, spider, sites)
                 try:
                     session.load_batch(cfg)
                     for word in store.plan[indices[0]]:
-                        if any(
-                            j["word"] == word and j["status"] == "pending"
-                            for i in indices
-                            for j in rows[i]["jobs"]
-                        ):
+                        if any(word in words for words in pending.values()):
                             session.sweep(runner, idx, word, names)
                     errors = 0
                     break
@@ -376,7 +376,6 @@ def run_full(runner, idx, report, only):
                     reconnect(session)
                     store.retry_device_errors()
                     if not attempt:
-                        rows = store.rows()
                         continue
                     errors += 1
                     report("分组未完成 · 剩余项转入单源")
@@ -433,12 +432,4 @@ def run_full(runner, idx, report, only):
             + (str(exc) if isinstance(exc, DeviceError) else type(exc).__name__)
         )
     finally:
-        if session:
-            report(f"本轮配置请求 {session.feed.reads} 次")
-            try:
-                session.close()
-                report("已恢复原配置")
-            except (OSError, DeviceError, ValueError) as exc:
-                with runner.lock:
-                    runner.restore_errors.add(idx)
-                report("恢复未确认 · " + type(exc).__name__)
+        runner.finish_session(idx, session, grouped=True)

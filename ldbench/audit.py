@@ -22,6 +22,9 @@ from .flow import Interrupted
 MAX_BYTES = 16 * 1024 * 1024
 FILE_TIMEOUT = 24
 FILE_EXT = re.compile(r"\.(js|py|json)$", re.IGNORECASE)
+MD5_SEPARATOR = re.compile(r";md5;", re.IGNORECASE)
+LEGACY_HTTP_REASON = "明文传输且未提供可执行文件摘要"
+HTTP_UNVERIFIED = "HTTP 明文传输，可读，未提供可执行文件摘要"
 
 
 def public_url(url):
@@ -31,11 +34,14 @@ def public_url(url):
         or not parts.hostname
         or parts.username is not None
         or parts.password is not None
+        or parts.port == 0
+        or "\\" in url
         or any(ord(c) < 32 for c in url)
     ):
         raise ValueError("地址不合法")
     host = parts.hostname.encode("idna").decode("ascii")
-    addresses = socket.getaddrinfo(host, parts.port or 443, type=socket.SOCK_STREAM)
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
     if not addresses or any(
         not ipaddress.ip_address(a[4][0]).is_global for a in addresses
     ):
@@ -86,7 +92,7 @@ def inspect_file(kind, data, checksum=""):
 
 def fetch(item):
     kind, value = item
-    parts = re.split(r";md5;", value, flags=re.IGNORECASE)
+    parts = MD5_SEPARATOR.split(value)
     url = parts[0]
     if len(parts) > 2 or (len(parts) == 2 and not parts[1]):
         return "integrity", "校验字段格式错误"
@@ -110,9 +116,9 @@ def fetch(item):
                 status == "ok"
                 and kind in ("jar", "js", "py")
                 and not digest
-                and urlsplit(url).scheme != "https"
+                and urlsplit(url).scheme == "http"
             ):
-                return "dependency", "明文传输且未提供可执行文件摘要"
+                return "ok", HTTP_UNVERIFIED
             return status, note
         except HTTPError as exc:
             exc.close()
@@ -141,13 +147,13 @@ def dependencies(site, cfg):
         yield "jar", cfg["spider"]
     for url in (api, site.get("ext")):
         if isinstance(url, str) and url.startswith(("http://", "https://")):
-            ext = FILE_EXT.search(urlsplit(url).path)
+            ext = FILE_EXT.search(urlsplit(MD5_SEPARATOR.split(url, 1)[0]).path)
             if ext:
                 yield ext[1].lower(), url
 
 
 def python_site(site):
-    return urlsplit(site["api"]).path.lower().endswith(".py")
+    return urlsplit(MD5_SEPARATOR.split(site["api"], 1)[0]).path.lower().endswith(".py")
 
 
 def audit(sites, cfg, report, stopped, db=None, *, python_client=False, refresh=False):
@@ -159,7 +165,10 @@ def audit(sites, cfg, report, stopped, db=None, *, python_client=False, refresh=
     saved = {}
     if db is not None and not refresh:
         saved = {r[0]: (r[1], r[2]) for r in db.execute("SELECT * FROM files")}
-    checks = {k: saved[v] for k, v in ids.items() if v in saved}
+    checks = {
+        k: saved[v] for k, v in ids.items()
+        if v in saved and saved[v] != ("dependency", LEGACY_HTTP_REASON)
+    }
     pending = iter(k for k in items if k not in checks)
     if checks:
         report(f"依赖断点 {len(checks)}/{len(items)}")
@@ -192,6 +201,9 @@ def audit(sites, cfg, report, stopped, db=None, *, python_client=False, refresh=
                         )
                 if len(checks) % 20 == 0 or len(checks) == len(items):
                     report(f"依赖检查 {len(checks)}/{len(items)}")
+    unverified = sum(note == HTTP_UNVERIFIED for _, note in checks.values())
+    if unverified:
+        report(f"HTTP 明文传输且无摘要的可执行文件 {unverified} 个，仅核查可读性和格式")
     results = {}
     for site in sites:
         statuses = []
