@@ -194,14 +194,6 @@
       "filterable": 1
     },
     {
-      "name": "HD｜金鹰资源",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
-      "searchable": 1,
-      "quickSearch": 1,
-      "key": "HD｜金鹰资源"
-    },
-    {
       "name": "HD｜金牌影视",
       "type": 3,
       "api": "csp_Jpys",
@@ -298,45 +290,6 @@
       "filterable": 1
     },
     {
-      "name": "HD｜荐片",
-      "type": 3,
-      "api": "csp_WexAiJianPianGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
-      "key": "HD｜荐片"
-    },
-    {
-      "name": "HD｜爬虫影视",
-      "type": 1,
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "key": "HD｜爬虫影视"
-    },
-    {
-      "name": "HD｜红牛资源",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
-      "searchable": 1,
-      "filterable": 0,
-      "categories": [
-        "欧美剧",
-        "韩剧",
-        "日剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片"
-      ],
-      "key": "HD｜红牛资源"
-    },
-    {
       "name": "HD｜VIP电影",
       "type": 3,
       "api": "csp_XBPQ",
@@ -413,26 +366,6 @@
       "key": "HD｜暴风资源"
     },
     {
-      "name": "HD｜MiNO",
-      "type": 3,
-      "api": "https://mpimg.cn/down.php/e02034214f0705bfe1e5f4d936f0925f.py",
-      "key": "HD｜MiNO"
-    },
-    {
-      "name": "HD｜速播资源",
-      "type": 1,
-      "api": "https://subocj.com/api.php/provide/vod/",
-      "key": "HD｜速播资源"
-    },
-    {
-      "name": "HD｜虎牙资源",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "key": "HD｜虎牙资源"
-    },
-    {
       "name": "HD｜看看鸭",
       "type": 3,
       "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/看看鸭.py",
@@ -472,49 +405,7 @@
       "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
       "key": "HD｜八点半剧场"
     },
-    {
-      "name": "HD｜VS影院",
-      "type": 3,
-      "api": "csp_HBPQ",
-      "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/随客影视.json",
-      "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
-      "key": "HD｜VS影院"
-    },
-    {
-      "name": "HD｜豪华资源",
-      "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list",
-      "searchable": 1,
-      "quickSearch": 1,
-      "categories": [
-        "内地剧",
-        "香港剧",
-        "欧美剧",
-        "韩剧",
-        "日剧",
-        "马泰剧",
-        "台湾剧",
-        "动画片",
-        "中国动漫",
-        "日本动漫",
-        "欧美动漫",
-        "剧情片",
-        "战争片",
-        "动作片",
-        "科幻片",
-        "记录片",
-        "爱情片",
-        "喜剧片",
-        "灾难片",
-        "悬疑片",
-        "犯罪片",
-        "大陆综艺",
-        "日韩综艺",
-        "港台综艺",
-        "欧美综艺"
-      ],
-      "key": "HD｜豪华资源"
-    },
+   
     {
       "name": "HD｜360影视",
       "type": 3,
@@ -522,20 +413,7 @@
       "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
       "key": "HD｜360影视"
     },
-    {
-      "name": "HD｜光速资源",
-      "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "key": "HD｜光速资源"
-    },
-    {
-      "name": "HD｜豆播AI",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/豆播AI.py",
-      "key": "HD｜豆播AI"
-    },
+
     {
       "name": "HD｜麦田影院",
       "type": 3,
@@ -565,16 +443,7 @@
       "changeable": 1,
       "key": "HD｜厂长资源"
     },
-    {
-      "name": "HD｜剧下饭",
-      "type": 3,
-      "api": "csp_WexAiJuXiaFanGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
-      "key": "HD｜剧下饭"
-    },
+  
     {
       "name": "HD｜蒙太奇",
       "type": 3,
@@ -588,23 +457,6 @@
       "timeout": 120,
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "key": "HD｜蒙太奇"
-    },
-    {
-      "name": "HD｜洛雪TV",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/落雪.py",
-      "key": "HD｜洛雪TV"
-    },
-    {
-      "name": "HD｜看影网",
-      "type": 3,
-      "api": "csp_XYQHiker",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/看影网.json",
-      "jar": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
-      "key": "HD｜看影网"
     },
     {
       "key": "HD｜360资源",
@@ -648,16 +500,6 @@
       "filterable": 1
     },
     {
-      "name": "HD｜爱看机器人",
-      "type": 3,
-      "api": "csp_WexAiIkanBotGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
-      "key": "HD｜爱看机器人"
-    },
-    {
       "name": "HD｜留白",
       "type": 3,
       "api": "csp_LiuBai",
@@ -666,15 +508,6 @@
       "filterable": 1,
       "jar": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_1797318798742.jar;md5;322eb74e7c0bb9d768e690f13ece6af1",
       "key": "HD｜留白"
-    },
-    {
-      "name": "HD｜凡客TV",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/凡客.py",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "key": "HD｜凡客TV"
     }
   ],
   "parses": [

@@ -1,13 +1,13 @@
-# TVBox 订阅地址
+# TVBox 订阅 · v1.0.37 · 50 站
 
 复制一个地址，粘贴到 TVBox 的「设置 → 配置地址」并确认。
 
-**GitHub（推荐）**
+**推荐地址**
 
-<https://raw.githubusercontent.com/wangjiewangjie/TVBox/verified/tvbox-verified.json>
+<https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.37/tvbox.json>
 
-**Gitee（备用）**
+**备用地址**
 
-<https://gitee.com/jiewangjiewang/tvbox/raw/verified/tvbox-verified.json>
+<https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.37/tvbox.json>
 
-如果 Gitee 返回 451，请使用 GitHub 地址。
+如果提示无法解析 `raw.githubusercontent.com`，请将原配置地址替换为上面的任一地址。
