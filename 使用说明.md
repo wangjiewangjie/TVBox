@@ -1,13 +1,13 @@
-# TVBox 订阅 · v1.0.37 · 50 站
+# TVBox 订阅 · v1.0.38 · 50 站
 
-复制一个地址，粘贴到 TVBox 的「设置 → 配置地址」并确认。
+在 TVBox 的「设置 → 配置地址」中清空旧地址，粘贴下方任一完整链接并确认。
 
 **推荐地址**
 
-<https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.37/tvbox.json>
+<https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.38/tvbox.json>
 
 **备用地址**
 
-<https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.37/tvbox.json>
+<https://fastly.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.38/tvbox.json>
 
-如果提示无法解析 `raw.githubusercontent.com`，请将原配置地址替换为上面的任一地址。
+固定版本地址不会自动升级。遇到域名解析失败时，请换用备用地址。

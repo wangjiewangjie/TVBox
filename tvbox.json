@@ -4,7 +4,7 @@
     {
       "name": "4K｜华谊影视",
       "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py",
+      "api": "https://cdn.jsdelivr.net/gh/qist/tvbox@master/py/华谊影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -48,7 +48,7 @@
       "key": "4K｜橘汁视频",
       "name": "4K｜橘汁视频",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/橘汁.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -66,14 +66,14 @@
     {
       "name": "4K｜腾讯视频",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js",
-      "ext": "https://raw.githubusercontent.com/maoystv/6/main/PY/qq.js",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/api@main/JS/drpy2.min.js",
+      "ext": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/qq.js",
       "key": "4K｜腾讯视频"
     },
     {
       "name": "4K｜幕启星河",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/幕启星河.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/幕启星河.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
@@ -91,7 +91,7 @@
     {
       "name": "HD｜八戒影视",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/八戒影视.py",
       "searchable": 1,
       "changeable": 0,
       "quickSearch": 0,
@@ -188,7 +188,7 @@
       "key": "HD｜爱美剧",
       "name": "HD｜爱美剧",
       "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/wangjiewangjie/TVBox/main/scripts/爱美剧.py",
+      "api": "https://cdn.jsdelivr.net/gh/wangjiewangjie/TVBox@v1.0.36/scripts/爱美剧.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -225,7 +225,7 @@
       "type": 3,
       "api": "csp_Xdai",
       "ext": "7lj763gg0939791h1l239kj0g853i291lik7jk45j8i66j6l46590lkli918523h02826lh29i74948i3116h18kkgii17kki579606ik1h6kjlh2k8l36ll62h11k10g8",
-      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
+      "jar": "https://gh-proxy.org/https://github.com/maoystv/6/raw/refs/heads/main/jar/fxz250711.jar;md5;9ab53f593c034c2b80cdc9f4c785a6f3",
       "playerType": 2,
       "searchable": 1,
       "quickSearch": 1,
@@ -277,7 +277,7 @@
     {
       "name": "HD｜开端影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/开端影视.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/开端影视.py",
       "key": "HD｜开端影视"
     },
     {
@@ -293,8 +293,8 @@
       "name": "HD｜VIP电影",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/SVIP影视.json",
-      "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
+      "ext": "https://cdn.jsdelivr.net/gh/xmbjm/svip@main/XBPQ/SVIP影视.json",
+      "jar": "https://gh-proxy.com/https://github.com/xmbjm/svip/raw/refs/heads/main/svip.jar",
       "key": "HD｜VIP电影"
     },
     {
@@ -316,7 +316,7 @@
     {
       "name": "HD｜金牌影院·华视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/华视影院.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/华视影院.py",
       "key": "HD｜金牌影院·华视"
     },
     {
@@ -341,7 +341,7 @@
     {
       "name": "HD｜全看影院",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/分享者全看.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/分享者全看.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -368,7 +368,7 @@
     {
       "name": "HD｜看看鸭",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/maoystv/6/main/PY/看看鸭.py",
+      "api": "https://cdn.jsdelivr.net/gh/maoystv/6@main/PY/看看鸭.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -401,8 +401,8 @@
       "name": "HD｜八点半剧场",
       "type": 3,
       "api": "csp_HBPQ",
-      "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/巴蜀影视.json",
-      "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
+      "ext": "https://cdn.jsdelivr.net/gh/xmbjm/svip@main/XBPQ/巴蜀影视.json",
+      "jar": "https://gh-proxy.com/https://github.com/xmbjm/svip/raw/refs/heads/main/svip.jar",
       "key": "HD｜八点半剧场"
     },
    
@@ -418,8 +418,8 @@
       "name": "HD｜麦田影院",
       "type": 3,
       "api": "csp_HBPQ",
-      "ext": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/XBPQ/路飞影视.json",
-      "jar": "https://gh-proxy.com/https:/raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
+      "ext": "https://cdn.jsdelivr.net/gh/xmbjm/svip@main/XBPQ/路飞影视.json",
+      "jar": "https://gh-proxy.com/https://github.com/xmbjm/svip/raw/refs/heads/main/svip.jar",
       "key": "HD｜麦田影院"
     },
     {
@@ -436,7 +436,7 @@
     {
       "name": "HD｜厂长资源",
       "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/js/厂长资源.js",
+      "api": "https://cdn.jsdelivr.net/gh/qist/tvbox@master/js/厂长资源.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -659,7 +659,6 @@
     {
       "name": "proxy",
       "hosts": [
-        "raw.githubusercontent.com",
         "cdn.jsdelivr.net",
         "fastly.jsdelivr.net",
         "gcore.jsdelivr.net",
