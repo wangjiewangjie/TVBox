@@ -512,8 +512,8 @@
     {
       "name": "4K 聚合",
       "type": 3,
-      "api": "./4K/u4k_cb7aa6c527b9bd75.py",
-      "ext": "{\"mode\":\"portable\"}",
+      "api": "./4K/u4k_cffe7215fc569ca4.py",
+      "ext": "{\"mode\":\"manual\"}",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
