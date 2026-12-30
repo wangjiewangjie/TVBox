@@ -512,7 +512,7 @@
     {
       "name": "4K 聚合",
       "type": 3,
-      "api": "./4K/u4k_cffe7215fc569ca4.py",
+      "api": "./4K/u4k_ea0eb1237633ef68.py",
       "ext": "{\"mode\":\"manual\"}",
       "searchable": 1,
       "quickSearch": 1,
